@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600&display=swap" rel="stylesheet">
+    <title>THPTQG- ĐỀ SỐ 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background-color: #ffffff; line-height: 1.4; font-size: 16px; }
+        .header { background: linear-gradient(120deg, #e9eefb, #dfe7ff, #e9eefb); background-size: 200% 200%; animation: bannerFlow 8s ease-in-out infinite; padding: 10px 20px; border-bottom: 1px solid #d7def5; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap; position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; }
+        .header-right { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; justify-content: flex-start; }
+        .header-ad { display: inline-flex; align-items: center; gap: 0; padding: 4px 10px; border-radius: 14px; border: 1px solid rgba(215, 222, 245, 0.9); background: rgba(255, 255, 255, 0.24); backdrop-filter: blur(4px); text-decoration: none; color: inherit; box-shadow: 0 10px 24px rgba(33, 58, 128, 0.12); min-width: 180px; max-width: calc(100% - 70px); width: auto; flex: 1 1 auto; height: 48px; overflow: hidden; cursor: pointer;}
+        .header-ad:hover { background: rgba(255, 255, 255, 0.5); }
+        .ad-copy { display: flex; flex-direction: column; gap: 0; width: 100%; overflow: hidden; position: relative; }
+        .ad-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #6b7ac7; margin: 0; font-weight: 700; }
+        .ad-marquee { display: flex; gap: 24px; width: 100%; align-items: center; padding-left: 4px; }
+        .ad-headline { margin: 0; font-size: 16px; font-weight: 800; color: #1c2566; white-space: nowrap; }
+        .ad-loop { display: flex; gap: 40px; }
+        .ad-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #cdd6f5; background: rgba(255, 255, 255, 0.7); color: #46507a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease; text-decoration: none; font-weight: 800; flex: 0 0 auto; margin-left: 6px; font-size: 16px; }
+        .ad-close:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(70, 80, 122, 0.25); background: #f6f8ff; }
+        @keyframes bannerFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .main-container { margin-top: 60px; display: flex; flex-direction: column; background: #ffffff; height: calc(100dvh - 60px); }
+        .panels-container { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+        .passage-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; line-height: 1.6; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .text-center { text-align: center; }
+        .reading-passage h4 { font-family: 'Merriweather', 'Times New Roman', serif; font-size: 22px; font-weight: 600; color: #2c3e50; line-height: 1.4; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #4a90e2; padding-bottom: 5px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); }
+        .reading-passage p { margin-bottom: 1.2em; }
+        .reading-passage ul { margin-left: 20px; margin-bottom: 1.2em; }
+        .reading-passage li { margin-bottom: 0.6em; }
+        .questions-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; border-left: 1px solid #e0e0e0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .resizer { width: 10px; cursor: col-resize; background-color: #f0f0f0; background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>'); background-repeat: no-repeat; background-position: center; flex-shrink: 0; flex-grow: 0; }
+        
+        .nav-arrows { position: fixed; bottom: 90px; right: 20px; display: flex; gap: 5px; z-index: 101; }
+        .nav-arrow { width: 46px; height: 46px; background: #333; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; border-radius: 6px; opacity: 0.9; }
+        .nav-arrow:hover { background: #555; }
+        
+        .nav-row { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; padding: 0 8px; display: flex; align-items: center; height: 76px; z-index: 100; overflow-x: auto; white-space: nowrap; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); -webkit-overflow-scrolling: touch; }
+        .footer__questionWrapper___1tZ46 { display: inline-flex; align-items: center; margin-right: 12px; }
+        .footer__questionNo___3WNct { background: none; border: none; padding: 8px 12px; font-size: 15px; font-weight: 600; color: #333; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background-color 0.2s; }
+        .footer__questionNo___3WNct:hover { background-color: #f8f9fa; border-radius: 5px;}
+        .section-prefix { font-size: 15px; }
+        .sectionNr { font-size: 15px; font-weight: bold; }
+        .attemptedCount { font-size: 13px; color: #666; margin-left: 5px; font-weight: 400; }
+        .footer__questionWrapper___1tZ46.selected .attemptedCount { display: none; }
+        .footer__subquestionWrapper___9GgoP { display: none; gap: 4px; margin-left: 6px; }
+        .footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP { display: flex; flex-wrap: nowrap; }
+        
+        .subQuestion { width: 32px; height: 32px; border: 1px solid #ccc; background: white; color: #333; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 4px; flex-shrink: 0; }
+        .subQuestion.answered { background-color: #6b7ac7; color: #ffffff; border-color: #46507a; font-weight: bold; }
+        .subQuestion.correct { background-color: #28a745 !important; color: white !important; border-color: #28a745 !important; }
+        .subQuestion.incorrect { background-color: #dc3545 !important; color: white !important; border-color: #dc3545 !important; }
+        .subQuestion.marked { position: relative; color: #333; border: 2px solid #ffc107;}
+        .subQuestion:hover { background-color: #f0f0f0; border-color: #999; }
+        .subQuestion.active { background-color: #4a90e2; color: white; border-color: #4a90e2; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        
+        .footer__deliverButton___3FM07 { margin-left: auto; margin-right: 10px; background-color: #4a90e2; color: #fff; border: 1px solid #357abd; padding: 10px 16px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background-color 0.2s, border-color 0.2s; min-width: 140px; justify-content: center; position: sticky; right: 0; z-index: 10; flex-shrink: 0; }
+        .footer__deliverButton___3FM07:hover { background-color: #357abd; }
+        .footer__deliverButton___3FM07:disabled { background: #e9ecef; color: #6c757d; cursor: not-allowed; border-color: #ddd; }
+        .fa-check::before { content: "✓"; }
+        .hidden { display: none !important; }
+        
+        /* Highlight Tools */
+        .context-menu { position: absolute; background: white; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: none; min-width: 140px; overflow: hidden; }
+        .context-menu-item { padding: 12px 16px; cursor: pointer; font-size: 16px; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s; display: flex; align-items: center; gap: 8px; }
+        .context-menu-item:hover { background-color: #f8f9fa; }
+        .context-menu-item:last-child { border-bottom: none; }
+        .color-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; padding: 0; background-color: transparent; }
+        .color-btn:hover { transform: scale(1.15); box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+        .color-btn.yellow { background-color: #fff3a3; }
+        .color-btn.green { background-color: #b4f0c1; }
+        .color-btn.pink { background-color: #ffc7df; }
+        
+        .annotation-highlight { background-color: var(--highlight-color, #fff3a3); border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05); cursor: pointer; }
+        .annotation-highlight.highlight-yellow { --highlight-color: #fff3a3; }
+        .annotation-highlight.highlight-green { --highlight-color: #b4f0c1; }
+        .annotation-highlight.highlight-pink { --highlight-color: #ffc7df; }
+        .annotation-highlight.highlight-blue { --highlight-color: #d0ebff; border: 1px dashed #339af0; animation: pulseHighlight 2s ease-in-out infinite alternate; }
+        
+        .annotation-note { background-color: #b4f0c1; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); position: relative; cursor: pointer; }
+        .annotation-note[data-note]:hover::after { content: attr(data-note); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); background: #1f2937; color: #fff; padding: 6px 10px; border-radius: 4px; white-space: nowrap; font-size: 13px; z-index: 2000; }
+        
+        /* Question Layouts */
+        .part-header { background-color: #f1f2ec; padding: 10px 16px; border: 1px solid #e0e0e0; text-align: left; margin: 8px 16px; border-radius: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; flex-shrink: 0; }
+        .timer-container { display: flex; position: relative; cursor: default; color: #1c2566; font-size: 16px; font-weight: 700; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 140px; padding: 6px 12px; border-radius: 14px; border: 1px solid #d7def5; background: rgba(255, 255, 255, 0.7); box-shadow: 0 8px 18px rgba(33, 58, 128, 0.08); }
+        .timer-locked-badge { font-size: 12px; background: #dc3545; color: #fff; padding: 2px 8px; border-radius: 10px; display: none; font-weight: 700; }
+        
+        .multi-choice-question { margin-bottom: 20px; padding: 14px; border-radius: 6px; border: 2px solid #f0f0f0; transition: border-color 0.3s, background-color 0.3s; background: #fafafa;}
+        .mcq-question-text { margin-bottom: 12px; display: block; font-weight: 500;}
+        .question-number-box { border: 2px solid #4a90e2; padding: 2px 10px; margin-right: 8px; border-radius: 4px; font-weight: bold; display: inline-block; color: #4a90e2;}
+        
+        .multi-choice-option { margin-bottom: 8px; padding: 10px; border-radius: 4px; transition: background-color 0.2s; cursor: pointer; border: 1px solid transparent;}
+        .multi-choice-option:hover { background-color: #e9ecef; }
+        .multi-choice-option label { display: flex; align-items: center; cursor: pointer; font-size: 16px; width: 100%; height: 100%; font-weight: 500;}
+        .multi-choice-option input[type="radio"] { margin-right: 14px; transform: scale(1.3); accent-color: #4a90e2; cursor: pointer; flex-shrink: 0; }
+        .multi-choice-option input[type="radio"]:disabled { cursor: not-allowed; }
+        
+        .multi-choice-option.correct { background-color: #e9f7ef; border-color: #28a745; }
+        .multi-choice-option.incorrect { background-color: #f8d7da; border-color: #dc3545;}
+        .correct-answer-highlight { background-color: #d4edda !important; border: 1px solid #c3e6cb !important; border-radius: 4px; color: #155724; font-weight: bold;}
+        
+        /* Modal Results */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.75); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 12px; }
+        .modal-overlay.hidden { display: none; }
+        .modal-content { background: white; padding: 24px; border-radius: 10px; width: 100%; max-width: 500px; max-height: 85dvh; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .modal-close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 28px; cursor: pointer; color: #888; transition: color 0.2s;}
+        .modal-close-btn:hover { color: #333; }
+        .modal-content h2 { text-align: center; margin-bottom: 15px; color: #1c2566; font-size: 22px; }
+        
+        .time-up-banner { display: none; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
+        
+        .results-summary { display: flex; justify-content: space-around; margin-bottom: 16px; font-size: 16px; font-weight: bold; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 16px; background: #f8f9fa; border-radius: 8px; padding-top: 12px;}
+        .results-summary p { color: #333; }
+        .results-summary span { color: #4a90e2; font-size: 22px; }
+        
+        .results-details-container { overflow-y: auto; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+        
+        .result-header-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 2px solid #ddd; font-weight: bold; color: #555; text-align: center; margin-bottom: 6px; }
+        .result-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 1px solid #e9ecef; font-size: 15px; text-align: center; align-items: center; border-left: 4px solid transparent; margin-bottom: 4px; border-radius: 4px; }
+        .result-row.correct { background-color: #e6f7ec; border-left-color: #28a745; }
+        .result-row.correct .user-ans { color: #155724; font-weight: 700; }
+        .result-row.incorrect { background-color: #fde8e8; border-left-color: #dc3545; }
+        .result-row.incorrect .user-ans { color: #c82333; font-weight: 700; }
+        .result-row .q-num { font-weight: bold; color: #1c2566; }
+        .result-row .correct-ans { color: #155724; font-weight: 700; }
+
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        #app { display: none; width: 100%; height: 100dvh; overflow: hidden; }
+        #launchScreen { display: flex; align-items: center; justify-content: center; min-height: 100dvh; width: 100%; padding: 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(circle at 0% 0%, rgba(206, 219, 255, 0.48), transparent 34%), radial-gradient(circle at 100% 100%, rgba(221, 229, 255, 0.44), transparent 38%), #f4f6fc; color: #1f2b59; }
+        .launch-card { width: min(980px, 100%); border: 1px solid #d7def5; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f7f9ff); box-shadow: 0 16px 38px rgba(33, 58, 128, 0.14); padding: 32px 36px; display: grid; gap: 15px; margin: auto; }
+        .launch-eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f7cb2; font-weight: 700; }
+        .launch-title { margin: 5px 0 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; color: #1c2566; }
+        .launch-meta { margin: 8px 0 0; color: #3c4a81; font-size: 15px; font-weight: 600; }
+        .launch-guide { border: 1px solid #d7def5; border-radius: 12px; background: #f2f5ff; padding: 18px; display: grid; gap: 10px; margin-top: 6px;}
+        .launch-main { margin: 0; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.4; font-weight: 700; color: #1d2a60; }
+        .launch-sub { margin: 0; color: #4c598f; font-size: 14px; line-height: 1.5; }
+        .student-info-form { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+        .student-info-form input { width: 100%; padding: 13px 16px; border: 1px solid #c5d0f2; border-radius: 8px; font-size: 16px; outline: none; transition: all 0.3s; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); background: #fff; }
+        .student-info-form input:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); }
+        .launch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .launch-btn { border: none; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: 700; padding: 14px 24px; color: #fff; background: #4a90e2; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); width: 100%; text-align: center; }
+        .launch-btn:hover { transform: translateY(-2px); background: #357abd; box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);}
+        
+        .mark-toggle-btn { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #ccc; margin-left: auto; transition: color 0.2s; float: right; padding-right: 10px;}
+        .mark-toggle-btn:hover { color: #888; }
+        .mark-toggle-btn.marked { color: #ffc107; }
+        .markable-question { position: relative; }
+        
+        /* Styles for Explanations */
+        .explanation-box { display: none; margin-top: 15px; padding: 14px 16px; background-color: #f0f7ff; border-left: 4px solid #4a90e2; border-radius: 6px; font-size: 14px; color: #2c3e50; line-height: 1.6; width: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background-color 0.2s ease; cursor: pointer;}
+        .explanation-box:hover { background-color: #e6f2ff; }
+        .explanation-box.show { display: block; animation: fadeIn 0.4s ease-in-out; }
+        .explanation-title { font-weight: 700; margin-bottom: 8px; color: #1c2566; display: flex; align-items: center; gap: 6px; font-size: 15px; flex-wrap: wrap; }
+        .explanation-content { font-weight: 500; }
+        .explanation-content i { color: #444; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseHighlight { from { background-color: #d0ebff; } to { background-color: #a3daff; } }
+        
+        .part3-passage-item { padding: 12px; margin-bottom: 12px; border: 1px dashed #ccc; border-radius: 6px; background-color: #fcfcfc;}
+        .part3-passage-item h5 { color: #4a90e2; margin-bottom: 8px; font-size: 16px;}
+        .part3-passage-item p { margin-bottom: 6px; }
+
+        /* Mobile Responsive Fixes */
+        @media (max-width: 768px) {
+            .attemptedCount { display: none; }
+            .launch-card { padding: 20px 18px; gap: 12px; border-radius: 14px; }
+            .launch-guide { padding: 14px; }
+            .header { padding: 6px 12px; height: 54px; }
+            .header-right { display: none; }
+            .main-container { margin-top: 54px; height: calc(100dvh - 54px); }
+            .part-header { margin: 6px 10px; padding: 8px 12px; font-size: 13px; }
+            .panels-container { flex-direction: column; }
+            .passage-panel { flex: 0 0 40%; min-width: 0; width: 100%; padding: 12px 14px 20px; border-bottom: 2px solid #d7def5; }
+            .reading-passage h4 { font-size: 18px; margin-bottom: 12px; }
+            .questions-panel { flex: 1; min-width: 0; width: 100%; border-left: none; padding: 12px 14px 110px; }
+            .resizer { display: none; }
+            .nav-row { height: 64px; }
+            .nav-arrows { bottom: 72px; right: 12px; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 20px; }
+            .footer__deliverButton___3FM07 { padding: 8px 12px; font-size: 14px; min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Launch Screen -->
+    <section id="launchScreen" aria-label="Launch screen">
+        <div class="launch-card">
+            <div>
+                <p class="launch-eyebrow">Hệ thống Thi Trắc Nghiệm Thông Minh</p>
+                <h1 class="launch-title" id="launchTestTitle">THPTQG- ĐỀ SỐ 2</h1>
+                <p class="launch-meta">Môn: Tiếng Anh (Mã đề: 502) | Thời gian: 50 phút (Tự động khóa bài khi hết giờ) | Số lượng: 40 Câu</p>
+            </div>
+            <div class="launch-guide">
+                <p class="launch-main">💡 Nhập thông tin bên dưới để bắt đầu làm bài.</p>
+                <p class="launch-sub">Hoàn thành thông tin cá nhân bên dưới để hệ thống lưu điểm tự động. Khi hết 50 phút, hệ thống sẽ tự động khóa và nộp bài.</p>
+                <div class="student-info-form">
+                    <input type="text" id="studentName" placeholder="Nhập Họ và tên của bạn..." required autocomplete="off">
+                    <input type="text" id="studentClass" placeholder="Nhập Lớp của bạn (VD: 12A1)..." required autocomplete="off">
+                    <p id="launchError" style="color: #dc3545; font-size: 14px; display: none; margin: 0; font-weight: 600;">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</p>
+                </div>
+            </div>
+            <div class="launch-row">
+                <button id="startNormalBtn" class="launch-btn" type="button">BẮT ĐẦU LÀM BÀI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Layout -->
+    <div id="app">
+        <div class="header">
+            <div class="timer-container">
+                <span>⏱️</span>
+                <span class="timer-display">50:00</span>
+                <span id="timer-locked-badge" class="timer-locked-badge">🔒 ĐÃ KHÓA</span>
+            </div>
+            <div class="header-right">
+                <a href="https://www.facebook.com/thuduyen.nguyen.332" target="_blank" rel="noopener" class="header-ad" title="Liên hệ Facebook Giáo viên">
+                    <div class="ad-copy">
+                        <p class="ad-eyebrow">Luyện thi THPT QG</p>
+                        <div class="ad-marquee">
+                            <div class="ad-loop">
+                                <span class="ad-headline">🔥 Chinh phục điểm 8+ Tiếng Anh dễ dàng! </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <button class="ad-close" type="button" aria-label="Close ad" title="Close">×</button>
+            </div>
+        </div>
+
+        <div class="main-container" id="main-container">
+            <!-- Headers Section -->
+            <div id="passage-header-container">
+                <div id="part-header-1" class="part-header">
+                    <p><strong>Part 1: Guided Cloze 1 — Leaflet (Questions 1–6)</strong></p>
+                    <p>Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.</p>
+                </div>
+                <div id="part-header-2" class="part-header hidden">
+                    <p><strong>Part 2: Guided Cloze 2 — Announcement (Questions 7–12)</strong></p>
+                    <p>Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.</p>
+                </div>
+                <div id="part-header-3" class="part-header hidden">
+                    <p><strong>Part 3: Sentence Arrangement (Questions 13–17)</strong></p>
+                    <p>Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.</p>
+                </div>
+                <div id="part-header-4" class="part-header hidden">
+                    <p><strong>Part 4: Reading Cloze (Questions 18–22)</strong></p>
+                    <p>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.</p>
+                </div>
+                <div id="part-header-5" class="part-header hidden">
+                    <p><strong>Part 5: Reading Comprehension 1 (Questions 23–30)</strong></p>
+                    <p>Read the passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.</p>
+                </div>
+                <div id="part-header-6" class="part-header hidden">
+                    <p><strong>Part 6: Reading Comprehension 2 (Questions 31–40)</strong></p>
+                    <p>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.</p>
+                </div>
+            </div>
+            
+            <div class="panels-container">
+                <!-- LEFT PANEL: PASSAGES -->
+                <div class="passage-panel" id="passage-panel">
+                    
+                    <!-- Passage 1: Leaflet -->
+                    <div id="passage-text-1" class="reading-passage">
+                        <h4 class="text-center">Eat Real Food Policy – Updated U.S. Dietary Guidelines (2025–2030)</h4>
+                        <p>The Eat Real Food Policy refers to the updated United States Dietary Guidelines for Americans (2025–2030), marking a significant shift in federal nutrition guidance. <strong>(1) ______</strong>, the policy delivers a clear message: prioritise real, minimally processed foods to curb diet-related diseases and improve public health.</p>
+                        <p>The guidelines emphasise real, whole foods <strong>(2) ______</strong> are recognisable in their natural form. Protein is highlighted as a key nutrient and encouraged at every meal. Fruit and vegetables are prioritised with <strong>(3) ______</strong>, while whole grains are promoted over refined grains.</p>
+                        <p>The policy addresses rising <strong>(4) ______</strong> of obesity, prediabetes, and chronic diseases linked to poor diets by encouraging a shift towards nutrient-dense foods. In doing so, it seeks to foster long-term <strong>(5) ______</strong> habits that support sustainable public health outcomes. These science-based guidelines apply <strong>(6) ______</strong> all life stages and influence national programmes such as school meals, public health campaigns, and nutrition education.</p>
+                        <p style="text-align: right; font-style: italic; color: #555;">(Adapted from https://www.hhs.gov)</p>
+                    </div>
+
+                    <!-- Passage 2: Announcement -->
+                    <div id="passage-text-2" class="reading-passage hidden">
+                        <h4 class="text-center">HEALTHY SCHOOL MEAL WORKSHOP 2026</h4>
+                        <p>In response to the updated nutrition guidelines, our school is excited to host a practical workshop <strong>(7) ______</strong> to help students prepare balanced meals. During the session, certified nutritionists will show you how to <strong>(8) ______</strong> down on sugary snacks and replace them with fresh, nutrient-dense ingredients. Participants will also learn how to read food labels carefully <strong>(9) ______</strong> making healthier choices at the supermarket. A limited <strong>(10) ______</strong> of seats are available for this hands-on cooking event, so early registration is strongly recommended. All ingredients and cooking equipment <strong>(11) ______</strong> by the school cafeteria. Join us this Saturday at 9:00 AM in Room 204 to build <strong>(12) ______</strong> habits that will energise your studies!</p>
+                    </div>
+
+                    <!-- Passage 3: Sentence Arrangement -->
+                    <div id="passage-text-3" class="reading-passage hidden">
+                        <h4 class="text-center">Reference Texts for Sentence Arrangement</h4>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 13</h5>
+                            <p><strong>a.</strong> Julian: Wow. The saxophone. That's really, really cool.</p>
+                            <p><strong>b.</strong> Adriana: Yeah, I actually play the saxophone.</p>
+                            <p><strong>c.</strong> Julian: Adriana, did you ever play an instrument?</p>
+                        </div>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 14</h5>
+                            <p><strong>a.</strong> Jerry: I've been an actor since I was ten years old. In other words, I've been an actor for twenty years.</p>
+                            <p><strong>b.</strong> Tom: Let's talk about your career. How many films have you made?</p>
+                            <p><strong>c.</strong> Tom: Wow. That's a lot! How many years have you been an actor?</p>
+                            <p><strong>d.</strong> Jerry: That's a hard question. I think I've made more than 50 films!</p>
+                            <p><strong>e.</strong> Tom: That's so impressive.</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 15</h5>
+                            <p>Dear Shopee Customer Service,</p>
+                            <p><strong>a.</strong> Therefore, could you please check and let me know how I can return this bottle and get a refund?</p>
+                            <p><strong>b.</strong> Noticeably, I have tried calling them multiple times, and they did not answer.</p>
+                            <p><strong>c.</strong> I received the product today, and I tried filing a return request as the colour was different from the one I had ordered, and the size was much smaller too.</p>
+                            <p><strong>d.</strong> For some reason, I could not get access to the shop anymore. The shop’s owner seemed to refuse to talk to me.</p>
+                            <p><strong>e.</strong> I purchased a reusable bottle from an online store on Shopee two days ago.</p>
+                            <p>Many thanks for your support!<br>Yours sincerely,<br>Lan</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 16</h5>
+                            <p><strong>a.</strong> Social media allows users to stay connected with loved ones, expand their professional network, and share ideas easily.</p>
+                            <p><strong>b.</strong> However, it also presents challenges such as privacy concerns, misinformation, and the risk of cyberbullying.</p>
+                            <p><strong>c.</strong> In today’s digital age, social media has transformed how we communicate, interact, and access information.</p>
+                            <p><strong>d.</strong> By understanding both its benefits and drawbacks, individuals can make more informed choices about how they use these platforms.</p>
+                            <p><strong>e.</strong> This article explores the impacts of social media, providing a balanced view of its advantages and disadvantages.</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 17</h5>
+                            <p><strong>a.</strong> Early data from the first quarter revealed a fifteen percent reduction in peak-hour delays and noticeably cleaner air across central wards.</p>
+                            <p><strong>b.</strong> Motorists entering the central zone had to pay a fee, with the generated revenue allocated for cycle lanes and bus routes.</p>
+                            <p><strong>c.</strong> Years of unchecked expansion of private vehicle ownership had rendered the commute in Stoneville the slowest in the region.</p>
+                            <p><strong>d.</strong> The encouraging outcomes suggested that the scheme would be expanded to other districts.</p>
+                            <p><strong>e.</strong> The city authorities implemented a simple yet controversial intervention: charging a congestion fee.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passage 4: Reading Cloze -->
+                    <div id="passage-text-4" class="reading-passage hidden">
+                        <h4 class="text-center">A Lesson in Common Sense Investing</h4>
+                        <p>A wealthy family, grown over the generations to include thousands of brothers, sisters, aunts, uncles, and cousins, owned 100% of every stock in the country. Each year, they reaped the rewards of investing: all the earnings growth that those thousands of corporations generated and all the dividends that they distributed. Each family member grew wealthier at the same pace, <strong>(18) ______</strong>. Their investment had compounded over the decades, creating enormous wealth, because the family was playing a winner’s game.</p>
+                        <p>But after a while, a few fast-talking consultants arrived on the scene, and they persuaded some “smart” cousins <strong>(19) ______</strong>. These consultants convinced the cousins to sell some of their shares in the companies to other family members and <strong>(20) ______</strong>. The consultants handled the transactions, and as brokers, they received commissions for their services. The ownership was thus rearranged among the family members.</p>
+                        <p><strong>(21) ______</strong>. Why? Because some of the return is now consumed by the consultants, and the family’s share of the generous pie that the industry of that country bakes each year—all those dividends paid, all those earnings reinvested in the business—100% at the outset, starts to decline, simply because some of the return is now consumed by the consultants.</p>
+                        <p>To make matters worse, while the family had always paid taxes on their dividends, some of the members are now also paying taxes on the capital gains they realise from their stock-swapping back and forth, <strong>(22) ______</strong>.</p>
+                        <p style="text-align: right; font-style: italic; color: #555;">(Adapted from The Little Book of Common Sense Investing)</p>
+                    </div>
+
+                    <!-- Passage 5: Reading Comprehension 1 -->
+                    <div id="passage-text-5" class="reading-passage hidden">
+                        <h4 class="text-center">Handwriting vs. Typing: How Notetaking Shapes Learning</h4>
+                        <p>For decades, students have been convinced that academic success is largely dependent upon meticulous notetaking. What has changed in recent years is not the importance of the practice but the tools used to perform it. The keyboard has subtly supplanted the pen, and with it, the nature of how information is recorded during a lecture has shifted unbeknownst to students.</p>
+                        <p>Researchers in cognitive psychology have begun to examine what this change has cost learners. In a series of comparative studies, students taking notes by hand consistently outperformed <strong>those</strong> using laptops on questions that demanded conceptual understanding, even when both groups had access to the same material. <u>The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.</u></p>
+                        <p>The act of writing by hand is slower, and that slowness appears to be its hidden virtue. Unable to capture every word, students are obliged to listen, decide what matters and condense ideas into their own phrasing. This continuous filtering, referred to as encoding by psychologists, turns out to be <strong>instrumental</strong> in aiding long-term recall. One lecturer summarised the striking contrast after reviewing her students' work: those who typed had produced transcripts, while the notebooks had produced understanding.</p>
+                        <p>It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning. Hardworking typists can summarise, while <strong>indolent</strong> writers can drift. What the research highlights is not a conclusion on devices but a question about effort: which tool, in a given context, asks more of the learner. As a ban on students' use of laptops in classrooms remains a bone of contention among tertiary institutions, the deeper challenge may be helping students recognise that what feels easier in the moment is not always what serves them best afterwards.</p>
+                        <p style="text-align: right; font-style: italic; color: #555;">(Adapted from https://www.brookings.edu)</p>
+                    </div>
+
+                    <!-- Passage 6: Reading Comprehension 2 -->
+                    <div id="passage-text-6" class="reading-passage hidden">
+                        <h4 class="text-center">Technology, Deterrence and the Battle Against Waste Crime</h4>
+                        <p>Illegal waste dumping is frequently dismissed as a local inconvenience; however, in practice it constitutes a highly organised and financially lucrative form of environmental crime. In England alone, such activity is estimated to cost the economy approximately £1 billion annually, while simultaneously imposing long-term ecological and social damage. Against this backdrop, the government has announced the establishment of a 33-member drone unit intended to enhance the detection and investigation of unlicensed waste sites. Far from being a symbolic gesture, this initiative represents a strategic shift towards a more <strong>assertive</strong> and technology-driven enforcement model. <strong>[I]</strong></p>
+                        <p>The announcement coincided with the conviction of Varun Datta at Birmingham Crown Court. Datta orchestrated the illegal disposal of more than 4,000 tonnes of municipal waste across 16 sites, including protected land and a historic manor property. By falsely declaring that the waste would be transported to a licensed facility near Sheffield, he redirected it to unauthorised locations nationwide. <strong>[II]</strong> The court ordered him to repay over £1 million, reflecting the financial benefits derived from his activities, in addition to compensation and prosecution costs. <strong>[III]</strong> Although his custodial sentence was suspended, the substantial financial penalty was intended to undermine the economic incentives that often make waste crime attractive to organised groups.</p>
+                        <p>Central to the revised strategy is the expanded role of the Environment Agency, which now integrates advanced surveillance technologies into its investigative framework. Several drones will be equipped with lidar systems capable of generating highly detailed topographical maps, enabling authorities to identify concealed or rapidly changing dumping sites. Officials argue that such innovation is necessary because organised offenders have become increasingly adept at exploiting regulatory gaps and avoiding conventional inspections. In this sense, technological monitoring is presented not as an optional enhancement but as a proportionate response to evolving criminal methods. <strong>[IV]</strong></p>
+                        <p>Nevertheless, questions remain regarding whether surveillance and financial penalties alone can deliver sustained deterrence. Critics contend that suspended prison sentences may dilute the perceived severity of the offence, potentially weakening the overall message of zero tolerance. Moreover, effective enforcement is resource-intensive and depends upon coordination between national regulators, local authorities and private landowners. Without consistent collaboration and long-term funding, even sophisticated technology may struggle to reverse entrenched patterns of illegal disposal.</p>
+                        <p>Ultimately, while drones and harsher penalties are unlikely to eradicate waste crime entirely, <strong>they</strong> signal an effort to recalibrate the balance of risk and reward that has historically favoured offenders. By combining technological precision with legal accountability, policymakers appear determined to demonstrate that environmental crime will no longer remain a low-risk, high-profit enterprise.</p>
+                        <p style="text-align: right; font-style: italic; color: #555;">(Adapted from https://www.theguardian.com)</p>
+                    </div>
+                </div>
+
+                <div class="resizer" id="resizer"></div>
+                
+                <!-- RIGHT PANEL: QUESTIONS -->
+                <div class="questions-panel" id="questions-panel">
+                    
+                    <script>
+                        function renderMCQ(qNum, options, prompt = "") {
+                            let html = `<div class="multi-choice-question" data-q-start="${qNum}" data-q-end="${qNum}">`;
+                            html += `<div class="mcq-question-text"><span class="mcq-question-number question-number-box" data-q-number="${qNum}">Question ${qNum}</span> ${prompt}</div>`;
+                            const letters = ['A', 'B', 'C', 'D'];
+                            options.forEach((opt, idx) => {
+                                html += `<div class="multi-choice-option"><label><input type="radio" name="q${qNum}" value="${letters[idx]}"> <span><strong>${letters[idx]}.</strong>&nbsp; ${opt}</span></label></div>`;
+                            });
+                            html += `</div>`;
+                            document.write(html);
+                        }
+                    </script>
+
+                    <!-- Questions Part 1 (1-6) -->
+                    <div id="questions-1" class="question-set">
+                        <script>
+                            renderMCQ(1, ["Accordingly", "Otherwise", "Nevertheless", "However"]);
+                            renderMCQ(2, ["what", "which", "whose", "who"]);
+                            renderMCQ(3, ["targets specific intake", "specific intake targets", "intake specific targets", "specific targets intake"]);
+                            renderMCQ(4, ["rates", "amounts", "degrees", "numbers"]);
+                            renderMCQ(5, ["dietetics", "diet", "dietitian", "dietary"]);
+                            renderMCQ(6, ["to", "with", "of", "for"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 2 (7-12) -->
+                    <div id="questions-2" class="question-set hidden">
+                        <script>
+                            renderMCQ(7, ["designing", "which designed", "designed", "was designed"]);
+                            renderMCQ(8, ["take", "put", "give", "cut"]);
+                            renderMCQ(9, ["in spite of", "with a view to", "on account of", "irrespective of"]);
+                            renderMCQ(10, ["amount", "level", "number", "degree"]);
+                            renderMCQ(11, ["provide", "will provide", "have provided", "will be provided"]);
+                            renderMCQ(12, ["lifeless", "lifelong", "lifeboat", "lifetime"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 3 (13-17) -->
+                    <div id="questions-3" class="question-set hidden">
+                        <div style="margin-bottom: 16px; padding: 10px; background-color: #fff3cd; border-left: 5px solid #ffecb5; font-weight: 500; color: #856404; border-radius: 4px;">
+                            👉 Đọc kỹ dữ liệu tham khảo tương ứng ở khung bài đọc để chọn đáp án sắp xếp logic nhất!
+                        </div>
+                        <script>
+                            renderMCQ(13, ["c – a – b", "b – c – a", "c – b – a", "a – c – b"]);
+                            renderMCQ(14, ["b – d – c – a – e", "c – d – b – a – e", "d – c – b – a – e", "b – c – d – e – a"]);
+                            renderMCQ(15, ["e – c – d – b – a", "e – a – d – b – c", "a – e – c – d – b", "a – c – e – b – d"]);
+                            renderMCQ(16, ["c – a – b – e – d", "a – c – b – d – e", "c – e – a – b – d", "e – c – a – d – b"]);
+                            renderMCQ(17, ["b – a – d – e – c", "c – e – b – a – d", "e – b – d – c – a", "a – e – d – c – b"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 4 (18-22) -->
+                    <div id="questions-4" class="question-set hidden">
+                        <script>
+                            renderMCQ(18, [
+                                "nor did all of whom harmonise",
+                                "so all of whom were harmonious",
+                                "and all of them were in harmony",
+                                "yet all of them did harmoniously"
+                            ]);
+                            renderMCQ(19, [
+                                "that they could earn a larger share than the other relatives",
+                                "who earns a relatively larger share than the others",
+                                "out of sharing earnings largely with other relationships",
+                                "into relating their sharing to the largesse to earn more"
+                            ]);
+                            renderMCQ(20, [
+                                "they, in return, buy some of others’ shares",
+                                "buying some returnable shares from others",
+                                "to buy some shares of others from them in return",
+                                "some of the returnable shares are bought by others"
+                            ]);
+                            renderMCQ(21, [
+                                "It is unsurprising that the distinction in the pace of growing a wealthy family begins slowly",
+                                "Additionally, the slower the pace is, the more surprisingly the family wealth begins to grow",
+                                "Unsurprisingly, the distinct growth of the family wealth begins at a slower pace, though",
+                                "To their surprise, however, the family wealth begins to grow at a distinctly slower pace"
+                            ]);
+                            renderMCQ(22, [
+                                "the family’s total wealth suffering further decreases",
+                                "the family decreases wealth further under sufferance",
+                                "the family’s total wealth decreasing to the furthermost",
+                                "the family further suffers decreases in total wealth"
+                            ]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 5 (23-30) -->
+                    <div id="questions-5" class="question-set hidden">
+                        <script>
+                            renderMCQ(23, [
+                                "introducing a recent change in the way students take notes",
+                                "challenging a long-held assumption about academic success",
+                                "promoting the use of technology in recording lectures",
+                                "questioning the significance of notetaking in education"
+                            ], "In paragraph 1, the writer is ______.");
+
+                            renderMCQ(24, [
+                                "students",
+                                "researchers",
+                                "studies",
+                                "notes"
+                            ], "The word <strong>\"those\"</strong> in paragraph 2 refers to ______.");
+
+                            renderMCQ(25, [
+                                "The modern device, along with the mental requirements of each method for the brain, is responsible for the difference in student performance.",
+                                "What explains the difference in student performance is the mental work that each method of notetaking demands, rather than the technology.",
+                                "The difference in student performance is attributable to the modern technology instead of the mental work that each method of notetaking requires.",
+                                "Regardless of the method of notetaking, the effects on the brain exhibit little difference as long as technology is involved in student performance."
+                            ], "Which of the following best paraphrases the underlined sentence in paragraph 2?");
+
+                            renderMCQ(26, [
+                                "trivial",
+                                "specific",
+                                "dramatic",
+                                "central"
+                            ], "The word <strong>\"instrumental\"</strong> in paragraph 3 is OPPOSITE in meaning to ______.");
+
+                            renderMCQ(27, [
+                                "serious",
+                                "lazy",
+                                "careful",
+                                "active"
+                            ], "The word <strong>\"indolent\"</strong> in paragraph 4 is closest in meaning to ______.");
+
+                            renderMCQ(28, [
+                                "Handwritten and typed notes lead to varied degrees of conceptual understanding.",
+                                "The slow speed of writing by hand turns out to be an advantage over typing.",
+                                "Students are unaware of the change in notetaking methods in class.",
+                                "Universities generally approve of prohibiting laptop use in classrooms."
+                            ], "Which of the following statements would the writer NOT agree with?");
+
+                            renderMCQ(29, [
+                                "Paragraph 2",
+                                "Paragraph 1",
+                                "Paragraph 3",
+                                "Paragraph 4"
+                            ], "In which paragraph does the writer mention a cognitive process?");
+
+                            renderMCQ(30, [
+                                "Paragraph 2",
+                                "Paragraph 1",
+                                "Paragraph 3",
+                                "Paragraph 4"
+                            ], "In which paragraph does the writer warn against an overgeneralisation?");
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 6 (31-40) -->
+                    <div id="questions-6" class="question-set hidden">
+                        <script>
+                            renderMCQ(31, [
+                                "offset the economic losses caused by environmental offences across the country",
+                                "address illegal dumping through a more proactive, technology-oriented approach",
+                                "increase the number of personnel responsible for environmental compliance work",
+                                "replace conventional inspection methods with fully automated monitoring systems"
+                            ], "According to paragraph 1, the establishment of the drone unit is best understood as an attempt to ______.");
+
+                            renderMCQ(32, [
+                                "hesitant and cautious",
+                                "forceful and determined",
+                                "experimental and innovative",
+                                "temporary and flexible"
+                            ], "The word <strong>“assertive”</strong> in paragraph 1 is closest in meaning to ______.");
+
+                            renderMCQ(33, [
+                                "They prevent offenders from exploiting sentencing inconsistencies within the judicial system.",
+                                "They reduce the overall administrative burden associated with prosecuting environmental offences nationwide.",
+                                "They symbolise a broader governmental commitment to technological modernisation in environmental governance.",
+                                "They help detect concealed dumping sites that traditional inspections may overlook."
+                            ], "Why are lidar-equipped drones presented as a necessary component of the revised enforcement strategy?");
+
+                            renderMCQ(34, [
+                                "Waste crime has expanded primarily because enforcement agencies underestimated its economic impact.",
+                                "Authorities are restructuring investigative practices to address increasingly adaptive criminal strategies.",
+                                "Traditional inspection systems remain adequate despite the arrival of new technological tools.",
+                                "Organised offenders have shifted towards less profitable but more discreet disposal methods."
+                            ], "Which of the following best summarises paragraph 3?");
+
+                            renderMCQ(35, [
+                                "remove the financial motivation behind organised waste crime",
+                                "highlight the symbolic importance of environmental protection",
+                                "compensate local authorities for technological investment",
+                                "replace imprisonment as the primary form of punishment"
+                            ], "According to the passage, the financial penalty imposed on Datta was intended to ______.");
+
+                            renderMCQ(36, [
+                                "Exclusive reliance on advanced aerial surveillance technologies across affected regions.",
+                                "The immediate introduction of mandatory prison sentences for all environmental offences.",
+                                "Sustained inter-agency cooperation supported by consistent financial and institutional resources.",
+                                "Comprehensive public awareness initiatives designed to discourage community-level participation."
+                            ], "According to paragraph 4, which of the following factors is identified as essential for achieving sustained effectiveness in combating illegal waste crime?");
+
+                            renderMCQ(37, [
+                                "[IV]",
+                                "[I]",
+                                "[II]",
+                                "[III]"
+                            ], "Where in the passage would the following sentence best fit?<br><i>“This case therefore served as a practical illustration of the economic logic underpinning organised waste crime.”</i>");
+
+                            renderMCQ(38, [
+                                "organised criminal groups",
+                                "patterns of illegal disposal",
+                                "drones and harsher penalties",
+                                "policymakers and regulators"
+                            ], "The word <strong>“they”</strong> in paragraph 5 refers to ______.");
+
+                            renderMCQ(39, [
+                                "Regulatory agencies previously lacked both legal authority and technological capacity to address illegal dumping effectively.",
+                                "Most individuals involved in illegal disposal activities are unaware of the long-term ecological consequences they’ve produced.",
+                                "The expansion of drone surveillance reflects widespread public dissatisfaction with current environmental policies.",
+                                "Organised waste crime has persisted partly because the anticipated financial returns have historically exceeded the enforcement risks."
+                            ], "Which of the following can be inferred from the passage?");
+
+                            renderMCQ(40, [
+                                "Illegal dumping primarily results from limited public awareness rather than coordinated criminal activity.",
+                                "Drone surveillance will gradually replace conventional inspections and permanently eliminate organised waste crime.",
+                                "The government is adopting a multifaceted strategy combining technology and heavy fines to rebalance criminal incentives.",
+                                "Financial sanctions represent the single most effective mechanism for addressing environmental offences nationwide."
+                            ], "Which of the following best summarises the passage?");
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div class="nav-arrows">
+            <button class="nav-arrow" onclick="previousQuestion()" id="prevBtn" title="Câu trước">‹</button>
+            <button class="nav-arrow" onclick="nextQuestion()" id="nextBtn" title="Câu tiếp theo">›</button>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="nav-row perScorableItem" aria-label="Questions">
+            <script>
+                function createNavPart(partNum, start, end) {
+                    let html = `<div class="footer__questionWrapper___1tZ46 multiple ${partNum===1?'selected':''}" role="tablist">
+                        <button role="tab" class="footer__questionNo___3WNct" onclick="switchToPart(${partNum})">
+                            <span><span aria-hidden="true" class="section-prefix">Part </span><span class="sectionNr" aria-hidden="true">${partNum}</span><span class="attemptedCount" aria-hidden="true">0 of ${end - start + 1}</span></span>
+                        </button>
+                        <div class="footer__subquestionWrapper___9GgoP">`;
+                    for(let i=start; i<=end; i++) {
+                        html += `<button class="subQuestion scorable-item" onclick="goToQuestion(${i})"><span class="sr-only">Question ${i}</span><span aria-hidden="true">${i}</span></button>`;
+                    }
+                    html += `</div></div>`;
+                    document.write(html);
+                }
+                createNavPart(1, 1, 6);
+                createNavPart(2, 7, 12);
+                createNavPart(3, 13, 17);
+                createNavPart(4, 18, 22);
+                createNavPart(5, 23, 30);
+                createNavPart(6, 31, 40);
+            </script>
+            
+            <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton___3FM07">
+                <i class="fa fa-check" aria-hidden="true"></i>
+                <span>Check Answers</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Context Menu for Highlights -->
+    <div id="contextMenu" class="context-menu">
+        <div id="menu-note" class="context-menu-item" onclick="addNote()">📝 Thêm ghi chú</div>
+        <div id="menu-highlight-colors" class="context-menu-item" style="display: flex; gap: 15px; justify-content: center; padding: 12px 16px;">
+            <button type="button" class="color-btn yellow" onclick="highlightText('yellow')" title="Highlight Vàng"></button>
+            <button type="button" class="color-btn green" onclick="highlightText('green')" title="Highlight Xanh"></button>
+            <button type="button" class="color-btn pink" onclick="highlightText('pink')" title="Highlight Hồng"></button>
+        </div>
+        <div id="menu-clear" class="context-menu-item" onclick="clearHighlight()">🗑️ Xóa highlight</div>
+        <div id="menu-clear-all" class="context-menu-item" onclick="clearAllHighlights()">🗑️ Xóa tất cả</div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeResultsModal()">&times;</button>
+            <h2>KẾT QUẢ BÀI THI</h2>
+            <div id="time-up-banner" class="time-up-banner">⏰ ĐÃ HẾT THỜI GIAN 50 PHÚT! Hệ thống đã tự động khóa và nộp bài của bạn.</div>
+            <div id="submit-status" style="display: none; text-align: center; margin-bottom: 15px; padding: 10px; border-radius: 4px; font-weight: bold;"></div>
+            
+            <div class="results-summary">
+                <p>Số câu đúng: <br><span id="results-score"></span> / 40</p>
+                <p>Tổng Điểm: <br><span id="results-band"></span></p>
+            </div>
+            
+            <div class="result-header-row">
+                <span>Q</span>
+                <span>Trả lời</span>
+                <span>Đáp án</span>
+            </div>
+            
+            <div id="results-details" class="results-details-container"></div>
+        </div>
+    </div>
+
+    <!-- Core Data and Logic -->
+    <script>
+    window.testMeta = {
+    "totalQuestions": 40,
+    "parts": [
+        {
+            "part": 1,
+            "start": 1,
+            "end": 6
+        },
+        {
+            "part": 2,
+            "start": 7,
+            "end": 12
+        },
+        {
+            "part": 3,
+            "start": 13,
+            "end": 17
+        },
+        {
+            "part": 4,
+            "start": 18,
+            "end": 22
+        },
+        {
+            "part": 5,
+            "start": 23,
+            "end": 30
+        },
+        {
+            "part": 6,
+            "start": 31,
+            "end": 40
+        }
+    ],
+    "correctAnswers": {
+        "1": "A",
+        "2": "B",
+        "3": "B",
+        "4": "A",
+        "5": "D",
+        "6": "A",
+        "7": "C",
+        "8": "D",
+        "9": "B",
+        "10": "C",
+        "11": "D",
+        "12": "B",
+        "13": "C",
+        "14": "A",
+        "15": "A",
+        "16": "C",
+        "17": "B",
+        "18": "C",
+        "19": "A",
+        "20": "C",
+        "21": "D",
+        "22": "D",
+        "23": "A",
+        "24": "A",
+        "25": "B",
+        "26": "A",
+        "27": "B",
+        "28": "D",
+        "29": "C",
+        "30": "D",
+        "31": "B",
+        "32": "B",
+        "33": "D",
+        "34": "B",
+        "35": "A",
+        "36": "C",
+        "37": "D",
+        "38": "C",
+        "39": "D",
+        "40": "C"
+    }
+};
+
+    window.testExplanations = {
+    "1": "<div class='explanation-content'><b>Trạng từ liên kết chỉ hệ quả/tương ứng:</b> <b>Accordingly</b> (Theo đó / Do vậy) nối tiếp câu mở đầu nêu sự chuyển dịch lớn trong hướng dẫn dinh dưỡng -> <i>Accordingly, the policy delivers a clear message...</i></div>",
+    "2": "<div class='explanation-content'><b>Đại từ quan hệ chỉ vật:</b> <b>which</b> thay thế cho cụm danh từ <i>real, whole foods</i> ở vị trí chủ ngữ mệnh đề quan hệ.</div>",
+    "3": "<div class='explanation-content'><b>Trật tự cụm danh từ:</b> Tính từ <b>specific</b> đứng trước cụm danh từ ghép <b>intake targets</b> -> <i>specific intake targets</i> (các mục tiêu lượng tiêu thụ cụ thể).</div>",
+    "4": "<div class='explanation-content'><b>Kết hợp từ cố định (Collocation):</b> <b>rising rates of</b> obesity, prediabetes, and chronic diseases = tỷ lệ béo phì, tiền tiểu đường và bệnh mãn tính ngày càng gia tăng.</div>",
+    "5": "<div class='explanation-content'><b>Từ loại (Tính từ bổ nghĩa danh từ):</b> Đứng trước danh từ <i>habits</i> cần tính từ <b>dietary</b> (thuộc về chế độ ăn uống) -> <i>dietary habits</i>.</div>",
+    "6": "<div class='explanation-content'><b>Giới từ đi với động từ 'apply':</b> Cấu trúc <b>apply to</b> somebody/something = áp dụng đối với ai/cái gì.</div>",
+    "7": "<div class='explanation-content'><b>Rút gọn mệnh đề quan hệ dạng bị động:</b> <i>a practical workshop <b>designed</b> to help...</i> (một hội thảo thực hành được thiết kế để giúp...).</div>",
+    "8": "<div class='explanation-content'><b>Cụm động từ (Phrasal verb):</b> <b>cut down on</b> something = cắt giảm lượng tiêu thụ thứ gì (<i>cut down on sugary snacks</i>).</div>",
+    "9": "<div class='explanation-content'><b>Cụm giới từ chỉ mục đích + V-ing:</b> Cấu trúc <b>with a view to + V-ing</b> = với mục đích làm gì (<i>with a view to making healthier choices</i>).</div>",
+    "10": "<div class='explanation-content'><b>Lượng từ đi với danh từ đếm được số nhiều:</b> Danh từ <i>seats</i> đếm được số nhiều -> dùng <b>A limited number of seats</b>.</div>",
+    "11": "<div class='explanation-content'><b>Câu bị động thì tương lai đơn:</b> Chủ ngữ vật <i>All ingredients and cooking equipment</i> chia bị động tương lai đơn -> <b>will be provided</b> by the school cafeteria.</div>",
+    "12": "<div class='explanation-content'><b>Từ vựng theo ngữ cảnh:</b> <b>build lifelong habits</b> = xây dựng những thói quen bền vững suốt đời.</div>",
+    "13": "<div class='explanation-content'><b>Hội thoại 3 lượt lời:</b> c (Julian hỏi Adriana có từng chơi nhạc cụ nào không) -> b (Adriana trả lời có chơi kèn saxophone) -> a (Julian khen ngầu). Thứ tự: <b>c – b – a</b>.</div>",
+    "14": "<div class='explanation-content'><b>Hội thoại 5 lượt lời:</b> b (Tom hỏi Jerry đã đóng bao nhiêu phim) -> d (Jerry trả lời hơn 50 phim) -> c (Tom ngạc nhiên và hỏi số năm làm nghề) -> a (Jerry đáp đã đóng phim 20 năm từ năm 10 tuổi) -> e (Tom bày tỏ sự ngưỡng mộ). Thứ tự: <b>b – d – c – a – e</b>.</div>",
+    "15": "<div class='explanation-content'><b>Thư khiếu nại dịch vụ thương mại điện tử:</b> e (Nêu thời điểm mua bình nước trên Shopee 2 ngày trước) -> c (Trình bày lỗi sai màu và kích cỡ khi nhận hàng) -> d (Nêu việc không truy cập được vào shop) -> b (Bổ sung việc đã gọi nhiều lần không ai nghe máy) -> a (Câu kết <i>Therefore...</i> đề nghị hỗ trợ hoàn tiền). Thứ tự: <b>e – c – d – b – a</b>.</div>",
+    "16": "<div class='explanation-content'><b>Đoạn văn giới thiệu bài viết về mạng xã hội:</b> c (Câu mở đầu khái quát vai trò của mạng xã hội) -> e (Nêu mục đích bài viết cung cấp góc nhìn cân bằng về lợi và hại) -> a (Phân tích mặt lợi ích) -> b (Chuyển ý mặt thách thức <i>However...</i>) -> d (Câu kết khuyên người dùng lựa chọn sáng suốt). Thứ tự: <b>c – e – a – b – d</b>.</div>",
+    "17": "<div class='explanation-content'><b>Đoạn văn về giải pháp thu phí chống ùn tắc giao thông:</b> c (Thực trạng kẹt xe nghiêm trọng ở Stoneville) -> e (Giải pháp của chính quyền: thu phí ùn tắc) -> b (Cơ chế vận hành và sử dụng nguồn thu) -> a (Kết quả tích cực sau quý đầu tiên) -> d (Kế hoạch nhân rộng sang các quận khác). Thứ tự: <b>c – e – b – a – d</b>.</div>",
+    "18": "<div class='explanation-content'><b>Mệnh đề đẳng lập chỉ sự bổ sung:</b> Nối tiếp với vế trước <i>Each family member grew wealthier at the same pace</i> bằng liên từ <b>and</b> và đại từ tân ngữ <b>all of them</b> sau giới từ <i>of</i> -> <b>and all of them were in harmony</b>.</div>",
+    "19": "<div class='explanation-content'><b>Mệnh đề danh ngữ sau 'persuade sb':</b> Cấu trúc <b>persuade sb that + S + V</b> (thuyết phục ai rằng...) -> <b>that they could earn a larger share than the other relatives</b>.</div>",
+    "20": "<div class='explanation-content'><b>Cấu trúc song song với động từ nguyên mẫu có 'to':</b> Song song với cụm <i>to sell some of their shares...</i> nối bằng liên từ <i>and</i> -> <b>to buy some shares of others from them in return</b>.</div>",
+    "21": "<div class='explanation-content'><b>Câu chủ đề chuyển ý tương phản:</b> Mở đầu đoạn 3 bằng quan hệ tương phản <b>however</b> để dẫn vào câu hỏi <i>Why?</i> giải thích nguyên nhân tài sản tăng chậm lại do phí môi giới (Đáp án D).</div>",
+    "22": "<div class='explanation-content'><b>Mệnh đề chính của câu phức:</b> Hoàn thiện mệnh đề chính sau mệnh đề nhượng bộ <i>while...</i> ở đầu câu -> <b>the family further suffers decreases in total wealth</b>.</div>",
+    "23": "<div class='explanation-content'><b>Mục đích đoạn 1:</b> Đoạn 1 giới thiệu sự thay thế âm thầm của bàn phím đối với cây bút trong việc ghi chép bài giảng (Đáp án A).<br><br>Trích dẫn: \"<i>The keyboard has subtly supplanted the pen, and with it, the nature of how information is recorded during a lecture has shifted unbeknownst to students.</i>\"</div>",
+    "24": "<div class='explanation-content'><b>Đại từ quy chiếu:</b> <b>those</b> trong cụm <i>those using laptops</i> thay thế cho danh từ <b>students</b> ở đầu câu (<i>students taking notes by hand...</i>).<br><br>Trích dẫn: \"<i>students taking notes by hand consistently outperformed those using laptops on questions that demanded conceptual understanding</i>\"</div>",
+    "25": "<div class='explanation-content'><b>Diễn giải câu gạch chân (Paraphrase):</b> Diễn đạt chuẩn xác cấu trúc <i>lies less in X than in Y</i> (nằm ở hoạt động tư duy của não bộ hơn là bản thân công nghệ) (Đáp án B).<br><br>Trích dẫn: \"<i>The reason, according to the researchers, lies less in the technology itself than in what each method asks of the brain.</i>\"</div>",
+    "26": "<div class='explanation-content'><b>Từ trái nghĩa:</b> <b>instrumental</b> (đóng vai trò then chốt, thiết yếu) trái nghĩa với <b>trivial</b> (tầm thường, không đáng kể).<br><br>Trích dẫn: \"<i>This continuous filtering, referred to as encoding by psychologists, turns out to be instrumental in aiding long-term recall.</i>\"</div>",
+    "27": "<div class='explanation-content'><b>Từ đồng nghĩa:</b> <b>indolent</b> (lười biếng, thiếu tập trung — đối lập với <i>hardworking</i> ở cùng câu) đồng nghĩa với <b>lazy</b>.<br><br>Trích dẫn: \"<i>Hardworking typists can summarise, while indolent writers can drift.</i>\"</div>",
+    "28": "<div class='explanation-content'><b>Tìm nhận định tác giả KHÔNG đồng tình:</b> Đoạn 4 nêu rõ lệnh cấm laptop vẫn là vấn đề gây tranh cãi (<i>remains a bone of contention among tertiary institutions</i>), chứ không phải được đồng thuận rộng rãi (Đáp án D).<br><br>Trích dẫn: \"<i>As a ban on students' use of laptops in classrooms remains a bone of contention among tertiary institutions</i>\"</div>",
+    "29": "<div class='explanation-content'><b>Tìm đoạn chứa thông tin:</b> <b>Đoạn 3</b> giải thích quá trình nhận thức mang tên <i>encoding</i> (mã hóa thông tin) giúp ghi nhớ dài hạn.<br><br>Trích dẫn: \"<i>This continuous filtering, referred to as encoding by psychologists, turns out to be instrumental in aiding long-term recall.</i>\"</div>",
+    "30": "<div class='explanation-content'><b>Tìm đoạn chứa thông tin:</b> Câu đầu <b>Đoạn 4</b> cảnh báo chống lại sự khái quát hóa phiến diện (<i>It would be misleading, of course, to claim that handwriting is inherently superior...</i>).<br><br>Trích dẫn: \"<i>It would be misleading, of course, to claim that handwriting is inherently superior or that all keyboards undermine learning.</i>\"</div>",
+    "31": "<div class='explanation-content'><b>Tìm thông tin chi tiết đoạn 1:</b> Việc thành lập đội bay không người lái thể hiện sự chuyển dịch chiến lược sang mô hình thực thi quyết đoán và dựa trên công nghệ hơn (Đáp án B).<br><br>Trích dẫn: \"<i>Far from being a symbolic gesture, this initiative represents a strategic shift towards a more assertive and technology-driven enforcement model.</i>\"</div>",
+    "32": "<div class='explanation-content'><b>Từ đồng nghĩa theo ngữ cảnh:</b> <b>assertive</b> (quyết đoán, mạnh mẽ) đồng nghĩa với <b>forceful and determined</b>.<br><br>Trích dẫn: \"<i>this initiative represents a strategic shift towards a more assertive and technology-driven enforcement model.</i>\"</div>",
+    "33": "<div class='explanation-content'><b>Tìm thông tin chi tiết đoạn 3:</b> Drone trang bị hệ thống lidar tạo bản đồ địa hình chi tiết giúp cơ quan chức năng phát hiện các bãi đổ trộm bị che giấu hoặc thay đổi nhanh chóng mà thanh tra truyền thống dễ bỏ sót (Đáp án D).<br><br>Trích dẫn: \"<i>Several drones will be equipped with lidar systems capable of generating highly detailed topographical maps, enabling authorities to identify concealed or rapidly changing dumping sites.</i>\"</div>",
+    "34": "<div class='explanation-content'><b>Tóm tắt đoạn 3:</b> Cơ quan Môi trường tái cấu trúc phương thức điều tra bằng công nghệ giám sát tiên tiến để đối phó với thủ đoạn ngày càng tinh vi, thích nghi nhanh của tội phạm (Đáp án B).<br><br>Trích dẫn: \"<i>Officials argue that such innovation is necessary because organised offenders have become increasingly adept at exploiting regulatory gaps and avoiding conventional inspections.</i>\"</div>",
+    "35": "<div class='explanation-content'><b>Tìm thông tin chi tiết đoạn 2:</b> Khoản phạt tài chính lớn đối với Datta nhằm làm suy yếu/triệt tiêu động cơ kinh tế khiến tội phạm rác thải trở nên hấp dẫn với các băng nhóm có tổ chức (Đáp án A).<br><br>Trích dẫn: \"<i>the substantial financial penalty was intended to undermine the economic incentives that often make waste crime attractive to organised groups.</i>\"</div>",
+    "36": "<div class='explanation-content'><b>Tìm thông tin chi tiết đoạn 4:</b> Để đạt hiệu quả bền vững, cần sự phối hợp liên ngành chặt chẽ cùng nguồn tài chính và thể chế dài hạn ổn định (Đáp án C).<br><br>Trích dẫn: \"<i>Without consistent collaboration and long-term funding, even sophisticated technology may struggle to reverse entrenched patterns of illegal disposal.</i>\"</div>",
+    "37": "<div class='explanation-content'><b>Chèn câu vào vị trí thích hợp:</b> Đặt tại <b>[III]</b> ngay sau câu nêu mức phạt hơn 1 triệu bảng của Datta để tổng kết rằng vụ án này minh họa rõ logic kinh tế đằng sau tội phạm rác thải, trước khi câu sau bàn về mức phạt tiền nhằm triệt tiêu động cơ kinh tế.<br><br>Trích dẫn: \"<i>The court ordered him to repay over £1 million, reflecting the financial benefits derived from his activities, in addition to compensation and prosecution costs.</i>\"</div>",
+    "38": "<div class='explanation-content'><b>Đại từ quy chiếu:</b> <b>they</b> ở đoạn 5 thay thế cho chủ ngữ số nhiều <b>drones and harsher penalties</b> ở đầu câu.<br><br>Trích dẫn: \"<i>Ultimately, while drones and harsher penalties are unlikely to eradicate waste crime entirely, they signal an effort to recalibrate the balance of risk and reward that has historically favoured offenders.</i>\"</div>",
+    "39": "<div class='explanation-content'><b>Suy luận từ bài đọc (Inference):</b> Suy ra từ cụm <i>recalibrate the balance of risk and reward that has historically favoured offenders</i> và <i>low-risk, high-profit enterprise</i> ở đoạn 5: tội phạm rác thải tồn tại dai dẳng một phần vì lợi nhuận kỳ vọng trước đây luôn vượt xa rủi ro bị xử lý (Đáp án D).<br><br>Trích dẫn: \"<i>they signal an effort to recalibrate the balance of risk and reward that has historically favoured offenders.</i>\"</div>",
+    "40": "<div class='explanation-content'><b>Tóm tắt toàn bài:</b> Chính phủ đang áp dụng chiến lược đa diện kết hợp công nghệ giám sát (drones/lidar) và chế tài tài chính mạnh để tái cân bằng cán cân rủi ro – lợi nhuận của tội phạm rác thải (Đáp án C).<br><br>Trích dẫn: \"<i>By combining technological precision with legal accountability, policymakers appear determined to demonstrate that environmental crime will no longer remain a low-risk, high-profit enterprise.</i>\"</div>"
+};
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const launchScreen = document.getElementById('launchScreen');
+        const app = document.getElementById('app');
+        const startNormalBtn = document.getElementById('startNormalBtn');
+        const launchTitle = document.getElementById('launchTestTitle');
+        if (launchTitle && document.title) { launchTitle.textContent = document.title; }
+        
+        const adCloseBtn = document.querySelector('.ad-close');
+        if (adCloseBtn) {
+            adCloseBtn.addEventListener('click', () => {
+                const headerRight = document.querySelector('.header-right');
+                if (headerRight) headerRight.style.display = 'none';
+            });
+        }
+
+        let examStarted = false;
+        let currentStudentName = "";
+        let currentStudentClass = "";
+
+        const beginExam = () => {
+            if (examStarted) return;
+            const nameInput = document.getElementById('studentName');
+            const classInput = document.getElementById('studentClass');
+            const errorMsg = document.getElementById('launchError');
+            
+            if (!nameInput.value.trim() || !classInput.value.trim()) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+            currentStudentName = nameInput.value.trim();
+            currentStudentClass = classInput.value.trim();
+            examStarted = true;
+            
+            launchScreen.style.display = 'none';
+            app.style.display = 'block';
+            initialize();
+        };
+
+        if (startNormalBtn) { startNormalBtn.addEventListener('click', beginExam); }
+        
+        const testMeta = window.testMeta;
+        const partRanges = testMeta.parts;
+        const correctAnswers = testMeta.correctAnswers;
+        const totalQuestions = testMeta.totalQuestions;
+
+        let currentPassage = partRanges[0]?.part || 1;
+        let currentQuestion = partRanges[0]?.start || 1;
+        let timeInSeconds = 3000; // 50 phút
+        let timerInterval;
+        let hasSubmitted = false;
+        
+        const markedQuestions = new Set();
+        const timerDisplay = document.querySelector('.timer-display');
+        const timerLockedBadge = document.getElementById('timer-locked-badge');
+        const deliverButton = document.getElementById('deliver-button');
+        const resizer = document.getElementById('resizer');
+        const passagePanel = document.getElementById('passage-panel');
+        
+        let pendingSelectionRange = null;
+        let activeAnnotationTarget = null;
+        const contextMenu = document.getElementById('contextMenu');
+
+        const bookmarkIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>';
+
+        function initialize() {
+            startTimer();
+            switchToPart(partRanges[0]?.part || 1);
+            
+            document.body.addEventListener('input', updateAllIndicators);
+            document.body.addEventListener('change', updateAllIndicators);
+            deliverButton.addEventListener('click', () => {
+                if (hasSubmitted) return;
+                if(confirm("Bạn có chắc chắn muốn nộp bài? Hệ thống sẽ ghi nhận điểm ngay lập tức.")){
+                    checkAnswers(false);
+                }
+            });
+            
+            document.querySelectorAll('.multi-choice-question').forEach(el => {
+                el.addEventListener('click', (ev) => {
+                    if (ev.target.closest('input, label, .explanation-box, .mark-toggle-btn')) { return; }
+                    const qNum = parseInt(el.dataset.qStart, 10);
+                    if (currentQuestion !== qNum) { goToQuestion(qNum); }
+                });
+            });
+            
+            resizer.addEventListener('mousedown', initResize, false);
+            initializeContextMenu();
+            initializeQuestionMarkers();
+        }
+
+        function highlightEvidenceInPassage(explanationText) {
+            let targetPhrase = "";
+            let evidenceMatch = explanationText.match(/Trích dẫn:\s*(.*?)(<\/div>|$)/i);
+            if (evidenceMatch) {
+                targetPhrase = evidenceMatch[1].replace(/<[^>]+>/g, '').replace(/["“”]/g, '').trim();
+            }
+            if (!targetPhrase) return;
+
+            let cleanQuery = targetPhrase.replace(/^\.\.\./, "").replace(/\.\.\.$/, "").trim();
+            if (!cleanQuery) return;
+
+            const currentPassageEl = passagePanel.querySelector('.reading-passage:not(.hidden)');
+            if (!currentPassageEl) return;
+
+            currentPassageEl.querySelectorAll('.highlight-blue').forEach(span => {
+                const parent = span.parentNode;
+                while (span.firstChild) { parent.insertBefore(span.firstChild, span); }
+                parent.removeChild(span);
+                parent.normalize(); 
+            });
+
+            const walker = document.createTreeWalker(currentPassageEl, NodeFilter.SHOW_TEXT, null, false);
+            const textNodes = [];
+            let fullText = "";
+            let node;
+            
+            while (node = walker.nextNode()) {
+                textNodes.push({
+                    node: node,
+                    start: fullText.length,
+                    end: fullText.length + node.nodeValue.length
+                });
+                fullText += node.nodeValue;
+            }
+
+            const searchStr = cleanQuery.replace(/\s+/g, ' ').trim();
+            const pattern = searchStr.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+            const regex = new RegExp(pattern, 'i');
+            
+            const fuzzyMatch = fullText.match(regex);
+            
+            if (fuzzyMatch) {
+                const matchStartIdx = fuzzyMatch.index;
+                const matchEndIdx = fuzzyMatch.index + fuzzyMatch[0].length;
+                
+                const nodesToWrap = [];
+                for (let i = 0; i < textNodes.length; i++) {
+                    const map = textNodes[i];
+                    if (map.end <= matchStartIdx) continue;
+                    if (map.start >= matchEndIdx) break;
+
+                    const startOffset = Math.max(0, matchStartIdx - map.start);
+                    const endOffset = Math.min(map.node.nodeValue.length, matchEndIdx - map.start);
+                    nodesToWrap.push({ node: map.node, startOffset, endOffset });
+                }
+
+                nodesToWrap.reverse().forEach(info => {
+                    const n = info.node;
+                    if (info.startOffset === 0 && info.endOffset === n.nodeValue.length) {
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        n.parentNode.insertBefore(span, n);
+                        span.appendChild(n);
+                    } else {
+                        n.splitText(info.endOffset);
+                        const splitMid = n.splitText(info.startOffset);
+                        
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        
+                        n.parentNode.insertBefore(span, splitMid);
+                        span.appendChild(splitMid);
+                    }
+                });
+
+                const firstHighlight = currentPassageEl.querySelector('.highlight-blue');
+                if (firstHighlight) {
+                    firstHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        function checkAnswers(isAutoLocked = false) {
+            if (hasSubmitted) return;
+            hasSubmitted = true;
+            
+            const allInputs = document.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => { input.disabled = true; });
+            deliverButton.disabled = true;
+            deliverButton.style.cursor = 'not-allowed';
+
+            if (isAutoLocked) {
+                deliverButton.innerHTML = '🔒 Đã Khóa (Hết giờ)';
+                timerLockedBadge.style.display = 'inline-block';
+                document.getElementById('time-up-banner').style.display = 'block';
+            } else {
+                deliverButton.innerHTML = '<i class="fa fa-check"></i> Đã Nộp';
+            }
+            
+            const timeTakenSecs = 3000 - timeInSeconds;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            let score = 0;
+            const resultsDetailsContainer = document.getElementById('results-details');
+            resultsDetailsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const correctAnswer = correctAnswers[String(i)];
+                let userAnswer = '';
+                let isCorrect = false;
+                let userAnswerDisplay = '-';
+
+                const questionContainer = document.querySelector(`.multi-choice-question[data-q-start="${i}"]`);
+                const checkedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+                if (checkedRadio) {
+                    userAnswer = checkedRadio.value;
+                    userAnswerDisplay = userAnswer;
+                    isCorrect = (userAnswer === correctAnswer);
+                    
+                    const userLabel = checkedRadio.closest('.multi-choice-option');
+                    if (userLabel) { userLabel.classList.add(isCorrect ? 'correct' : 'incorrect'); }
+                }
+                
+                if (isCorrect) { 
+                    score++; 
+                } else if (questionContainer) {
+                    const correctOptionEl = questionContainer.querySelector(`input[value="${correctAnswer}"]`);
+                    if (correctOptionEl) {
+                        const correctLabel = correctOptionEl.closest('.multi-choice-option');
+                        if (correctLabel) { correctLabel.classList.add('correct-answer-highlight'); }
+                    }
+                }
+
+                if (window.testExplanations && window.testExplanations[i] && questionContainer) {
+                    let expElement = document.createElement('div');
+                    expElement.className = 'explanation-box show';
+                    expElement.dataset.forQ = i;
+                    
+                    let explainText = window.testExplanations[i];
+                    let hasEvidence = explainText.toLowerCase().includes("trích dẫn");
+                    let titleHtml = hasEvidence ? `<div class="explanation-title">💡 Giải thích Câu ${i} <span style="font-size: 13px; font-weight: normal; color: #e91e63;">(Bấm vào đây để xem vị trí minh chứng)</span>:</div>` : `<div class="explanation-title">💡 Giải thích Câu ${i}:</div>`;
+                    
+                    expElement.innerHTML = `${titleHtml}<div>${explainText}</div>`;
+                    
+                    if (hasEvidence) {
+                        expElement.addEventListener('click', () => { highlightEvidenceInPassage(window.testExplanations[i]); });
+                    }
+                    
+                    if (!questionContainer.querySelector(`.explanation-box[data-for-q="${i}"]`)) { 
+                        questionContainer.appendChild(expElement); 
+                    }
+                }
+                   
+                const statusIcon = isCorrect ? '✓' : '✗';
+                const resultRow = `
+                    <div class="result-row ${isCorrect ? 'correct' : 'incorrect'}">
+                        <span class="q-num">Q${i}</span>
+                        <span class="user-ans">${statusIcon} ${userAnswerDisplay}</span>
+                        <span class="correct-ans">${correctAnswer}</span>
+                    </div>`;
+                resultsDetailsContainer.innerHTML += resultRow;
+                
+                const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                if (navButton) {
+                    navButton.classList.remove('answered', 'active');
+                    navButton.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            }
+            
+            const finalScore = (score * (10 / totalQuestions)).toFixed(2);
+            
+            document.getElementById('results-score').textContent = score;
+            document.getElementById('results-band').textContent = finalScore;
+            document.getElementById('results-modal').classList.remove('hidden');
+
+            sendResultsToGoogle(score, finalScore, timeTakenSecs);
+        }
+
+        function sendResultsToGoogle(scoreCount, finalScore, timeTakenSecs) {
+            const statusDiv = document.getElementById('submit-status');
+            statusDiv.style.display = 'block';
+            statusDiv.style.backgroundColor = '#fff3cd';
+            statusDiv.style.color = '#856404';
+            statusDiv.textContent = '⏳ Đang lưu bảng điểm vào hệ thống...';
+
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            const minutes = Math.floor(timeTakenSecs / 60);
+            const seconds = timeTakenSecs % 60;
+            const timeStr = seconds > 0 ? `${minutes} phút ${seconds} giây` : `${minutes} phút`;
+
+            const numericScore = parseFloat(finalScore);
+            let rank = 'Under Average';
+            if (numericScore >= 8.5) rank = 'Excellent';
+            else if (numericScore >= 7.0) rank = 'Good';
+            else if (numericScore >= 5.0) rank = 'Average';
+
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzBdPDhh3R6oEBQhXtslh1nQCr0tG10NY7RULcvjavcW1xIuDDFwpLKrIuJT3P8zZsNEg/exec';
+
+            const params = new URLSearchParams();
+            params.append('submitDate', dateStr);
+            params.append('timeTaken', timeStr);
+            params.append('studentName', currentStudentName);
+            params.append('studentClass', currentStudentClass);
+            params.append('examCode', '502');
+            params.append('score', scoreCount);
+            params.append('bandScore', finalScore);
+            params.append('rank', rank);
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                params.append(`q${i}`, checked ? checked.value : '-');
+            }
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(() => {
+                statusDiv.style.backgroundColor = '#d4edda';
+                statusDiv.style.color = '#155724';
+                statusDiv.textContent = '✅ Kết quả làm bài đã được lưu vào hệ thống thành công!';
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                statusDiv.style.backgroundColor = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+                statusDiv.textContent = '⚠️ Mạng lỗi. Hãy chụp ảnh màn hình điểm số báo cho giáo viên!';
+            });
+        }
+
+        window.closeResultsModal = function() { document.getElementById('results-modal').classList.add('hidden'); }
+
+        function switchToPart(partNumber) {
+            currentPassage = partNumber;
+            document.querySelectorAll('.reading-passage, .question-set, .part-header').forEach(el => { el.classList.add('hidden'); });
+            
+            document.getElementById(`passage-text-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`questions-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`part-header-${partNumber}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.footer__questionWrapper___1tZ46').forEach((wrapper, index) => { 
+                wrapper.classList.toggle('selected', (index + 1) === partNumber); 
+            });
+            
+            passagePanel.scrollTop = 0;
+            document.getElementById('questions-panel').scrollTop = 0;
+            
+            const match = partRanges.find(p => p.part === partNumber);
+            if(match) goToQuestion(match.start);
+        }
+        
+        function goToQuestion(qNum) {
+            currentQuestion = qNum;
+            const match = partRanges.find(p => qNum >= p.start && qNum <= p.end);
+            const passageNumber = match ? match.part : 1;
+            
+            if (currentPassage !== passageNumber) { 
+                switchToPart(passageNumber); 
+                return; 
+            }
+            
+            let targetEl = document.querySelector(`.multi-choice-question[data-q-start="${qNum}"]`);
+            if (targetEl) {
+                document.querySelectorAll('.multi-choice-question').forEach(el => el.style.border = '2px solid #f0f0f0');
+                targetEl.style.border = '2px solid #4a90e2';
+                
+                const panel = document.getElementById('questions-panel');
+                const panelRect = panel.getBoundingClientRect();
+                const elementRect = targetEl.getBoundingClientRect();
+                if (elementRect.top < panelRect.top || elementRect.bottom > panelRect.bottom) { 
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                }
+            }
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => btn.classList.remove('active'));
+            const activeNav = Array.from(document.querySelectorAll('.subQuestion')).find(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const num = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                return num === currentQuestion;
+            });
+            if (activeNav) { activeNav.classList.add('active'); }
+        }
+        
+        window.nextQuestion = () => { if(currentQuestion < totalQuestions) goToQuestion(currentQuestion + 1); };
+        window.previousQuestion = () => { if(currentQuestion > 1) goToQuestion(currentQuestion - 1); };
+        
+        window.switchToPart = switchToPart;
+        window.goToQuestion = goToQuestion;
+
+        function updateAllIndicators() { 
+            partRanges.forEach(range => {
+                let answeredCount = 0; 
+                for (let i = range.start; i <= range.end; i++) { 
+                    if (document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++; 
+                }
+                const partHeader = document.querySelector(`.footer__questionNo___3WNct[onclick="switchToPart(${range.part})"]`);
+                if (partHeader) { 
+                    const countSpan = partHeader.querySelector('.attemptedCount'); 
+                    if (countSpan) countSpan.textContent = `${answeredCount} of ${range.end - range.start + 1}`; 
+                }
+            }); 
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const qNum = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                if (!isNaN(qNum) && document.querySelector(`input[name="q${qNum}"]:checked`)) { 
+                    btn.classList.add('answered'); 
+                } else { 
+                    btn.classList.remove('answered'); 
+                }
+            });
+        }
+
+        function updateTimerDisplay() {
+            const displaySeconds = Math.max(timeInSeconds, 0);
+            const minutes = Math.floor(displaySeconds / 60);
+            const seconds = displaySeconds % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if(displaySeconds < 300) { timerDisplay.style.color = '#dc3545'; } 
+        }
+
+        function startTimer() {
+            if (hasSubmitted) return;
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => { 
+                timeInSeconds = Math.max(timeInSeconds - 1, 0); 
+                updateTimerDisplay(); 
+                if (timeInSeconds <= 0) { 
+                    timeInSeconds = 0;
+                    updateTimerDisplay(); 
+                    clearInterval(timerInterval);
+                    timerInterval = null; 
+                    checkAnswers(true);
+                } 
+            }, 1000);
+        }
+        
+        function initResize(e) {
+            e.preventDefault(); const startX = e.clientX; const startWidth = passagePanel.offsetWidth;
+            const doDrag = (ev) => { 
+                const newWidth = startWidth + ev.clientX - startX; 
+                if (newWidth > 200 && (document.body.clientWidth - newWidth - resizer.offsetWidth) > 300) { 
+                    passagePanel.style.flex = `0 0 ${newWidth}px`; 
+                } 
+            };
+            const stopDrag = () => { 
+                window.removeEventListener('mousemove', doDrag, false); 
+                window.removeEventListener('mouseup', stopDrag, false); 
+            };
+            window.addEventListener('mousemove', doDrag, false); window.addEventListener('mouseup', stopDrag, false);
+        }
+
+        function initializeQuestionMarkers() { 
+            for (let i = 1; i <= totalQuestions; i++) { 
+                const anchor = document.querySelector(`.mcq-question-number[data-q-number="${i}"]`); 
+                if(anchor) {
+                    const button = document.createElement('button'); button.type = 'button';
+                    button.className = 'mark-toggle-btn';
+                    button.setAttribute('aria-label', `Đánh dấu câu ${i}`); 
+                    button.innerHTML = bookmarkIcon;
+                    button.addEventListener('click', (e) => { 
+                        e.stopPropagation(); 
+                        const isMarked = markedQuestions.has(i);
+                        if (isMarked) { markedQuestions.delete(i); } else { markedQuestions.add(i); }
+                        
+                        button.classList.toggle('marked', !isMarked);
+                        const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                        if (navButton) navButton.classList.toggle('marked', !isMarked);
+                    });
+                    anchor.parentNode.appendChild(button);
+                }
+            } 
+        }
+
+        function handleTextSelection(event) {
+            const selection = window.getSelection();
+            if (!selection || selection.rangeCount === 0 || selection.isCollapsed || !selection.toString().trim()) { return; }
+            
+            const anchor = selection.anchorNode; const focus = selection.focusNode;
+            const inPanels = node => node && (passagePanel.contains(node) || document.getElementById('questions-panel').contains(node));
+            if (!(inPanels(anchor) && inPanels(focus))) return;
+
+            pendingSelectionRange = selection.getRangeAt(0).cloneRange();
+            activeAnnotationTarget = null;
+            
+            document.getElementById('menu-highlight-colors').style.display = 'flex'; 
+            document.getElementById('menu-note').style.display = 'flex'; 
+            document.getElementById('menu-clear').style.display = 'none'; 
+            document.getElementById('menu-clear-all').style.display = 'none';
+            
+            const menuHeight = contextMenu.offsetHeight; const menuWidth = contextMenu.offsetWidth;
+            let left = event.pageX; let top = event.pageY - menuHeight - 8;
+            if (left + menuWidth > window.innerWidth) left = window.innerWidth - menuWidth - 8;
+            if (left < 8) left = 8; if (top < 8) top = event.pageY + 8;
+            
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = `${left}px`; 
+            contextMenu.style.top = `${top}px`;
+        }
+
+        function initializeContextMenu() {
+            [passagePanel, document.getElementById('questions-panel')].forEach(panel => { 
+                panel.addEventListener('mouseup', (e) => { setTimeout(() => handleTextSelection(e), 0); }); 
+            });
+            document.addEventListener('click', (e) => {
+                if (contextMenu.contains(e.target)) return;
+                const annotation = e.target.closest(`.annotation-highlight, .annotation-note`);
+                if (annotation && !annotation.classList.contains('highlight-blue')) { 
+                    activeAnnotationTarget = annotation; pendingSelectionRange = null; window.getSelection().removeAllRanges();
+                    document.getElementById('menu-highlight-colors').style.display = 'none'; 
+                    document.getElementById('menu-note').style.display = 'none'; 
+                    document.getElementById('menu-clear').style.display = 'flex'; 
+                    document.getElementById('menu-clear-all').style.display = 'flex';
+                    
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = `${e.pageX}px`; contextMenu.style.top = `${e.pageY}px`;
+                    return; 
+                }
+                contextMenu.style.display = 'none';
+            });
+        }
+
+        function applyAnnotation(type, noteText = '', color = 'yellow') {
+            if (!pendingSelectionRange) { contextMenu.style.display = 'none'; return; }
+            const range = pendingSelectionRange;
+            
+            const span = document.createElement('span');
+            span.classList.add('annotation', type === 'highlight' ? 'annotation-highlight' : 'annotation-note');
+            if (type === 'highlight') {
+                span.classList.add(`highlight-${color}`);
+            } else {
+                span.setAttribute('data-note', noteText);
+            }
+            
+            try {
+                range.surroundContents(span);
+            } catch(e) { }
+            contextMenu.style.display = 'none';
+            window.getSelection().removeAllRanges();
+        }
+
+        window.highlightText = (color) => applyAnnotation('highlight', '', color);
+        window.addNote = () => { 
+            const note = prompt('Nhập nội dung ghi chú:'); 
+            if (note) applyAnnotation('note', note.trim()); 
+            else contextMenu.style.display = 'none';
+        };
+        window.clearHighlight = () => { 
+            if (activeAnnotationTarget) { 
+                const parent = activeAnnotationTarget.parentNode;
+                while (activeAnnotationTarget.firstChild) { parent.insertBefore(activeAnnotationTarget.firstChild, activeAnnotationTarget); }
+                parent.removeChild(activeAnnotationTarget);
+            } 
+            contextMenu.style.display = 'none'; 
+        };
+        window.clearAllHighlights = () => { 
+            document.querySelectorAll(`.annotation-highlight:not(.highlight-blue), .annotation-note`).forEach(el => {
+                const parent = el.parentNode;
+                while (el.firstChild) { parent.insertBefore(el.firstChild, el); }
+                parent.removeChild(el);
+            });
+            contextMenu.style.display = 'none'; 
+        };
+    });
+    </script>
+</body>
+</html>

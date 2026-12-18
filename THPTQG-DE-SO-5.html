@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600&display=swap" rel="stylesheet">
+    <title>THPTQG- ĐỀ SỐ 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background-color: #ffffff; line-height: 1.4; font-size: 16px; }
+        .header { background: linear-gradient(120deg, #e9eefb, #dfe7ff, #e9eefb); background-size: 200% 200%; animation: bannerFlow 8s ease-in-out infinite; padding: 10px 20px; border-bottom: 1px solid #d7def5; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap; position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; }
+        .header-right { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; justify-content: flex-start; }
+        .header-ad { display: inline-flex; align-items: center; gap: 0; padding: 4px 10px; border-radius: 14px; border: 1px solid rgba(215, 222, 245, 0.9); background: rgba(255, 255, 255, 0.24); backdrop-filter: blur(4px); text-decoration: none; color: inherit; box-shadow: 0 10px 24px rgba(33, 58, 128, 0.12); min-width: 180px; max-width: calc(100% - 70px); width: auto; flex: 1 1 auto; height: 48px; overflow: hidden; cursor: pointer;}
+        .header-ad:hover { background: rgba(255, 255, 255, 0.5); }
+        .ad-copy { display: flex; flex-direction: column; gap: 0; width: 100%; overflow: hidden; position: relative; }
+        .ad-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #6b7ac7; margin: 0; font-weight: 700; }
+        .ad-marquee { display: flex; gap: 24px; width: 100%; align-items: center; padding-left: 4px; }
+        .ad-headline { margin: 0; font-size: 16px; font-weight: 800; color: #1c2566; white-space: nowrap; }
+        .ad-loop { display: flex; gap: 40px; }
+        .ad-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #cdd6f5; background: rgba(255, 255, 255, 0.7); color: #46507a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease; text-decoration: none; font-weight: 800; flex: 0 0 auto; margin-left: 6px; font-size: 16px; }
+        .ad-close:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(70, 80, 122, 0.25); background: #f6f8ff; }
+        @keyframes bannerFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .main-container { margin-top: 60px; display: flex; flex-direction: column; background: #ffffff; height: calc(100dvh - 60px); }
+        .panels-container { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+        .passage-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; line-height: 1.6; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .text-center { text-align: center; }
+        .reading-passage h4 { font-family: 'Merriweather', 'Times New Roman', serif; font-size: 22px; font-weight: 600; color: #2c3e50; line-height: 1.4; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #4a90e2; padding-bottom: 5px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); }
+        .reading-passage p { margin-bottom: 1.2em; }
+        .reading-passage ul { margin-left: 20px; margin-bottom: 1.2em; }
+        .reading-passage li { margin-bottom: 0.6em; }
+        .questions-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; border-left: 1px solid #e0e0e0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .resizer { width: 10px; cursor: col-resize; background-color: #f0f0f0; background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>'); background-repeat: no-repeat; background-position: center; flex-shrink: 0; flex-grow: 0; }
+        
+        .nav-arrows { position: fixed; bottom: 90px; right: 20px; display: flex; gap: 5px; z-index: 101; }
+        .nav-arrow { width: 46px; height: 46px; background: #333; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; border-radius: 6px; opacity: 0.9; }
+        .nav-arrow:hover { background: #555; }
+        
+        .nav-row { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; padding: 0 8px; display: flex; align-items: center; height: 76px; z-index: 100; overflow-x: auto; white-space: nowrap; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); -webkit-overflow-scrolling: touch; }
+        .footer__questionWrapper___1tZ46 { display: inline-flex; align-items: center; margin-right: 12px; }
+        .footer__questionNo___3WNct { background: none; border: none; padding: 8px 12px; font-size: 15px; font-weight: 600; color: #333; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background-color 0.2s; }
+        .footer__questionNo___3WNct:hover { background-color: #f8f9fa; border-radius: 5px;}
+        .section-prefix { font-size: 15px; }
+        .sectionNr { font-size: 15px; font-weight: bold; }
+        .attemptedCount { font-size: 13px; color: #666; margin-left: 5px; font-weight: 400; }
+        .footer__questionWrapper___1tZ46.selected .attemptedCount { display: none; }
+        .footer__subquestionWrapper___9GgoP { display: none; gap: 4px; margin-left: 6px; }
+        .footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP { display: flex; flex-wrap: nowrap; }
+        
+        .subQuestion { width: 32px; height: 32px; border: 1px solid #ccc; background: white; color: #333; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 4px; flex-shrink: 0; }
+        .subQuestion.answered { background-color: #6b7ac7; color: #ffffff; border-color: #46507a; font-weight: bold; }
+        .subQuestion.correct { background-color: #28a745 !important; color: white !important; border-color: #28a745 !important; }
+        .subQuestion.incorrect { background-color: #dc3545 !important; color: white !important; border-color: #dc3545 !important; }
+        .subQuestion.marked { position: relative; color: #333; border: 2px solid #ffc107;}
+        .subQuestion:hover { background-color: #f0f0f0; border-color: #999; }
+        .subQuestion.active { background-color: #4a90e2; color: white; border-color: #4a90e2; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        
+        .footer__deliverButton___3FM07 { margin-left: auto; margin-right: 10px; background-color: #4a90e2; color: #fff; border: 1px solid #357abd; padding: 10px 16px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background-color 0.2s, border-color 0.2s; min-width: 140px; justify-content: center; position: sticky; right: 0; z-index: 10; flex-shrink: 0; }
+        .footer__deliverButton___3FM07:hover { background-color: #357abd; }
+        .footer__deliverButton___3FM07:disabled { background: #e9ecef; color: #6c757d; cursor: not-allowed; border-color: #ddd; }
+        .fa-check::before { content: "✓"; }
+        .hidden { display: none !important; }
+        
+        /* Highlight Tools */
+        .context-menu { position: absolute; background: white; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: none; min-width: 140px; overflow: hidden; }
+        .context-menu-item { padding: 12px 16px; cursor: pointer; font-size: 16px; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s; display: flex; align-items: center; gap: 8px; }
+        .context-menu-item:hover { background-color: #f8f9fa; }
+        .context-menu-item:last-child { border-bottom: none; }
+        .color-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; padding: 0; background-color: transparent; }
+        .color-btn:hover { transform: scale(1.15); box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+        .color-btn.yellow { background-color: #fff3a3; }
+        .color-btn.green { background-color: #b4f0c1; }
+        .color-btn.pink { background-color: #ffc7df; }
+        
+        .annotation-highlight { background-color: var(--highlight-color, #fff3a3); border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05); cursor: pointer; }
+        .annotation-highlight.highlight-yellow { --highlight-color: #fff3a3; }
+        .annotation-highlight.highlight-green { --highlight-color: #b4f0c1; }
+        .annotation-highlight.highlight-pink { --highlight-color: #ffc7df; }
+        .annotation-highlight.highlight-blue { --highlight-color: #d0ebff; border: 1px dashed #339af0; animation: pulseHighlight 2s ease-in-out infinite alternate; }
+        
+        .annotation-note { background-color: #b4f0c1; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); position: relative; cursor: pointer; }
+        .annotation-note[data-note]:hover::after { content: attr(data-note); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); background: #1f2937; color: #fff; padding: 6px 10px; border-radius: 4px; white-space: nowrap; font-size: 13px; z-index: 2000; }
+        
+        /* Question Layouts */
+        .part-header { background-color: #f1f2ec; padding: 10px 16px; border: 1px solid #e0e0e0; text-align: left; margin: 8px 16px; border-radius: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; flex-shrink: 0; }
+        .timer-container { display: flex; position: relative; cursor: default; color: #1c2566; font-size: 16px; font-weight: 700; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 140px; padding: 6px 12px; border-radius: 14px; border: 1px solid #d7def5; background: rgba(255, 255, 255, 0.7); box-shadow: 0 8px 18px rgba(33, 58, 128, 0.08); }
+        .timer-locked-badge { font-size: 12px; background: #dc3545; color: #fff; padding: 2px 8px; border-radius: 10px; display: none; font-weight: 700; }
+        
+        .multi-choice-question { margin-bottom: 20px; padding: 14px; border-radius: 6px; border: 2px solid #f0f0f0; transition: border-color 0.3s, background-color 0.3s; background: #fafafa;}
+        .mcq-question-text { margin-bottom: 12px; display: block; font-weight: 500;}
+        .question-number-box { border: 2px solid #4a90e2; padding: 2px 10px; margin-right: 8px; border-radius: 4px; font-weight: bold; display: inline-block; color: #4a90e2;}
+        
+        .multi-choice-option { margin-bottom: 8px; padding: 10px; border-radius: 4px; transition: background-color 0.2s; cursor: pointer; border: 1px solid transparent;}
+        .multi-choice-option:hover { background-color: #e9ecef; }
+        .multi-choice-option label { display: flex; align-items: center; cursor: pointer; font-size: 16px; width: 100%; height: 100%; font-weight: 500;}
+        .multi-choice-option input[type="radio"] { margin-right: 14px; transform: scale(1.3); accent-color: #4a90e2; cursor: pointer; flex-shrink: 0; }
+        .multi-choice-option input[type="radio"]:disabled { cursor: not-allowed; }
+        
+        .multi-choice-option.correct { background-color: #e9f7ef; border-color: #28a745; }
+        .multi-choice-option.incorrect { background-color: #f8d7da; border-color: #dc3545;}
+        .correct-answer-highlight { background-color: #d4edda !important; border: 1px solid #c3e6cb !important; border-radius: 4px; color: #155724; font-weight: bold;}
+        
+        /* Modal Results */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.75); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 12px; }
+        .modal-overlay.hidden { display: none; }
+        .modal-content { background: white; padding: 24px; border-radius: 10px; width: 100%; max-width: 500px; max-height: 85dvh; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .modal-close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 28px; cursor: pointer; color: #888; transition: color 0.2s;}
+        .modal-close-btn:hover { color: #333; }
+        .modal-content h2 { text-align: center; margin-bottom: 15px; color: #1c2566; font-size: 22px; }
+        
+        .time-up-banner { display: none; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
+        
+        .results-summary { display: flex; justify-content: space-around; margin-bottom: 16px; font-size: 16px; font-weight: bold; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 16px; background: #f8f9fa; border-radius: 8px; padding-top: 12px;}
+        .results-summary p { color: #333; }
+        .results-summary span { color: #4a90e2; font-size: 22px; }
+        
+        .results-details-container { overflow-y: auto; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+        
+        .result-header-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 2px solid #ddd; font-weight: bold; color: #555; text-align: center; margin-bottom: 6px; }
+        .result-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 1px solid #e9ecef; font-size: 15px; text-align: center; align-items: center; border-left: 4px solid transparent; margin-bottom: 4px; border-radius: 4px; }
+        .result-row.correct { background-color: #e6f7ec; border-left-color: #28a745; }
+        .result-row.correct .user-ans { color: #155724; font-weight: 700; }
+        .result-row.incorrect { background-color: #fde8e8; border-left-color: #dc3545; }
+        .result-row.incorrect .user-ans { color: #c82333; font-weight: 700; }
+        .result-row .q-num { font-weight: bold; color: #1c2566; }
+        .result-row .correct-ans { color: #155724; font-weight: 700; }
+
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        #app { display: none; width: 100%; height: 100dvh; overflow: hidden; }
+        #launchScreen { display: flex; align-items: center; justify-content: center; min-height: 100dvh; width: 100%; padding: 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(circle at 0% 0%, rgba(206, 219, 255, 0.48), transparent 34%), radial-gradient(circle at 100% 100%, rgba(221, 229, 255, 0.44), transparent 38%), #f4f6fc; color: #1f2b59; }
+        .launch-card { width: min(980px, 100%); border: 1px solid #d7def5; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f7f9ff); box-shadow: 0 16px 38px rgba(33, 58, 128, 0.14); padding: 32px 36px; display: grid; gap: 15px; margin: auto; }
+        .launch-eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f7cb2; font-weight: 700; }
+        .launch-title { margin: 5px 0 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; color: #1c2566; }
+        .launch-meta { margin: 8px 0 0; color: #3c4a81; font-size: 15px; font-weight: 600; }
+        .launch-guide { border: 1px solid #d7def5; border-radius: 12px; background: #f2f5ff; padding: 18px; display: grid; gap: 10px; margin-top: 6px;}
+        .launch-main { margin: 0; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.4; font-weight: 700; color: #1d2a60; }
+        .launch-sub { margin: 0; color: #4c598f; font-size: 14px; line-height: 1.5; }
+        .student-info-form { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+        .student-info-form input { width: 100%; padding: 13px 16px; border: 1px solid #c5d0f2; border-radius: 8px; font-size: 16px; outline: none; transition: all 0.3s; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); background: #fff; }
+        .student-info-form input:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); }
+        .launch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .launch-btn { border: none; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: 700; padding: 14px 24px; color: #fff; background: #4a90e2; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); width: 100%; text-align: center; }
+        .launch-btn:hover { transform: translateY(-2px); background: #357abd; box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);}
+        
+        .mark-toggle-btn { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #ccc; margin-left: auto; transition: color 0.2s; float: right; padding-right: 10px;}
+        .mark-toggle-btn:hover { color: #888; }
+        .mark-toggle-btn.marked { color: #ffc107; }
+        .markable-question { position: relative; }
+        
+        /* Styles for Explanations */
+        .explanation-box { display: none; margin-top: 15px; padding: 14px 16px; background-color: #f0f7ff; border-left: 4px solid #4a90e2; border-radius: 6px; font-size: 14px; color: #2c3e50; line-height: 1.6; width: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background-color 0.2s ease; cursor: pointer;}
+        .explanation-box:hover { background-color: #e6f2ff; }
+        .explanation-box.show { display: block; animation: fadeIn 0.4s ease-in-out; }
+        .explanation-title { font-weight: 700; margin-bottom: 8px; color: #1c2566; display: flex; align-items: center; gap: 6px; font-size: 15px; flex-wrap: wrap; }
+        .explanation-content { font-weight: 500; }
+        .explanation-content i { color: #444; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseHighlight { from { background-color: #d0ebff; } to { background-color: #a3daff; } }
+        
+        .part3-passage-item { padding: 12px; margin-bottom: 12px; border: 1px dashed #ccc; border-radius: 6px; background-color: #fcfcfc;}
+        .part3-passage-item h5 { color: #4a90e2; margin-bottom: 8px; font-size: 16px;}
+        .part3-passage-item p { margin-bottom: 6px; }
+
+        /* Mobile Responsive Fixes */
+        @media (max-width: 768px) {
+            .attemptedCount { display: none; }
+            .launch-card { padding: 20px 18px; gap: 12px; border-radius: 14px; }
+            .launch-guide { padding: 14px; }
+            .header { padding: 6px 12px; height: 54px; }
+            .header-right { display: none; }
+            .main-container { margin-top: 54px; height: calc(100dvh - 54px); }
+            .part-header { margin: 6px 10px; padding: 8px 12px; font-size: 13px; }
+            .panels-container { flex-direction: column; }
+            .passage-panel { flex: 0 0 40%; min-width: 0; width: 100%; padding: 12px 14px 20px; border-bottom: 2px solid #d7def5; }
+            .reading-passage h4 { font-size: 18px; margin-bottom: 12px; }
+            .questions-panel { flex: 1; min-width: 0; width: 100%; border-left: none; padding: 12px 14px 110px; }
+            .resizer { display: none; }
+            .nav-row { height: 64px; }
+            .nav-arrows { bottom: 72px; right: 12px; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 20px; }
+            .footer__deliverButton___3FM07 { padding: 8px 12px; font-size: 14px; min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Launch Screen -->
+    <section id="launchScreen" aria-label="Launch screen">
+        <div class="launch-card">
+            <div>
+                <p class="launch-eyebrow">Hệ thống Thi Trắc Nghiệm Thông Minh</p>
+                <h1 class="launch-title" id="launchTestTitle">THPTQG- ĐỀ SỐ 5</h1>
+                <p class="launch-meta">Môn: Tiếng Anh (Mã đề: 505) | Thời gian: 50 phút (Tự động khóa bài khi hết giờ) | Số lượng: 40 Câu</p>
+            </div>
+            <div class="launch-guide">
+                <p class="launch-main">💡 Nhập thông tin bên dưới để bắt đầu làm bài.</p>
+                <p class="launch-sub">Hoàn thành thông tin cá nhân bên dưới để hệ thống lưu điểm tự động. Khi hết 50 phút, hệ thống sẽ tự động khóa và nộp bài.</p>
+                <div class="student-info-form">
+                    <input type="text" id="studentName" placeholder="Nhập Họ và tên của bạn..." required autocomplete="off">
+                    <input type="text" id="studentClass" placeholder="Nhập Lớp của bạn (VD: 12A1)..." required autocomplete="off">
+                    <p id="launchError" style="color: #dc3545; font-size: 14px; display: none; margin: 0; font-weight: 600;">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</p>
+                </div>
+            </div>
+            <div class="launch-row">
+                <button id="startNormalBtn" class="launch-btn" type="button">BẮT ĐẦU LÀM BÀI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Layout -->
+    <div id="app">
+        <div class="header">
+            <div class="timer-container">
+                <span>⏱️</span>
+                <span class="timer-display">50:00</span>
+                <span id="timer-locked-badge" class="timer-locked-badge">🔒 ĐÃ KHÓA</span>
+            </div>
+            <div class="header-right">
+                <a href="https://www.facebook.com/thuduyen.nguyen.332" target="_blank" rel="noopener" class="header-ad" title="Liên hệ Facebook Giáo viên">
+                    <div class="ad-copy">
+                        <p class="ad-eyebrow">Luyện thi THPT QG</p>
+                        <div class="ad-marquee">
+                            <div class="ad-loop">
+                                <span class="ad-headline">🔥 Chinh phục điểm 8+ Tiếng Anh dễ dàng! </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <button class="ad-close" type="button" aria-label="Close ad" title="Close">×</button>
+            </div>
+        </div>
+
+        <div class="main-container" id="main-container">
+            <!-- Headers Section -->
+            <div id="passage-header-container">
+                <div id="part-header-1" class="part-header">
+                    <p><strong>Part 1: Guided Cloze 1 — Advertisement (Questions 1–6)</strong></p>
+                    <p>Read the following advertisement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 1 to 6.</p>
+                </div>
+                <div id="part-header-2" class="part-header hidden">
+                    <p><strong>Part 2: Guided Cloze 2 — Leaflet (Questions 7–12)</strong></p>
+                    <p>Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 7 to 12.</p>
+                </div>
+                <div id="part-header-3" class="part-header hidden">
+                    <p><strong>Part 3: Sentence Arrangement (Questions 13–17)</strong></p>
+                    <p>Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions from 13 to 17.</p>
+                </div>
+                <div id="part-header-4" class="part-header hidden">
+                    <p><strong>Part 4: Reading Cloze (Questions 18–22)</strong></p>
+                    <p>Read the following passage about online learning and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 18 to 22.</p>
+                </div>
+                <div id="part-header-5" class="part-header hidden">
+                    <p><strong>Part 5: Reading Comprehension 1 (Questions 23–30)</strong></p>
+                    <p>Read the following passage about green living and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 23 to 30.</p>
+                </div>
+                <div id="part-header-6" class="part-header hidden">
+                    <p><strong>Part 6: Reading Comprehension 2 (Questions 31–40)</strong></p>
+                    <p>Read the following passage about social media use and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 40.</p>
+                </div>
+            </div>
+            
+            <div class="panels-container">
+                <!-- LEFT PANEL: PASSAGES -->
+                <div class="passage-panel" id="passage-panel">
+                    
+                    <!-- Passage 1: Advertisement (Q1-Q6) -->
+                    <div id="passage-text-1" class="reading-passage">
+                        <h4 class="text-center">SCHOOL LIFE ACADEMY: YOUR PATH TO ACADEMIC EXCELLENCE!</h4>
+                        <p>Looking for the perfect place to enhance your academic skills? Join School Life Academy – the place for students who want to excel! Our academy offers a range of <strong>(1) ______</strong> designed to suit your learning style. With experienced teachers <strong>(2) ______</strong> students in every step, we aim to help you <strong>(3) ______</strong> your goals. Our friendly atmosphere makes students feel comfortable <strong>(4) ______</strong> interacting and learning. With our <strong>(5) ______</strong> resources and exciting activities, we make learning fun! Plus, our academy has an exclusive partnership with top universities to provide scholarships to outstanding students. Don’t <strong>(6) ______</strong> this chance to boost your academic journey!</p>
+                    </div>
+
+                    <!-- Passage 2: Leaflet (Q7-Q12) -->
+                    <div id="passage-text-2" class="reading-passage hidden">
+                        <h4 class="text-center">TO SAVE WATER, START AT HOME</h4>
+                        <p>Let’s look at what we can do at home each day to conserve water.</p>
+                        <p><strong>Facts and Figures</strong></p>
+                        <p>Households use about 100 gallons of water <strong>(7) ______</strong> day on average. Meanwhile, we waste a significant amount of water when we leave the tap running while brushing our teeth. This waste contributes to a larger water <strong>(8) ______</strong>.</p>
+                        <p><strong>Positive Action!</strong></p>
+                        <ul>
+                            <li>Take shorter showers and try to <strong>(9) ______</strong> them to 5 minutes. This small change can save you a lot of water each week.</li>
+                            <li>Don’t always rely on bottled water. <strong>(10) ______</strong> buying bottled water, use a refillable water bottle! This helps reduce the <strong>(11) ______</strong> of plastic waste you produce.</li>
+                            <li>Fix any leaks in your home as soon as possible. A small drip can waste thousands of gallons of water in a year!</li>
+                        </ul>
+                        <p><strong>Together, we can make a difference!</strong></p>
+                        <p>Making small changes in our daily habits can <strong>(12) ______</strong> significant water savings. Let’s work together to protect our precious water resources.</p>
+                    </div>
+
+                    <!-- Passage 3: Sentence Arrangement (Q13-Q17) -->
+                    <div id="passage-text-3" class="reading-passage hidden">
+                        <h4 class="text-center">Reference Texts for Sentence Arrangement</h4>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 13</h5>
+                            <p><strong>a.</strong> Ann: Good idea. What about going to a music show?</p>
+                            <p><strong>b.</strong> Ann: Do you have any plan for this Sunday evening?</p>
+                            <p><strong>c.</strong> Mai: No, I don’t. Shall we do something together?</p>
+                        </div>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 14</h5>
+                            <p><strong>a.</strong> Minh: Don’t worry, Sam. I’m very careful.</p>
+                            <p><strong>b.</strong> Sam: Hello, Minh. Is that a coal-burning stove?</p>
+                            <p><strong>c.</strong> Sam: Yes, it feels very warm, but I must warn you burning coal produces soot.</p>
+                            <p><strong>d.</strong> Minh: Hi. Yes, my parents bought it last Sunday. It heats up our home quickly.</p>
+                            <p><strong>e.</strong> Sam: Watch out! You’re too close and will burn yourself.</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 15</h5>
+                            <p>Hi Mia,</p>
+                            <p><strong>a.</strong> I think it would be fun to try learning it together. What do you say?</p>
+                            <p><strong>b.</strong> Thanks for the dancing tutorial videos you recommended last week.</p>
+                            <p><strong>c.</strong> The moves are a bit challenging, but I’m slowly getting better with practice.</p>
+                            <p><strong>d.</strong> I really enjoyed watching them and learning some new techniques.</p>
+                            <p><strong>e.</strong> I’m still a beginner, but dancing has been a nice break from my daily routine.</p>
+                            <p>Write back soon,<br>James</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 16</h5>
+                            <p><strong>a.</strong> Despite the challenges, this job has provided a rewarding experience and a chance to grow professionally.</p>
+                            <p><strong>b.</strong> In this role, I get to connect with clients and collaborate on innovative projects that truly make a difference.</p>
+                            <p><strong>c.</strong> My background in digital marketing and interest in content creation led me to pursue a career in this field.</p>
+                            <p><strong>d.</strong> Over the past few months, I’ve enjoyed working in a flexible and dynamic environment.</p>
+                            <p><strong>e.</strong> Overall, I feel fulfilled and motivated every day, knowing my work contributes to our company’s success.</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 17</h5>
+                            <p><strong>a.</strong> However, one downside of this growth is the decrease in green spaces and playgrounds, affecting the quality of life for some residents.</p>
+                            <p><strong>b.</strong> Over the past few years, Bellview has undergone substantial changes.</p>
+                            <p><strong>c.</strong> The increase in job opportunities has attracted many young professionals, leading to a steady rise in the local population.</p>
+                            <p><strong>d.</strong> The new shopping complexes, offices, and apartment buildings have transformed Bellview into a bustling urban area.</p>
+                            <p><strong>e.</strong> Despite these improvements, the rapid expansion has also led to higher living costs and crowded public spaces.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passage 4: Reading Cloze (Q18-Q22) -->
+                    <div id="passage-text-4" class="reading-passage hidden">
+                        <h4 class="text-center">ONLINE LEARNING PLATFORMS</h4>
+                        <p>With the rise of the Internet and technology, online learning platforms which have become increasingly popular <strong>(18) ______</strong> students worldwide. One advantage of online learning is that it allows students to learn from their homes, which is considered convenient and time-saving. Unlike traditional learning methods, online education often provides resources <strong>(19) ______</strong> and which students can access at any time, making it easier for them to manage their own study schedules. <strong>(20) ______</strong>. Although it helps students choose subjects based on their interests and goals, they may not have the chance to study in a traditional classroom setting. Despite the fact that some people are skeptical about the effectiveness of online education because it lacks face-to-face interactions, research suggests that students can still benefit greatly if they stay motivated and organized. Students must remain self-disciplined and engaged in both participating actively in discussions and completing assignments on time. Nowadays, many universities and schools have adopted online platforms <strong>(21) ______</strong>. Developed with advanced science, <strong>(22) ______</strong>.</p>
+                    </div>
+
+                    <!-- Passage 5: Reading Comprehension 1 (Q23-Q30) -->
+                    <div id="passage-text-5" class="reading-passage hidden">
+                        <h4 class="text-center">GREEN LIVING</h4>
+                        <p>Green living refers to a lifestyle that focuses on reducing negative impacts on the environment. It involves making conscious choices to protect natural resources, reduce pollution, and promote sustainability. Individuals who <strong>embrace</strong> green living often take steps like recycling, conserving water, and using eco-friendly products.</p>
+                        <p>One of the most important aspects of green living is reducing waste. Recycling paper, plastic, and glass helps prevent landfills from overflowing and reduces the need for new raw materials. People are also encouraged to avoid single-use plastics and opt for reusable items like cloth bags and metal water bottles.</p>
+                        <p>Another key practice is saving energy. Using energy-efficient appliances, switching to renewable energy sources such as solar or wind power, and turning off lights when not needed can make a significant difference. Moreover, many green-living advocates <strong>promote</strong> walking or cycling instead of driving, as it helps cut down carbon emissions.</p>
+                        <p>Green living also involves making environmentally friendly food choices. <strong>This</strong> could mean eating organic produce, reducing meat consumption, and supporting local farmers. By doing so, people contribute to lowering greenhouse gas emissions caused by agriculture and transportation.</p>
+                        <p>In conclusion, adopting a green lifestyle is essential for protecting the environment and ensuring a sustainable future. <u>Even small changes, such as recycling or using less energy, can collectively make a significant impact over time.</u> Green living not only benefits the planet but also improves our quality of life by promoting a healthier environment.</p>
+                    </div>
+
+                    <!-- Passage 6: Reading Comprehension 2 (Q31-Q40) -->
+                    <div id="passage-text-6" class="reading-passage hidden">
+                        <h4 class="text-center">PROBLEMATIC SOCIAL MEDIA USE AND CHILDREN'S ONLINE SAFETY</h4>
+                        <p><strong>[I]</strong> Did you know that the average person spends 6 hours and 40 minutes on screen and scrolls the length of the Empire State Building every single day? <strong>[II]</strong> With so much of life now happening online, concerns about Problematic Social Media Use (PSMU) are rising. <strong>[III]</strong> The WHO warns that <strong>excessive</strong> screen time is leading to addiction-like behaviours—uncontrollable scrolling, anxiety when offline, and a sharp increase in mental health struggles. <strong>[IV]</strong></p>
+                        <p><u>But screen addiction is just one piece of the puzzle.</u> Research shows that teens experiencing PSMU are three times more likely to suffer from irritability, nervousness, and exhaustion. And the dangers go beyond mental health: 60% of children as young as 8 are currently <strong>at risk of</strong> severe online harms, including cyberbullying, violent and sexual content, and risky contact with strangers. So, in a world where everything is online – from the news, to shopping, to connecting with friends and family – how can we keep our children safe?</p>
+                        <p>As the body of evidence showing how social media is negatively impacting children’s mental health continues to grow, so do the solutions aimed at making sure that young people enjoy happier, healthier childhoods. From Australia, where the government is proposing a total social media ban for all children under 16, to the UK, where parents, politicians, and advocacy groups have come together to demand a Safer Phones Bill, we are seeing a rise in initiatives aspiring to reduce the time children spend online, and make sure that when <strong>they</strong> do access social media, it poses less risks.</p>
+                        <p>These are just the first steps towards making the digital world safer for children, and truly transformative change will require action from everyone – parents, teachers, policymakers, and importantly social media platforms themselves. The internet should be a place where young people can learn, connect, and grow safely and that means pushing for stronger regulations around access, designing safer platforms, and empowering children to navigate the internet responsibly.</p>
+                        <p style="text-align: right; font-style: italic; color: #555;">(Adapted from https://www.globalgoals.org/)</p>
+                    </div>
+                </div>
+
+                <div class="resizer" id="resizer"></div>
+                
+                <!-- RIGHT PANEL: QUESTIONS -->
+                <div class="questions-panel" id="questions-panel">
+                    
+                    <script>
+                        function renderMCQ(qNum, options, prompt = "") {
+                            let html = `<div class="multi-choice-question" data-q-start="${qNum}" data-q-end="${qNum}">`;
+                            html += `<div class="mcq-question-text"><span class="mcq-question-number question-number-box" data-q-number="${qNum}">Question ${qNum}</span> ${prompt}</div>`;
+                            const letters = ['A', 'B', 'C', 'D'];
+                            options.forEach((opt, idx) => {
+                                html += `<div class="multi-choice-option"><label><input type="radio" name="q${qNum}" value="${letters[idx]}"> <span><strong>${letters[idx]}.</strong>&nbsp; ${opt}</span></label></div>`;
+                            });
+                            html += `</div>`;
+                            document.write(html);
+                        }
+                    </script>
+
+                    <!-- Questions Part 1 (1-6) -->
+                    <div id="questions-1" class="question-set">
+                        <script>
+                            renderMCQ(1, ["educational support programs", "support educational programs", "programs support educational", "educational programs support"]);
+                            renderMCQ(2, ["who assists", "assisting", "assists", "to assist"]);
+                            renderMCQ(3, ["achieving", "to be achieve", "to achieving", "to achieve"]);
+                            renderMCQ(4, ["about", "at", "of", "in"]);
+                            renderMCQ(5, ["informative", "informed", "information", "inform"]);
+                            renderMCQ(6, ["miss", "take", "fail", "keep"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 2 (7-12) -->
+                    <div id="questions-2" class="question-set hidden">
+                        <script>
+                            renderMCQ(7, ["per", "some", "once", "any"]);
+                            renderMCQ(8, ["abundance", "crisis", "disaster", "pollution"]);
+                            renderMCQ(9, ["extend", "reduce", "limit", "decrease"]);
+                            renderMCQ(10, ["Instead of", "On account of", "Irrespective of", "In view of"]);
+                            renderMCQ(11, ["number", "level", "amount", "quality"]);
+                            renderMCQ(12, ["work out", "depend on", "lead to", "deal with"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 3 (13-17) -->
+                    <div id="questions-3" class="question-set hidden">
+                        <div style="margin-bottom: 16px; padding: 10px; background-color: #fff3cd; border-left: 5px solid #ffecb5; font-weight: 500; color: #856404; border-radius: 4px;">
+                            👉 Đọc kỹ dữ liệu tham khảo tương ứng ở khung bài đọc để chọn đáp án sắp xếp logic nhất!
+                        </div>
+                        <script>
+                            renderMCQ(13, ["c – b – a", "a – c – b", "b – c – a", "b – a – c"]);
+                            renderMCQ(14, ["d – c – b – a – e", "b – d – e – a – c", "e – b – d – c – a", "a – e – b – d – c"]);
+                            renderMCQ(15, ["b – e – d – c – a", "d – c – b – a – e", "b – d – c – e – a", "c – b – d – a – e"]);
+                            renderMCQ(16, ["c – b – d – a – e", "b – c – e – d – a", "d – b – c – a – e", "c – d – b – a – e"]);
+                            renderMCQ(17, ["b – d – c – a – e", "b – c – e – a – d", "d – b – a – c – e", "c – b – d – e – a"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 4 (18-22) -->
+                    <div id="questions-4" class="question-set hidden">
+                        <script>
+                            renderMCQ(18, [
+                                "offer flexibility and accessibility to",
+                                "offering flexibility and accessibility to",
+                                "to offer that flexibility and accessibility",
+                                "offers flexibility and accessibility to"
+                            ]);
+                            renderMCQ(19, [
+                                "allowing them to study independently",
+                                "allows them to study independently",
+                                "allowed students to study independently",
+                                "which allows them study independently"
+                            ]);
+                            renderMCQ(20, [
+                                "Intending to offer online learning a variety of courses, students study online.",
+                                "Online learning platforms offer students a variety of courses.",
+                                "Students offer online learning a variety of courses.",
+                                "The purpose to offer online learning a variety of courses, students study online."
+                            ]);
+                            renderMCQ(21, [
+                                "which have been tailored for diverse learning needs",
+                                "providing various learning options for students",
+                                "where teachers interact with students in real time",
+                                "whose features make learning more effective"
+                            ]);
+                            renderMCQ(22, [
+                                "students become more accustomed to digital learning",
+                                "learning online builds technical skills",
+                                "learners can interact more naturally with teachers",
+                                "educational technology continues to evolve rapidly"
+                            ]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 5 (23-30) -->
+                    <div id="questions-5" class="question-set hidden">
+                        <script>
+                            renderMCQ(23, [
+                                "Green living promotes supporting local farmers.",
+                                "Driving electric cars is essential for green living.",
+                                "Green living encourages the use of reusable products.",
+                                "Organic produce helps reduce environmental impact."
+                            ], "Which of the following is NOT mentioned in the passage?");
+
+                            renderMCQ(24, [
+                                "reject",
+                                "accept",
+                                "ignore",
+                                "avoid"
+                            ], "The word <strong>embrace</strong> in paragraph 1 could be best replaced by ________.");
+
+                            renderMCQ(25, [
+                                "support",
+                                "encourage",
+                                "discourage",
+                                "advocate"
+                            ], "The word <strong>promote</strong> in paragraph 3 is OPPOSITE in meaning to ________.");
+
+                            renderMCQ(26, [
+                                "Eating fresh organic farm produce",
+                                "Supporting local farmers and producers",
+                                "Reducing daily red meat consumption",
+                                "Making environmentally friendly food choices"
+                            ], "The word <strong>This</strong> in paragraph 4 refers to ________.");
+
+                            renderMCQ(27, [
+                                "Only major changes will make a difference to the environment.",
+                                "Every small action always guarantees immediate results.",
+                                "Recycling alone will never solve all environmental problems.",
+                                "Small, consistent actions will definitely create a positive impact."
+                            ], "Which of the following best paraphrases the underlined sentence in paragraph 5?");
+
+                            renderMCQ(28, [
+                                "Green living requires people to stop using energy altogether.",
+                                "Walking and cycling can help reduce carbon emissions.",
+                                "Only governments can promote green living practices.",
+                                "Organic food is the only way to lower environmental impact."
+                            ], "Which of the following is TRUE according to the passage?");
+
+                            renderMCQ(29, [
+                                "Paragraph 1",
+                                "Paragraph 2",
+                                "Paragraph 3",
+                                "Paragraph 4"
+                            ], "In which paragraph is the idea of reducing energy consumption discussed?");
+
+                            renderMCQ(30, [
+                                "Paragraph 1",
+                                "Paragraph 2",
+                                "Paragraph 3",
+                                "Paragraph 4"
+                            ], "In which paragraph does the writer mention food selections and their environmental impact?");
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 6 (31-40) -->
+                    <div id="questions-6" class="question-set hidden">
+                        <script>
+                            renderMCQ(31, [
+                                "[I]",
+                                "[II]",
+                                "[III]",
+                                "[IV]"
+                            ], "Where in paragraph 1 does the following sentence best fit?<br><i>For young people, that number jumps even higher—spending a staggering 8 hours and 38 minutes glued to their screens daily.</i>");
+
+                            renderMCQ(32, [
+                                "out of protection",
+                                "in charge of",
+                                "under control of",
+                                "in danger of"
+                            ], "The phrase <strong>at risk of</strong> in paragraph 2 could be best replaced by ______.");
+
+                            renderMCQ(33, [
+                                "politicians",
+                                "parents",
+                                "children",
+                                "initiatives"
+                            ], "The word <strong>they</strong> in paragraph 3 refers to ______.");
+
+                            renderMCQ(34, [
+                                "contact with strangers",
+                                "cyberbullying",
+                                "violent content",
+                                "initiatives"
+                            ], "According to paragraph 2, which of the following is NOT a type of online harm?");
+
+                            renderMCQ(35, [
+                                "Social media is already banned for all children under 16 in the UK.",
+                                "Several initiatives are emerging to reduce social media harms to children.",
+                                "The Safer Phones Bill is the only effective solution to online harms.",
+                                "Collective efforts in the UK have already solved the problem completely."
+                            ], "Which of the following best summarizes paragraph 3?");
+
+                            renderMCQ(36, [
+                                "negative",
+                                "moderate",
+                                "severe",
+                                "expanded"
+                            ], "The word <strong>excessive</strong> in paragraph 1 is OPPOSITE in meaning to ______.");
+
+                            renderMCQ(37, [
+                                "Social media should be banned completely to prevent all negative consequences.",
+                                "Social media only causes harmful effects that society can never eliminate.",
+                                "Collective efforts are essential to reduce social media risks for young people.",
+                                "Parents should forbid their children from using any social media platforms."
+                            ], "Which of the following is TRUE according to the passage?");
+
+                            renderMCQ(38, [
+                                "Screen addiction is just one of the negative effects of social media.",
+                                "Social media brings a lot of bad effects except screen addiction.",
+                                "Children should be encouraged to do puzzles to avoid social media risks.",
+                                "Screen addiction is the most serious problem that social media causes."
+                            ], "Which of the following best paraphrases the underlined sentence in paragraph 2?");
+
+                            renderMCQ(39, [
+                                "Children should be banned from using social media platforms completely.",
+                                "Adults are generally more addicted to social media than young children.",
+                                "Used responsibly, social media could become a useful tool for children.",
+                                "Most parents are completely unaware of the online risks facing children."
+                            ], "Which of the following can be inferred from the passage?");
+
+                            renderMCQ(40, [
+                                "Governments alone should pass strict laws to eliminate online harms, turning social media into a safe space for children.",
+                                "Despite the drawbacks of social media, people are increasingly addicted to screens, making bad habits impossible to break.",
+                                "Society should simply accept the negative effects of social media so that young people can still enjoy its benefits.",
+                                "Social media poses serious risks to young people, so everyone must join hands to build a safe online space for children."
+                            ], "Which of the following best summarizes the passage?");
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div class="nav-arrows">
+            <button class="nav-arrow" onclick="previousQuestion()" id="prevBtn" title="Câu trước">‹</button>
+            <button class="nav-arrow" onclick="nextQuestion()" id="nextBtn" title="Câu tiếp theo">›</button>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="nav-row perScorableItem" aria-label="Questions">
+            <script>
+                function createNavPart(partNum, start, end) {
+                    let html = `<div class="footer__questionWrapper___1tZ46 multiple ${partNum===1?'selected':''}" role="tablist">
+                        <button role="tab" class="footer__questionNo___3WNct" onclick="switchToPart(${partNum})">
+                            <span><span aria-hidden="true" class="section-prefix">Part </span><span class="sectionNr" aria-hidden="true">${partNum}</span><span class="attemptedCount" aria-hidden="true">0 of ${end - start + 1}</span></span>
+                        </button>
+                        <div class="footer__subquestionWrapper___9GgoP">`;
+                    for(let i=start; i<=end; i++) {
+                        html += `<button class="subQuestion scorable-item" onclick="goToQuestion(${i})"><span class="sr-only">Question ${i}</span><span aria-hidden="true">${i}</span></button>`;
+                    }
+                    html += `</div></div>`;
+                    document.write(html);
+                }
+                createNavPart(1, 1, 6);
+                createNavPart(2, 7, 12);
+                createNavPart(3, 13, 17);
+                createNavPart(4, 18, 22);
+                createNavPart(5, 23, 30);
+                createNavPart(6, 31, 40);
+            </script>
+            
+            <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton___3FM07">
+                <i class="fa fa-check" aria-hidden="true"></i>
+                <span>Check Answers</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Context Menu for Highlights -->
+    <div id="contextMenu" class="context-menu">
+        <div id="menu-note" class="context-menu-item" onclick="addNote()">📝 Thêm ghi chú</div>
+        <div id="menu-highlight-colors" class="context-menu-item" style="display: flex; gap: 15px; justify-content: center; padding: 12px 16px;">
+            <button type="button" class="color-btn yellow" onclick="highlightText('yellow')" title="Highlight Vàng"></button>
+            <button type="button" class="color-btn green" onclick="highlightText('green')" title="Highlight Xanh"></button>
+            <button type="button" class="color-btn pink" onclick="highlightText('pink')" title="Highlight Hồng"></button>
+        </div>
+        <div id="menu-clear" class="context-menu-item" onclick="clearHighlight()">🗑️ Xóa highlight</div>
+        <div id="menu-clear-all" class="context-menu-item" onclick="clearAllHighlights()">🗑️ Xóa tất cả</div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeResultsModal()">&times;</button>
+            <h2>KẾT QUẢ BÀI THI</h2>
+            <div id="time-up-banner" class="time-up-banner">⏰ ĐÃ HẾT THỜI GIAN 50 PHÚT! Hệ thống đã tự động khóa và nộp bài của bạn.</div>
+            <div id="submit-status" style="display: none; text-align: center; margin-bottom: 15px; padding: 10px; border-radius: 4px; font-weight: bold;"></div>
+            
+            <div class="results-summary">
+                <p>Số câu đúng: <br><span id="results-score"></span> / 40</p>
+                <p>Tổng Điểm: <br><span id="results-band"></span></p>
+            </div>
+            
+            <div class="result-header-row">
+                <span>Q</span>
+                <span>Trả lời</span>
+                <span>Đáp án</span>
+            </div>
+            
+            <div id="results-details" class="results-details-container"></div>
+        </div>
+    </div>
+
+    <!-- Core Data and Logic -->
+    <script>
+    window.testMeta = {
+    "totalQuestions": 40,
+    "parts": [
+        {
+            "part": 1,
+            "start": 1,
+            "end": 6
+        },
+        {
+            "part": 2,
+            "start": 7,
+            "end": 12
+        },
+        {
+            "part": 3,
+            "start": 13,
+            "end": 17
+        },
+        {
+            "part": 4,
+            "start": 18,
+            "end": 22
+        },
+        {
+            "part": 5,
+            "start": 23,
+            "end": 30
+        },
+        {
+            "part": 6,
+            "start": 31,
+            "end": 40
+        }
+    ],
+    "correctAnswers": {
+        "1": "A",
+        "2": "B",
+        "3": "D",
+        "4": "D",
+        "5": "A",
+        "6": "A",
+        "7": "A",
+        "8": "B",
+        "9": "C",
+        "10": "A",
+        "11": "C",
+        "12": "C",
+        "13": "C",
+        "14": "B",
+        "15": "C",
+        "16": "D",
+        "17": "A",
+        "18": "A",
+        "19": "A",
+        "20": "B",
+        "21": "A",
+        "22": "D",
+        "23": "B",
+        "24": "B",
+        "25": "C",
+        "26": "D",
+        "27": "D",
+        "28": "B",
+        "29": "C",
+        "30": "D",
+        "31": "B",
+        "32": "D",
+        "33": "C",
+        "34": "D",
+        "35": "B",
+        "36": "B",
+        "37": "C",
+        "38": "A",
+        "39": "C",
+        "40": "D"
+    }
+};
+
+    window.testExplanations = {
+    "1": "<div class='explanation-content'><b>Trật tự cụm danh từ:</b> Tính từ <b>educational</b> bổ nghĩa cho cụm danh từ <b>support programs</b> -> <i>educational support programs</i> (các chương trình hỗ trợ giáo dục).</div>",
+    "2": "<div class='explanation-content'><b>Rút gọn mệnh đề quan hệ dạng chủ động:</b> <i>With experienced teachers <b>assisting</b> students in every step</i> (Với các giáo viên giàu kinh nghiệm hỗ trợ học sinh trong từng bước).</div>",
+    "3": "<div class='explanation-content'><b>Cấu trúc động từ 'help':</b> Cấu trúc <b>help sb (to) V</b> -> <i>help you <b>to achieve</b> your goals</i> (giúp bạn đạt được mục tiêu).</div>",
+    "4": "<div class='explanation-content'><b>Giới từ đi với tính từ 'comfortable':</b> <i>feel comfortable <b>in</b> interacting and learning</i> = cảm thấy thoải mái trong việc tương tác và học tập.</div>",
+    "5": "<div class='explanation-content'><b>Từ loại (Tính từ bổ nghĩa danh từ):</b> Đứng trước danh từ <i>resources</i> cần tính từ <b>informative</b> (giàu thông tin, bổ ích).</div>",
+    "6": "<div class='explanation-content'><b>Kết hợp từ cố định (Collocation):</b> Cụm từ <b>miss a chance</b> = bỏ lỡ cơ hội (<i>Don’t miss this chance to boost your academic journey!</i>).</div>",
+    "7": "<div class='explanation-content'><b>Giới từ chỉ đơn vị phân phối:</b> <i>100 gallons of water <b>per</b> day</i> = 100 gallon nước mỗi ngày.</div>",
+    "8": "<div class='explanation-content'><b>Từ vựng theo ngữ cảnh môi trường:</b> <i>a larger water <b>crisis</b></i> = một cuộc khủng hoảng nước lớn hơn.</div>",
+    "9": "<div class='explanation-content'><b>Động từ đi với giới từ 'to':</b> <b>limit</b> them to 5 minutes = giới hạn thời gian tắm xuống còn 5 phút.</div>",
+    "10": "<div class='explanation-content'><b>Giới từ chỉ sự thay thế:</b> <b>Instead of</b> buying bottled water, use a refillable water bottle = Thay vì mua nước đóng chai, hãy dùng chai có thể nạp lại.</div>",
+    "11": "<div class='explanation-content'><b>Lượng từ đi với danh từ không đếm được:</b> Danh từ <i>plastic waste</i> không đếm được -> dùng <i>the <b>amount</b> of plastic waste</i>.</div>",
+    "12": "<div class='explanation-content'><b>Cụm động từ chỉ nguyên nhân – kết quả:</b> <b>lead to</b> significant water savings = dẫn tới việc tiết kiệm đáng kể lượng nước.</div>",
+    "13": "<div class='explanation-content'><b>Hội thoại 3 lượt lời:</b> b (Ann hỏi Mai có kế hoạch gì tối Chủ nhật không) -> c (Mai đáp chưa và rủ làm gì đó cùng nhau) -> a (Ann đồng tình và gợi ý đi xem ca nhạc). Thứ tự: <b>b – c – a</b>.</div>",
+    "14": "<div class='explanation-content'><b>Hội thoại 5 lượt lời:</b> b (Sam hỏi Minh về bếp than) -> d (Minh xác nhận bố mẹ mới mua Chủ nhật trước) -> e (Sam cảnh báo Minh đứng quá gần dễ bị bỏng) -> a (Minh bảo mình rất cẩn thận) -> c (Sam lưu ý thêm việc đốt than tạo ra muội than). Thứ tự: <b>b – d – e – a – c</b>.</div>",
+    "15": "<div class='explanation-content'><b>Thư cảm ơn chia sẻ video học nhảy:</b> b (Mở đầu cảm ơn Mia đã gợi ý video hướng dẫn nhảy) -> d (Khen video hay và học được kỹ thuật mới) -> c (Chia sẻ tiến bộ khi luyện tập) -> e (Nêu ý nghĩa giúp thư giãn sau giờ học) -> a (Lời rủ cùng tập chung). Thứ tự: <b>b – d – c – e – a</b>.</div>",
+    "16": "<div class='explanation-content'><b>Đoạn văn chia sẻ trải nghiệm công việc:</b> c (Nền tảng chuyên môn dẫn tới nghề nghiệp) -> d (Môi trường làm việc linh hoạt vài tháng qua) -> b (Nhiệm vụ kết nối khách hàng và dự án sáng tạo <i>In this role...</i>) -> a (Đánh giá cơ hội phát triển bất chấp thử thách) -> e (Câu kết <i>Overall...</i>). Thứ tự: <b>c – d – b – a – e</b>.</div>",
+    "17": "<div class='explanation-content'><b>Đoạn văn về đô thị hóa ở Bellview:</b> b (Câu chủ đề giới thiệu sự thay đổi lớn ở Bellview) -> d (Diện mạo đô thị mới với trung tâm thương mại và chung cư) -> c (Tăng cơ hội việc làm thu hút dân cư) -> a (Mặt trái thứ nhất: giảm không gian xanh <i>However, one downside...</i>) -> e (Bổ sung mặt trái khác: chi phí sinh hoạt tăng cao). Thứ tự: <b>b – d – c – a – e</b>.</div>",
+    "18": "<div class='explanation-content'><b>Vị ngữ chia thì hiện tại đơn số nhiều:</b> Chủ ngữ chính là <i>online learning platforms</i> (số nhiều) -> động từ chính chia số nhiều <b>offer flexibility and accessibility to</b> (Đáp án A).</div>",
+    "19": "<div class='explanation-content'><b>Rút gọn mệnh đề quan hệ dạng chủ động:</b> <i>resources <b>allowing them to study independently</b></i> = các nguồn tài liệu cho phép họ tự học độc lập (Đáp án A).</div>",
+    "20": "<div class='explanation-content'><b>Câu đơn hoàn chỉnh dẫn nhập ý:</b> <b>Online learning platforms offer students a variety of courses.</b> mở đầu cho ý tiếp theo về việc giúp học sinh tự chọn môn học theo sở thích và mục tiêu (Đáp án B).</div>",
+    "21": "<div class='explanation-content'><b>Mệnh đề quan hệ bị động:</b> Bổ nghĩa cho danh từ <i>online platforms</i>: các nền tảng trực tuyến được thiết kế riêng cho nhu cầu học tập đa dạng -> <b>which have been tailored for diverse learning needs</b> (Đáp án A).</div>",
+    "22": "<div class='explanation-content'><b>Sự hòa hợp chủ ngữ của cụm phân từ quá khứ:</b> Cụm <i>Developed with advanced science</i> (Được phát triển bằng khoa học tiên tiến) bổ nghĩa cho chủ ngữ vật <b>educational technology continues to evolve rapidly</b> (Đáp án D).</div>",
+    "23": "<div class='explanation-content'><b>Tìm thông tin KHÔNG được đề cập (NOT):</b> Bài đọc chỉ nhắc tới đi bộ hoặc đạp xe (<i>walking or cycling instead of driving</i>), hoàn toàn không nhắc tới xe điện (<b>Driving electric cars is essential for green living</b>).<br><br>Trích dẫn: \"<i>Moreover, many green-living advocates promote walking or cycling instead of driving, as it helps cut down carbon emissions.</i>\"</div>",
+    "24": "<div class='explanation-content'><b>Từ đồng nghĩa theo ngữ cảnh:</b> <b>embrace</b> trong cụm <i>embrace green living</i> (đón nhận/theo đuổi lối sống xanh) đồng nghĩa với <b>accept</b>.<br><br>Trích dẫn: \"<i>Individuals who embrace green living often take steps like recycling, conserving water, and using eco-friendly products.</i>\"</div>",
+    "25": "<div class='explanation-content'><b>Từ trái nghĩa:</b> <b>promote</b> (khuyến khích, thúc đẩy) trái nghĩa với <b>discourage</b> (ngăn cản, làm nản lòng).<br><br>Trích dẫn: \"<i>Moreover, many green-living advocates promote walking or cycling instead of driving, as it helps cut down carbon emissions.</i>\"</div>",
+    "26": "<div class='explanation-content'><b>Đại từ quy chiếu:</b> <b>This</b> trong câu <i>This could mean eating organic produce...</i> thay thế cho hành động <b>making environmentally friendly food choices</b> ở câu liền trước.<br><br>Trích dẫn: \"<i>Green living also involves making environmentally friendly food choices. This could mean eating organic produce, reducing meat consumption, and supporting local farmers.</i>\"</div>",
+    "27": "<div class='explanation-content'><b>Diễn giải câu gạch chân (Paraphrase):</b> Diễn đạt tương đương ý <i>Even small changes... can collectively make a significant impact over time</i> -> <b>Small, consistent actions will definitely create a positive impact.</b> (Đáp án D).<br><br>Trích dẫn: \"<i>Even small changes, such as recycling or using less energy, can collectively make a significant impact over time.</i>\"</div>",
+    "28": "<div class='explanation-content'><b>Tìm thông tin ĐÚNG (TRUE):</b> Đi bộ và đạp xe giúp cắt giảm lượng khí thải carbon (Đáp án B).<br><br>Trích dẫn: \"<i>Moreover, many green-living advocates promote walking or cycling instead of driving, as it helps cut down carbon emissions.</i>\"</div>",
+    "29": "<div class='explanation-content'><b>Tìm đoạn chứa thông tin:</b> Câu mở đầu <b>Đoạn 3</b> nêu trực tiếp việc tiết kiệm năng lượng (<i>Another key practice is saving energy</i>).<br><br>Trích dẫn: \"<i>Another key practice is saving energy.</i>\"</div>",
+    "30": "<div class='explanation-content'><b>Tìm đoạn chứa thông tin:</b> Câu mở đầu <b>Đoạn 4</b> nêu rõ việc lựa chọn thực phẩm thân thiện với môi trường và tác động giảm phát thải khí nhà kính.<br><br>Trích dẫn: \"<i>Green living also involves making environmentally friendly food choices.</i>\"</div>",
+    "31": "<div class='explanation-content'><b>Chèn câu vào vị trí thích hợp:</b> Đặt tại <b>[II]</b> ngay sau số liệu trung bình 6 giờ 40 phút của người bình thường để đối chiếu với con số cao hơn ở người trẻ (8 giờ 38 phút).<br><br>Trích dẫn: \"<i>Did you know that the average person spends 6 hours and 40 minutes on screen and scrolls the length of the Empire State Building every single day?</i>\"</div>",
+    "32": "<div class='explanation-content'><b>Cụm giới từ đồng nghĩa:</b> <b>at risk of</b> trong cụm <i>at risk of severe online harms</i> (có nguy cơ gặp các tác hại nghiêm trọng trên mạng) đồng nghĩa với <b>in danger of</b>.<br><br>Trích dẫn: \"<i>60% of children as young as 8 are currently at risk of severe online harms, including cyberbullying, violent and sexual content, and risky contact with strangers.</i>\"</div>",
+    "33": "<div class='explanation-content'><b>Đại từ quy chiếu:</b> <b>they</b> trong mệnh đề <i>when they do access social media</i> thay thế cho danh từ <b>children</b> ở mệnh đề trước.<br><br>Trích dẫn: \"<i>we are seeing a rise in initiatives aspiring to reduce the time children spend online, and make sure that when they do access social media, it poses less risks.</i>\"</div>",
+    "34": "<div class='explanation-content'><b>Tìm thông tin KHÔNG phải tác hại (NOT):</b> Đoạn 2 liệt kê bắt nạt qua mạng, nội dung bạo lực và tiếp xúc nguy hiểm với người lạ; còn <b>initiatives</b> (các sáng kiến) là giải pháp nằm ở đoạn 3.<br><br>Trích dẫn: \"<i>severe online harms, including cyberbullying, violent and sexual content, and risky contact with strangers.</i>\"</div>",
+    "35": "<div class='explanation-content'><b>Tóm tắt đoạn 3:</b> Bao quát nội dung đoạn 3 về các sáng kiến và giải pháp đang xuất hiện nhằm giảm thiểu tác hại của mạng xã hội đối với trẻ em (Đáp án B).<br><br>Trích dẫn: \"<i>we are seeing a rise in initiatives aspiring to reduce the time children spend online, and make sure that when they do access social media, it poses less risks.</i>\"</div>",
+    "36": "<div class='explanation-content'><b>Từ trái nghĩa:</b> <b>excessive</b> (quá mức, thái quá) trái nghĩa với <b>moderate</b> (vừa phải, điều độ).<br><br>Trích dẫn: \"<i>The WHO warns that excessive screen time is leading to addiction-like behaviours</i>\"</div>",
+    "37": "<div class='explanation-content'><b>Tìm thông tin ĐÚNG (TRUE):</b> Nỗ lực chung từ tất cả các bên (phụ huynh, giáo viên, nhà hoạch định chính sách và nền tảng mạng xã hội) là yếu tố thiết yếu để giảm rủi ro mạng xã hội cho người trẻ (Đáp án C).<br><br>Trích dẫn: \"<i>truly transformative change will require action from everyone – parents, teachers, policymakers, and importantly social media platforms themselves.</i>\"</div>",
+    "38": "<div class='explanation-content'><b>Diễn giải câu gạch chân (Paraphrase):</b> Câu ẩn dụ <i>But screen addiction is just one piece of the puzzle</i> có nghĩa nghiện màn hình chỉ là một trong những tác động tiêu cực của mạng xã hội -> <b>Screen addiction is just one of the negative effects of social media.</b> (Đáp án A).<br><br>Trích dẫn: \"<i>But screen addiction is just one piece of the puzzle.</i>\"</div>",
+    "39": "<div class='explanation-content'><b>Suy luận từ bài đọc (Inference):</b> Suy ra từ câu cuối đoạn 4: nếu được định hướng và sử dụng có trách nhiệm, mạng xã hội và Internet có thể trở thành công cụ hữu ích để trẻ em học hỏi, kết nối và phát triển an toàn (Đáp án C).<br><br>Trích dẫn: \"<i>The internet should be a place where young people can learn, connect, and grow safely and that means pushing for stronger regulations around access, designing safer platforms, and empowering children to navigate the internet responsibly.</i>\"</div>",
+    "40": "<div class='explanation-content'><b>Tóm tắt toàn bài:</b> Khái quát đầy đủ tác hại nghiêm trọng của mạng xã hội đối với giới trẻ và lời kêu gọi chung tay từ mọi phía để xây dựng không gian mạng an toàn cho trẻ em (Đáp án D).<br><br>Trích dẫn: \"<i>truly transformative change will require action from everyone – parents, teachers, policymakers, and importantly social media platforms themselves.</i>\"</div>"
+};
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const launchScreen = document.getElementById('launchScreen');
+        const app = document.getElementById('app');
+        const startNormalBtn = document.getElementById('startNormalBtn');
+        const launchTitle = document.getElementById('launchTestTitle');
+        if (launchTitle && document.title) { launchTitle.textContent = document.title; }
+        
+        const adCloseBtn = document.querySelector('.ad-close');
+        if (adCloseBtn) {
+            adCloseBtn.addEventListener('click', () => {
+                const headerRight = document.querySelector('.header-right');
+                if (headerRight) headerRight.style.display = 'none';
+            });
+        }
+
+        let examStarted = false;
+        let currentStudentName = "";
+        let currentStudentClass = "";
+
+        const beginExam = () => {
+            if (examStarted) return;
+            const nameInput = document.getElementById('studentName');
+            const classInput = document.getElementById('studentClass');
+            const errorMsg = document.getElementById('launchError');
+            
+            if (!nameInput.value.trim() || !classInput.value.trim()) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+            currentStudentName = nameInput.value.trim();
+            currentStudentClass = classInput.value.trim();
+            examStarted = true;
+            
+            launchScreen.style.display = 'none';
+            app.style.display = 'block';
+            initialize();
+        };
+
+        if (startNormalBtn) { startNormalBtn.addEventListener('click', beginExam); }
+        
+        const testMeta = window.testMeta;
+        const partRanges = testMeta.parts;
+        const correctAnswers = testMeta.correctAnswers;
+        const totalQuestions = testMeta.totalQuestions;
+
+        let currentPassage = partRanges[0]?.part || 1;
+        let currentQuestion = partRanges[0]?.start || 1;
+        let timeInSeconds = 3000; // 50 phút
+        let timerInterval;
+        let hasSubmitted = false;
+        
+        const markedQuestions = new Set();
+        const timerDisplay = document.querySelector('.timer-display');
+        const timerLockedBadge = document.getElementById('timer-locked-badge');
+        const deliverButton = document.getElementById('deliver-button');
+        const resizer = document.getElementById('resizer');
+        const passagePanel = document.getElementById('passage-panel');
+        
+        let pendingSelectionRange = null;
+        let activeAnnotationTarget = null;
+        const contextMenu = document.getElementById('contextMenu');
+
+        const bookmarkIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>';
+
+        function initialize() {
+            startTimer();
+            switchToPart(partRanges[0]?.part || 1);
+            
+            document.body.addEventListener('input', updateAllIndicators);
+            document.body.addEventListener('change', updateAllIndicators);
+            deliverButton.addEventListener('click', () => {
+                if (hasSubmitted) return;
+                if(confirm("Bạn có chắc chắn muốn nộp bài? Hệ thống sẽ ghi nhận điểm ngay lập tức.")){
+                    checkAnswers(false);
+                }
+            });
+            
+            document.querySelectorAll('.multi-choice-question').forEach(el => {
+                el.addEventListener('click', (ev) => {
+                    if (ev.target.closest('input, label, .explanation-box, .mark-toggle-btn')) { return; }
+                    const qNum = parseInt(el.dataset.qStart, 10);
+                    if (currentQuestion !== qNum) { goToQuestion(qNum); }
+                });
+            });
+            
+            resizer.addEventListener('mousedown', initResize, false);
+            initializeContextMenu();
+            initializeQuestionMarkers();
+        }
+
+        function highlightEvidenceInPassage(explanationText) {
+            let targetPhrase = "";
+            let evidenceMatch = explanationText.match(/Trích dẫn:\s*(.*?)(<\/div>|$)/i);
+            if (evidenceMatch) {
+                targetPhrase = evidenceMatch[1].replace(/<[^>]+>/g, '').replace(/["“”]/g, '').trim();
+            }
+            if (!targetPhrase) return;
+
+            let cleanQuery = targetPhrase.replace(/^\.\.\./, "").replace(/\.\.\.$/, "").trim();
+            if (!cleanQuery) return;
+
+            const currentPassageEl = passagePanel.querySelector('.reading-passage:not(.hidden)');
+            if (!currentPassageEl) return;
+
+            currentPassageEl.querySelectorAll('.highlight-blue').forEach(span => {
+                const parent = span.parentNode;
+                while (span.firstChild) { parent.insertBefore(span.firstChild, span); }
+                parent.removeChild(span);
+                parent.normalize(); 
+            });
+
+            const walker = document.createTreeWalker(currentPassageEl, NodeFilter.SHOW_TEXT, null, false);
+            const textNodes = [];
+            let fullText = "";
+            let node;
+            
+            while (node = walker.nextNode()) {
+                textNodes.push({
+                    node: node,
+                    start: fullText.length,
+                    end: fullText.length + node.nodeValue.length
+                });
+                fullText += node.nodeValue;
+            }
+
+            const searchStr = cleanQuery.replace(/\s+/g, ' ').trim();
+            const pattern = searchStr.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+            const regex = new RegExp(pattern, 'i');
+            
+            const fuzzyMatch = fullText.match(regex);
+            
+            if (fuzzyMatch) {
+                const matchStartIdx = fuzzyMatch.index;
+                const matchEndIdx = fuzzyMatch.index + fuzzyMatch[0].length;
+                
+                const nodesToWrap = [];
+                for (let i = 0; i < textNodes.length; i++) {
+                    const map = textNodes[i];
+                    if (map.end <= matchStartIdx) continue;
+                    if (map.start >= matchEndIdx) break;
+
+                    const startOffset = Math.max(0, matchStartIdx - map.start);
+                    const endOffset = Math.min(map.node.nodeValue.length, matchEndIdx - map.start);
+                    nodesToWrap.push({ node: map.node, startOffset, endOffset });
+                }
+
+                nodesToWrap.reverse().forEach(info => {
+                    const n = info.node;
+                    if (info.startOffset === 0 && info.endOffset === n.nodeValue.length) {
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        n.parentNode.insertBefore(span, n);
+                        span.appendChild(n);
+                    } else {
+                        n.splitText(info.endOffset);
+                        const splitMid = n.splitText(info.startOffset);
+                        
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        
+                        n.parentNode.insertBefore(span, splitMid);
+                        span.appendChild(splitMid);
+                    }
+                });
+
+                const firstHighlight = currentPassageEl.querySelector('.highlight-blue');
+                if (firstHighlight) {
+                    firstHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        function checkAnswers(isAutoLocked = false) {
+            if (hasSubmitted) return;
+            hasSubmitted = true;
+            
+            const allInputs = document.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => { input.disabled = true; });
+            deliverButton.disabled = true;
+            deliverButton.style.cursor = 'not-allowed';
+
+            if (isAutoLocked) {
+                deliverButton.innerHTML = '🔒 Đã Khóa (Hết giờ)';
+                timerLockedBadge.style.display = 'inline-block';
+                document.getElementById('time-up-banner').style.display = 'block';
+            } else {
+                deliverButton.innerHTML = '<i class="fa fa-check"></i> Đã Nộp';
+            }
+            
+            const timeTakenSecs = 3000 - timeInSeconds;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            let score = 0;
+            const resultsDetailsContainer = document.getElementById('results-details');
+            resultsDetailsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const correctAnswer = correctAnswers[String(i)];
+                let userAnswer = '';
+                let isCorrect = false;
+                let userAnswerDisplay = '-';
+
+                const questionContainer = document.querySelector(`.multi-choice-question[data-q-start="${i}"]`);
+                const checkedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+                if (checkedRadio) {
+                    userAnswer = checkedRadio.value;
+                    userAnswerDisplay = userAnswer;
+                    isCorrect = (userAnswer === correctAnswer);
+                    
+                    const userLabel = checkedRadio.closest('.multi-choice-option');
+                    if (userLabel) { userLabel.classList.add(isCorrect ? 'correct' : 'incorrect'); }
+                }
+                
+                if (isCorrect) { 
+                    score++; 
+                } else if (questionContainer) {
+                    const correctOptionEl = questionContainer.querySelector(`input[value="${correctAnswer}"]`);
+                    if (correctOptionEl) {
+                        const correctLabel = correctOptionEl.closest('.multi-choice-option');
+                        if (correctLabel) { correctLabel.classList.add('correct-answer-highlight'); }
+                    }
+                }
+
+                if (window.testExplanations && window.testExplanations[i] && questionContainer) {
+                    let expElement = document.createElement('div');
+                    expElement.className = 'explanation-box show';
+                    expElement.dataset.forQ = i;
+                    
+                    let explainText = window.testExplanations[i];
+                    let hasEvidence = explainText.toLowerCase().includes("trích dẫn");
+                    let titleHtml = hasEvidence ? `<div class="explanation-title">💡 Giải thích Câu ${i} <span style="font-size: 13px; font-weight: normal; color: #e91e63;">(Bấm vào đây để xem vị trí minh chứng)</span>:</div>` : `<div class="explanation-title">💡 Giải thích Câu ${i}:</div>`;
+                    
+                    expElement.innerHTML = `${titleHtml}<div>${explainText}</div>`;
+                    
+                    if (hasEvidence) {
+                        expElement.addEventListener('click', () => { highlightEvidenceInPassage(window.testExplanations[i]); });
+                    }
+                    
+                    if (!questionContainer.querySelector(`.explanation-box[data-for-q="${i}"]`)) { 
+                        questionContainer.appendChild(expElement); 
+                    }
+                }
+                   
+                const statusIcon = isCorrect ? '✓' : '✗';
+                const resultRow = `
+                    <div class="result-row ${isCorrect ? 'correct' : 'incorrect'}">
+                        <span class="q-num">Q${i}</span>
+                        <span class="user-ans">${statusIcon} ${userAnswerDisplay}</span>
+                        <span class="correct-ans">${correctAnswer}</span>
+                    </div>`;
+                resultsDetailsContainer.innerHTML += resultRow;
+                
+                const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                if (navButton) {
+                    navButton.classList.remove('answered', 'active');
+                    navButton.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            }
+            
+            const finalScore = (score * (10 / totalQuestions)).toFixed(2);
+            
+            document.getElementById('results-score').textContent = score;
+            document.getElementById('results-band').textContent = finalScore;
+            document.getElementById('results-modal').classList.remove('hidden');
+
+            sendResultsToGoogle(score, finalScore, timeTakenSecs);
+        }
+
+        function sendResultsToGoogle(scoreCount, finalScore, timeTakenSecs) {
+            const statusDiv = document.getElementById('submit-status');
+            statusDiv.style.display = 'block';
+            statusDiv.style.backgroundColor = '#fff3cd';
+            statusDiv.style.color = '#856404';
+            statusDiv.textContent = '⏳ Đang lưu bảng điểm vào hệ thống...';
+
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            const minutes = Math.floor(timeTakenSecs / 60);
+            const seconds = timeTakenSecs % 60;
+            const timeStr = seconds > 0 ? `${minutes} phút ${seconds} giây` : `${minutes} phút`;
+
+            const numericScore = parseFloat(finalScore);
+            let rank = 'Under Average';
+            if (numericScore >= 8.5) rank = 'Excellent';
+            else if (numericScore >= 7.0) rank = 'Good';
+            else if (numericScore >= 5.0) rank = 'Average';
+
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzBdPDhh3R6oEBQhXtslh1nQCr0tG10NY7RULcvjavcW1xIuDDFwpLKrIuJT3P8zZsNEg/exec';
+
+            const params = new URLSearchParams();
+            params.append('submitDate', dateStr);
+            params.append('timeTaken', timeStr);
+            params.append('studentName', currentStudentName);
+            params.append('studentClass', currentStudentClass);
+            params.append('examCode', '505');
+            params.append('score', scoreCount);
+            params.append('bandScore', finalScore);
+            params.append('rank', rank);
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                params.append(`q${i}`, checked ? checked.value : '-');
+            }
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(() => {
+                statusDiv.style.backgroundColor = '#d4edda';
+                statusDiv.style.color = '#155724';
+                statusDiv.textContent = '✅ Kết quả làm bài đã được lưu vào hệ thống thành công!';
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                statusDiv.style.backgroundColor = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+                statusDiv.textContent = '⚠️ Mạng lỗi. Hãy chụp ảnh màn hình điểm số báo cho giáo viên!';
+            });
+        }
+
+        window.closeResultsModal = function() { document.getElementById('results-modal').classList.add('hidden'); }
+
+        function switchToPart(partNumber) {
+            currentPassage = partNumber;
+            document.querySelectorAll('.reading-passage, .question-set, .part-header').forEach(el => { el.classList.add('hidden'); });
+            
+            document.getElementById(`passage-text-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`questions-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`part-header-${partNumber}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.footer__questionWrapper___1tZ46').forEach((wrapper, index) => { 
+                wrapper.classList.toggle('selected', (index + 1) === partNumber); 
+            });
+            
+            passagePanel.scrollTop = 0;
+            document.getElementById('questions-panel').scrollTop = 0;
+            
+            const match = partRanges.find(p => p.part === partNumber);
+            if(match) goToQuestion(match.start);
+        }
+        
+        function goToQuestion(qNum) {
+            currentQuestion = qNum;
+            const match = partRanges.find(p => qNum >= p.start && qNum <= p.end);
+            const passageNumber = match ? match.part : 1;
+            
+            if (currentPassage !== passageNumber) { 
+                switchToPart(passageNumber); 
+                return; 
+            }
+            
+            let targetEl = document.querySelector(`.multi-choice-question[data-q-start="${qNum}"]`);
+            if (targetEl) {
+                document.querySelectorAll('.multi-choice-question').forEach(el => el.style.border = '2px solid #f0f0f0');
+                targetEl.style.border = '2px solid #4a90e2';
+                
+                const panel = document.getElementById('questions-panel');
+                const panelRect = panel.getBoundingClientRect();
+                const elementRect = targetEl.getBoundingClientRect();
+                if (elementRect.top < panelRect.top || elementRect.bottom > panelRect.bottom) { 
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                }
+            }
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => btn.classList.remove('active'));
+            const activeNav = Array.from(document.querySelectorAll('.subQuestion')).find(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const num = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                return num === currentQuestion;
+            });
+            if (activeNav) { activeNav.classList.add('active'); }
+        }
+        
+        window.nextQuestion = () => { if(currentQuestion < totalQuestions) goToQuestion(currentQuestion + 1); };
+        window.previousQuestion = () => { if(currentQuestion > 1) goToQuestion(currentQuestion - 1); };
+        
+        window.switchToPart = switchToPart;
+        window.goToQuestion = goToQuestion;
+
+        function updateAllIndicators() { 
+            partRanges.forEach(range => {
+                let answeredCount = 0; 
+                for (let i = range.start; i <= range.end; i++) { 
+                    if (document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++; 
+                }
+                const partHeader = document.querySelector(`.footer__questionNo___3WNct[onclick="switchToPart(${range.part})"]`);
+                if (partHeader) { 
+                    const countSpan = partHeader.querySelector('.attemptedCount'); 
+                    if (countSpan) countSpan.textContent = `${answeredCount} of ${range.end - range.start + 1}`; 
+                }
+            }); 
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const qNum = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                if (!isNaN(qNum) && document.querySelector(`input[name="q${qNum}"]:checked`)) { 
+                    btn.classList.add('answered'); 
+                } else { 
+                    btn.classList.remove('answered'); 
+                }
+            });
+        }
+
+        function updateTimerDisplay() {
+            const displaySeconds = Math.max(timeInSeconds, 0);
+            const minutes = Math.floor(displaySeconds / 60);
+            const seconds = displaySeconds % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if(displaySeconds < 300) { timerDisplay.style.color = '#dc3545'; } 
+        }
+
+        function startTimer() {
+            if (hasSubmitted) return;
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => { 
+                timeInSeconds = Math.max(timeInSeconds - 1, 0); 
+                updateTimerDisplay(); 
+                if (timeInSeconds <= 0) { 
+                    timeInSeconds = 0;
+                    updateTimerDisplay(); 
+                    clearInterval(timerInterval);
+                    timerInterval = null; 
+                    checkAnswers(true);
+                } 
+            }, 1000);
+        }
+        
+        function initResize(e) {
+            e.preventDefault(); const startX = e.clientX; const startWidth = passagePanel.offsetWidth;
+            const doDrag = (ev) => { 
+                const newWidth = startWidth + ev.clientX - startX; 
+                if (newWidth > 200 && (document.body.clientWidth - newWidth - resizer.offsetWidth) > 300) { 
+                    passagePanel.style.flex = `0 0 ${newWidth}px`; 
+                } 
+            };
+            const stopDrag = () => { 
+                window.removeEventListener('mousemove', doDrag, false); 
+                window.removeEventListener('mouseup', stopDrag, false); 
+            };
+            window.addEventListener('mousemove', doDrag, false); window.addEventListener('mouseup', stopDrag, false);
+        }
+
+        function initializeQuestionMarkers() { 
+            for (let i = 1; i <= totalQuestions; i++) { 
+                const anchor = document.querySelector(`.mcq-question-number[data-q-number="${i}"]`); 
+                if(anchor) {
+                    const button = document.createElement('button'); button.type = 'button';
+                    button.className = 'mark-toggle-btn';
+                    button.setAttribute('aria-label', `Đánh dấu câu ${i}`); 
+                    button.innerHTML = bookmarkIcon;
+                    button.addEventListener('click', (e) => { 
+                        e.stopPropagation(); 
+                        const isMarked = markedQuestions.has(i);
+                        if (isMarked) { markedQuestions.delete(i); } else { markedQuestions.add(i); }
+                        
+                        button.classList.toggle('marked', !isMarked);
+                        const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                        if (navButton) navButton.classList.toggle('marked', !isMarked);
+                    });
+                    anchor.parentNode.appendChild(button);
+                }
+            } 
+        }
+
+        function handleTextSelection(event) {
+            const selection = window.getSelection();
+            if (!selection || selection.rangeCount === 0 || selection.isCollapsed || !selection.toString().trim()) { return; }
+            
+            const anchor = selection.anchorNode; const focus = selection.focusNode;
+            const inPanels = node => node && (passagePanel.contains(node) || document.getElementById('questions-panel').contains(node));
+            if (!(inPanels(anchor) && inPanels(focus))) return;
+
+            pendingSelectionRange = selection.getRangeAt(0).cloneRange();
+            activeAnnotationTarget = null;
+            
+            document.getElementById('menu-highlight-colors').style.display = 'flex'; 
+            document.getElementById('menu-note').style.display = 'flex'; 
+            document.getElementById('menu-clear').style.display = 'none'; 
+            document.getElementById('menu-clear-all').style.display = 'none';
+            
+            const menuHeight = contextMenu.offsetHeight; const menuWidth = contextMenu.offsetWidth;
+            let left = event.pageX; let top = event.pageY - menuHeight - 8;
+            if (left + menuWidth > window.innerWidth) left = window.innerWidth - menuWidth - 8;
+            if (left < 8) left = 8; if (top < 8) top = event.pageY + 8;
+            
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = `${left}px`; 
+            contextMenu.style.top = `${top}px`;
+        }
+
+        function initializeContextMenu() {
+            [passagePanel, document.getElementById('questions-panel')].forEach(panel => { 
+                panel.addEventListener('mouseup', (e) => { setTimeout(() => handleTextSelection(e), 0); }); 
+            });
+            document.addEventListener('click', (e) => {
+                if (contextMenu.contains(e.target)) return;
+                const annotation = e.target.closest(`.annotation-highlight, .annotation-note`);
+                if (annotation && !annotation.classList.contains('highlight-blue')) { 
+                    activeAnnotationTarget = annotation; pendingSelectionRange = null; window.getSelection().removeAllRanges();
+                    document.getElementById('menu-highlight-colors').style.display = 'none'; 
+                    document.getElementById('menu-note').style.display = 'none'; 
+                    document.getElementById('menu-clear').style.display = 'flex'; 
+                    document.getElementById('menu-clear-all').style.display = 'flex';
+                    
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = `${e.pageX}px`; contextMenu.style.top = `${e.pageY}px`;
+                    return; 
+                }
+                contextMenu.style.display = 'none';
+            });
+        }
+
+        function applyAnnotation(type, noteText = '', color = 'yellow') {
+            if (!pendingSelectionRange) { contextMenu.style.display = 'none'; return; }
+            const range = pendingSelectionRange;
+            
+            const span = document.createElement('span');
+            span.classList.add('annotation', type === 'highlight' ? 'annotation-highlight' : 'annotation-note');
+            if (type === 'highlight') {
+                span.classList.add(`highlight-${color}`);
+            } else {
+                span.setAttribute('data-note', noteText);
+            }
+            
+            try {
+                range.surroundContents(span);
+            } catch(e) { }
+            contextMenu.style.display = 'none';
+            window.getSelection().removeAllRanges();
+        }
+
+        window.highlightText = (color) => applyAnnotation('highlight', '', color);
+        window.addNote = () => { 
+            const note = prompt('Nhập nội dung ghi chú:'); 
+            if (note) applyAnnotation('note', note.trim()); 
+            else contextMenu.style.display = 'none';
+        };
+        window.clearHighlight = () => { 
+            if (activeAnnotationTarget) { 
+                const parent = activeAnnotationTarget.parentNode;
+                while (activeAnnotationTarget.firstChild) { parent.insertBefore(activeAnnotationTarget.firstChild, activeAnnotationTarget); }
+                parent.removeChild(activeAnnotationTarget);
+            } 
+            contextMenu.style.display = 'none'; 
+        };
+        window.clearAllHighlights = () => { 
+            document.querySelectorAll(`.annotation-highlight:not(.highlight-blue), .annotation-note`).forEach(el => {
+                const parent = el.parentNode;
+                while (el.firstChild) { parent.insertBefore(el.firstChild, el); }
+                parent.removeChild(el);
+            });
+            contextMenu.style.display = 'none'; 
+        };
+    });
+    </script>
+</body>
+</html>

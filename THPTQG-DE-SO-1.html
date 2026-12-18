@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@600&display=swap" rel="stylesheet">
+    <title>THPTQG- ĐỀ SỐ 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; background-color: #ffffff; line-height: 1.4; font-size: 16px; }
+        .header { background: linear-gradient(120deg, #e9eefb, #dfe7ff, #e9eefb); background-size: 200% 200%; animation: bannerFlow 8s ease-in-out infinite; padding: 10px 20px; border-bottom: 1px solid #d7def5; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap; position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; }
+        .header-right { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; justify-content: flex-start; }
+        .header-ad { display: inline-flex; align-items: center; gap: 0; padding: 4px 10px; border-radius: 14px; border: 1px solid rgba(215, 222, 245, 0.9); background: rgba(255, 255, 255, 0.24); backdrop-filter: blur(4px); text-decoration: none; color: inherit; box-shadow: 0 10px 24px rgba(33, 58, 128, 0.12); min-width: 180px; max-width: calc(100% - 70px); width: auto; flex: 1 1 auto; height: 48px; overflow: hidden; cursor: pointer;}
+        .header-ad:hover { background: rgba(255, 255, 255, 0.5); }
+        .ad-copy { display: flex; flex-direction: column; gap: 0; width: 100%; overflow: hidden; position: relative; }
+        .ad-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #6b7ac7; margin: 0; font-weight: 700; }
+        .ad-marquee { display: flex; gap: 24px; width: 100%; align-items: center; padding-left: 4px; }
+        .ad-headline { margin: 0; font-size: 16px; font-weight: 800; color: #1c2566; white-space: nowrap; }
+        .ad-loop { display: flex; gap: 40px; }
+        .ad-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #cdd6f5; background: rgba(255, 255, 255, 0.7); color: #46507a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease; text-decoration: none; font-weight: 800; flex: 0 0 auto; margin-left: 6px; font-size: 16px; }
+        .ad-close:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(70, 80, 122, 0.25); background: #f6f8ff; }
+        @keyframes bannerFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .main-container { margin-top: 60px; display: flex; flex-direction: column; background: #ffffff; height: calc(100dvh - 60px); }
+        .panels-container { display: flex; flex: 1; overflow: hidden; min-height: 0; }
+        .passage-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; line-height: 1.6; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .text-center { text-align: center; }
+        .reading-passage h4 { font-family: 'Merriweather', 'Times New Roman', serif; font-size: 22px; font-weight: 600; color: #2c3e50; line-height: 1.4; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #4a90e2; padding-bottom: 5px; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); }
+        .reading-passage p { margin-bottom: 1.2em; }
+        .reading-passage ul { margin-left: 20px; margin-bottom: 1.2em; }
+        .reading-passage li { margin-bottom: 0.6em; }
+        .questions-panel { flex: 1; padding: 20px 20px 100px; overflow-y: auto; min-width: 200px; border-left: 1px solid #e0e0e0; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        .resizer { width: 10px; cursor: col-resize; background-color: #f0f0f0; background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>'); background-repeat: no-repeat; background-position: center; flex-shrink: 0; flex-grow: 0; }
+        
+        .nav-arrows { position: fixed; bottom: 90px; right: 20px; display: flex; gap: 5px; z-index: 101; }
+        .nav-arrow { width: 46px; height: 46px; background: #333; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; border-radius: 6px; opacity: 0.9; }
+        .nav-arrow:hover { background: #555; }
+        
+        .nav-row { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; padding: 0 8px; display: flex; align-items: center; height: 76px; z-index: 100; overflow-x: auto; white-space: nowrap; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); -webkit-overflow-scrolling: touch; }
+        .footer__questionWrapper___1tZ46 { display: inline-flex; align-items: center; margin-right: 12px; }
+        .footer__questionNo___3WNct { background: none; border: none; padding: 8px 12px; font-size: 15px; font-weight: 600; color: #333; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background-color 0.2s; }
+        .footer__questionNo___3WNct:hover { background-color: #f8f9fa; border-radius: 5px;}
+        .section-prefix { font-size: 15px; }
+        .sectionNr { font-size: 15px; font-weight: bold; }
+        .attemptedCount { font-size: 13px; color: #666; margin-left: 5px; font-weight: 400; }
+        .footer__questionWrapper___1tZ46.selected .attemptedCount { display: none; }
+        .footer__subquestionWrapper___9GgoP { display: none; gap: 4px; margin-left: 6px; }
+        .footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP { display: flex; flex-wrap: nowrap; }
+        
+        .subQuestion { width: 32px; height: 32px; border: 1px solid #ccc; background: white; color: #333; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 4px; flex-shrink: 0; }
+        .subQuestion.answered { background-color: #6b7ac7; color: #ffffff; border-color: #46507a; font-weight: bold; }
+        .subQuestion.correct { background-color: #28a745 !important; color: white !important; border-color: #28a745 !important; }
+        .subQuestion.incorrect { background-color: #dc3545 !important; color: white !important; border-color: #dc3545 !important; }
+        .subQuestion.marked { position: relative; color: #333; border: 2px solid #ffc107;}
+        .subQuestion:hover { background-color: #f0f0f0; border-color: #999; }
+        .subQuestion.active { background-color: #4a90e2; color: white; border-color: #4a90e2; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        
+        .footer__deliverButton___3FM07 { margin-left: auto; margin-right: 10px; background-color: #4a90e2; color: #fff; border: 1px solid #357abd; padding: 10px 16px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background-color 0.2s, border-color 0.2s; min-width: 140px; justify-content: center; position: sticky; right: 0; z-index: 10; flex-shrink: 0; }
+        .footer__deliverButton___3FM07:hover { background-color: #357abd; }
+        .footer__deliverButton___3FM07:disabled { background: #e9ecef; color: #6c757d; cursor: not-allowed; border-color: #ddd; }
+        .fa-check::before { content: "✓"; }
+        .hidden { display: none !important; }
+        
+        /* Highlight Tools */
+        .context-menu { position: absolute; background: white; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: none; min-width: 140px; overflow: hidden; }
+        .context-menu-item { padding: 12px 16px; cursor: pointer; font-size: 16px; border-bottom: 1px solid #f0f0f0; transition: background-color 0.2s; display: flex; align-items: center; gap: 8px; }
+        .context-menu-item:hover { background-color: #f8f9fa; }
+        .context-menu-item:last-child { border-bottom: none; }
+        .color-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; padding: 0; background-color: transparent; }
+        .color-btn:hover { transform: scale(1.15); box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
+        .color-btn.yellow { background-color: #fff3a3; }
+        .color-btn.green { background-color: #b4f0c1; }
+        .color-btn.pink { background-color: #ffc7df; }
+        
+        .annotation-highlight { background-color: var(--highlight-color, #fff3a3); border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05); cursor: pointer; }
+        .annotation-highlight.highlight-yellow { --highlight-color: #fff3a3; }
+        .annotation-highlight.highlight-green { --highlight-color: #b4f0c1; }
+        .annotation-highlight.highlight-pink { --highlight-color: #ffc7df; }
+        .annotation-highlight.highlight-blue { --highlight-color: #d0ebff; border: 1px dashed #339af0; animation: pulseHighlight 2s ease-in-out infinite alternate; }
+        
+        .annotation-note { background-color: #b4f0c1; border-radius: 4px; padding: 0 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); position: relative; cursor: pointer; }
+        .annotation-note[data-note]:hover::after { content: attr(data-note); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); background: #1f2937; color: #fff; padding: 6px 10px; border-radius: 4px; white-space: nowrap; font-size: 13px; z-index: 2000; }
+        
+        /* Question Layouts */
+        .part-header { background-color: #f1f2ec; padding: 10px 16px; border: 1px solid #e0e0e0; text-align: left; margin: 8px 16px; border-radius: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; flex-shrink: 0; }
+        .timer-container { display: flex; position: relative; cursor: default; color: #1c2566; font-size: 16px; font-weight: 700; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 140px; padding: 6px 12px; border-radius: 14px; border: 1px solid #d7def5; background: rgba(255, 255, 255, 0.7); box-shadow: 0 8px 18px rgba(33, 58, 128, 0.08); }
+        .timer-locked-badge { font-size: 12px; background: #dc3545; color: #fff; padding: 2px 8px; border-radius: 10px; display: none; font-weight: 700; }
+        
+        .multi-choice-question { margin-bottom: 20px; padding: 14px; border-radius: 6px; border: 2px solid #f0f0f0; transition: border-color 0.3s, background-color 0.3s; background: #fafafa;}
+        .mcq-question-text { margin-bottom: 12px; display: block; font-weight: 500;}
+        .question-number-box { border: 2px solid #4a90e2; padding: 2px 10px; margin-right: 8px; border-radius: 4px; font-weight: bold; display: inline-block; color: #4a90e2;}
+        
+        .multi-choice-option { margin-bottom: 8px; padding: 10px; border-radius: 4px; transition: background-color 0.2s; cursor: pointer; border: 1px solid transparent;}
+        .multi-choice-option:hover { background-color: #e9ecef; }
+        .multi-choice-option label { display: flex; align-items: center; cursor: pointer; font-size: 16px; width: 100%; height: 100%; font-weight: 500;}
+        .multi-choice-option input[type="radio"] { margin-right: 14px; transform: scale(1.3); accent-color: #4a90e2; cursor: pointer; flex-shrink: 0; }
+        .multi-choice-option input[type="radio"]:disabled { cursor: not-allowed; }
+        
+        .multi-choice-option.correct { background-color: #e9f7ef; border-color: #28a745; }
+        .multi-choice-option.incorrect { background-color: #f8d7da; border-color: #dc3545;}
+        .correct-answer-highlight { background-color: #d4edda !important; border: 1px solid #c3e6cb !important; border-radius: 4px; color: #155724; font-weight: bold;}
+        
+        /* Modal Results */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.75); z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 12px; }
+        .modal-overlay.hidden { display: none; }
+        .modal-content { background: white; padding: 24px; border-radius: 10px; width: 100%; max-width: 500px; max-height: 85dvh; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .modal-close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 28px; cursor: pointer; color: #888; transition: color 0.2s;}
+        .modal-close-btn:hover { color: #333; }
+        .modal-content h2 { text-align: center; margin-bottom: 15px; color: #1c2566; font-size: 22px; }
+        
+        .time-up-banner { display: none; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px; border-radius: 6px; text-align: center; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
+        
+        .results-summary { display: flex; justify-content: space-around; margin-bottom: 16px; font-size: 16px; font-weight: bold; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 16px; background: #f8f9fa; border-radius: 8px; padding-top: 12px;}
+        .results-summary p { color: #333; }
+        .results-summary span { color: #4a90e2; font-size: 22px; }
+        
+        .results-details-container { overflow-y: auto; padding-right: 6px; -webkit-overflow-scrolling: touch; }
+        
+        .result-header-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 2px solid #ddd; font-weight: bold; color: #555; text-align: center; margin-bottom: 6px; }
+        .result-row { display: grid; grid-template-columns: 60px 1fr 1fr; gap: 15px; padding: 10px 8px; border-bottom: 1px solid #e9ecef; font-size: 15px; text-align: center; align-items: center; border-left: 4px solid transparent; margin-bottom: 4px; border-radius: 4px; }
+        .result-row.correct { background-color: #e6f7ec; border-left-color: #28a745; }
+        .result-row.correct .user-ans { color: #155724; font-weight: 700; }
+        .result-row.incorrect { background-color: #fde8e8; border-left-color: #dc3545; }
+        .result-row.incorrect .user-ans { color: #c82333; font-weight: 700; }
+        .result-row .q-num { font-weight: bold; color: #1c2566; }
+        .result-row .correct-ans { color: #155724; font-weight: 700; }
+
+        html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
+        #app { display: none; width: 100%; height: 100dvh; overflow: hidden; }
+        #launchScreen { display: flex; align-items: center; justify-content: center; min-height: 100dvh; width: 100%; padding: 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(circle at 0% 0%, rgba(206, 219, 255, 0.48), transparent 34%), radial-gradient(circle at 100% 100%, rgba(221, 229, 255, 0.44), transparent 38%), #f4f6fc; color: #1f2b59; }
+        .launch-card { width: min(980px, 100%); border: 1px solid #d7def5; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f7f9ff); box-shadow: 0 16px 38px rgba(33, 58, 128, 0.14); padding: 32px 36px; display: grid; gap: 15px; margin: auto; }
+        .launch-eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f7cb2; font-weight: 700; }
+        .launch-title { margin: 5px 0 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; color: #1c2566; }
+        .launch-meta { margin: 8px 0 0; color: #3c4a81; font-size: 15px; font-weight: 600; }
+        .launch-guide { border: 1px solid #d7def5; border-radius: 12px; background: #f2f5ff; padding: 18px; display: grid; gap: 10px; margin-top: 6px;}
+        .launch-main { margin: 0; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.4; font-weight: 700; color: #1d2a60; }
+        .launch-sub { margin: 0; color: #4c598f; font-size: 14px; line-height: 1.5; }
+        .student-info-form { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
+        .student-info-form input { width: 100%; padding: 13px 16px; border: 1px solid #c5d0f2; border-radius: 8px; font-size: 16px; outline: none; transition: all 0.3s; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); background: #fff; }
+        .student-info-form input:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); }
+        .launch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .launch-btn { border: none; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: 700; padding: 14px 24px; color: #fff; background: #4a90e2; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); width: 100%; text-align: center; }
+        .launch-btn:hover { transform: translateY(-2px); background: #357abd; box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);}
+        
+        .mark-toggle-btn { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #ccc; margin-left: auto; transition: color 0.2s; float: right; padding-right: 10px;}
+        .mark-toggle-btn:hover { color: #888; }
+        .mark-toggle-btn.marked { color: #ffc107; }
+        .markable-question { position: relative; }
+        
+        /* Styles for Explanations */
+        .explanation-box { display: none; margin-top: 15px; padding: 14px 16px; background-color: #f0f7ff; border-left: 4px solid #4a90e2; border-radius: 6px; font-size: 14px; color: #2c3e50; line-height: 1.6; width: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background-color 0.2s ease; cursor: pointer;}
+        .explanation-box:hover { background-color: #e6f2ff; }
+        .explanation-box.show { display: block; animation: fadeIn 0.4s ease-in-out; }
+        .explanation-title { font-weight: 700; margin-bottom: 8px; color: #1c2566; display: flex; align-items: center; gap: 6px; font-size: 15px; flex-wrap: wrap; }
+        .explanation-content { font-weight: 500; }
+        .explanation-content i { color: #444; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseHighlight { from { background-color: #d0ebff; } to { background-color: #a3daff; } }
+        
+        .part3-passage-item { padding: 12px; margin-bottom: 12px; border: 1px dashed #ccc; border-radius: 6px; background-color: #fcfcfc;}
+        .part3-passage-item h5 { color: #4a90e2; margin-bottom: 8px; font-size: 16px;}
+        .part3-passage-item p { margin-bottom: 6px; }
+
+        /* Mobile Responsive Fixes */
+        @media (max-width: 768px) {
+            .attemptedCount { display: none; }
+            .launch-card { padding: 20px 18px; gap: 12px; border-radius: 14px; }
+            .launch-guide { padding: 14px; }
+            .header { padding: 6px 12px; height: 54px; }
+            .header-right { display: none; }
+            .main-container { margin-top: 54px; height: calc(100dvh - 54px); }
+            .part-header { margin: 6px 10px; padding: 8px 12px; font-size: 13px; }
+            .panels-container { flex-direction: column; }
+            .passage-panel { flex: 0 0 40%; min-width: 0; width: 100%; padding: 12px 14px 20px; border-bottom: 2px solid #d7def5; }
+            .reading-passage h4 { font-size: 18px; margin-bottom: 12px; }
+            .questions-panel { flex: 1; min-width: 0; width: 100%; border-left: none; padding: 12px 14px 110px; }
+            .resizer { display: none; }
+            .nav-row { height: 64px; }
+            .nav-arrows { bottom: 72px; right: 12px; }
+            .nav-arrow { width: 40px; height: 40px; font-size: 20px; }
+            .footer__deliverButton___3FM07 { padding: 8px 12px; font-size: 14px; min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Launch Screen -->
+    <section id="launchScreen" aria-label="Launch screen">
+        <div class="launch-card">
+            <div>
+                <p class="launch-eyebrow">Hệ thống Thi Trắc Nghiệm Thông Minh</p>
+                <h1 class="launch-title" id="launchTestTitle">THPTQG- ĐỀ SỐ 1</h1>
+                <p class="launch-meta">Môn: Tiếng Anh (Mã đề: 501) | Thời gian: 50 phút (Tự động khóa bài khi hết giờ) | Số lượng: 40 Câu</p>
+            </div>
+            <div class="launch-guide">
+                <p class="launch-main">💡 Nhập thông tin bên dưới để bắt đầu làm bài.</p>
+                <p class="launch-sub">Hoàn thành thông tin cá nhân bên dưới để hệ thống lưu điểm tự động. Khi hết 50 phút, hệ thống sẽ tự động khóa và nộp bài.</p>
+                <div class="student-info-form">
+                    <input type="text" id="studentName" placeholder="Nhập Họ và tên của bạn..." required autocomplete="off">
+                    <input type="text" id="studentClass" placeholder="Nhập Lớp của bạn (VD: 12A1)..." required autocomplete="off">
+                    <p id="launchError" style="color: #dc3545; font-size: 14px; display: none; margin: 0; font-weight: 600;">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</p>
+                </div>
+            </div>
+            <div class="launch-row">
+                <button id="startNormalBtn" class="launch-btn" type="button">BẮT ĐẦU LÀM BÀI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App Layout -->
+    <div id="app">
+        <div class="header">
+            <div class="timer-container">
+                <span>⏱️</span>
+                <span class="timer-display">50:00</span>
+                <span id="timer-locked-badge" class="timer-locked-badge">🔒 ĐÃ KHÓA</span>
+            </div>
+            <div class="header-right">
+                <a href="https://www.facebook.com/thuduyen.nguyen.332" target="_blank" rel="noopener" class="header-ad" title="Liên hệ Facebook Giáo viên">
+                    <div class="ad-copy">
+                        <p class="ad-eyebrow">Luyện thi THPT QG</p>
+                        <div class="ad-marquee">
+                            <div class="ad-loop">
+                                <span class="ad-headline">🔥 Chinh phục điểm 8+ Tiếng Anh dễ dàng! </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <button class="ad-close" type="button" aria-label="Close ad" title="Close">×</button>
+            </div>
+        </div>
+
+        <div class="main-container" id="main-container">
+            <!-- Headers Section -->
+            <div id="passage-header-container">
+                <div id="part-header-1" class="part-header">
+                    <p><strong>Part 1: Guided Cloze 1 — Advertisement (Questions 1–6)</strong></p>
+                    <p>Read the following advertisement and mark the letter A, B, C, or D to indicate the option that best fits each of the numbered blanks.</p>
+                </div>
+                <div id="part-header-2" class="part-header hidden">
+                    <p><strong>Part 2: Guided Cloze 2 — Leaflet (Questions 7–12)</strong></p>
+                    <p>Read the following leaflet and mark the letter A, B, C, or D to indicate the option that best fits each of the numbered blanks.</p>
+                </div>
+                <div id="part-header-3" class="part-header hidden">
+                    <p><strong>Part 3: Sentence Arrangement (Questions 13–17)</strong></p>
+                    <p>Mark the letter A, B, C, or D to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text.</p>
+                </div>
+                <div id="part-header-4" class="part-header hidden">
+                    <p><strong>Part 4: Reading Cloze (Questions 18–22)</strong></p>
+                    <p>Read the following passage about choosing a career and mark the letter A, B, C, or D to indicate the option that best fits each of the numbered blanks.</p>
+                </div>
+                <div id="part-header-5" class="part-header hidden">
+                    <p><strong>Part 5: Reading Comprehension 1 (Questions 23–30)</strong></p>
+                    <p>Read the following passage about urbanization and mark the letter A, B, C, or D to indicate the best answer to each of the following questions.</p>
+                </div>
+                <div id="part-header-6" class="part-header hidden">
+                    <p><strong>Part 6: Reading Comprehension 2 (Questions 31–40)</strong></p>
+                    <p>Read the following passage about lifelong learning and mark the letter A, B, C, or D to indicate the best answer to each of the following questions.</p>
+                </div>
+            </div>
+            
+            <div class="panels-container">
+                <!-- LEFT PANEL: PASSAGES -->
+                <div class="passage-panel" id="passage-panel">
+                    
+                    <!-- Passage 1: Advertisement -->
+                    <div id="passage-text-1" class="reading-passage">
+                        <h4 class="text-center">LEARN A NEW LANGUAGE WITH EASE</h4>
+                        <p>Are you ready to become fluent in another language? Our innovative language program makes it easy and fun! Choose from over 50 languages and start learning <strong>(1) ______</strong> interactive lessons that are designed to be engaging and effective. Whether you're a beginner or an advanced learner, our courses are tailored to meet your specific needs. You'll <strong>(2) ______</strong> essential vocabulary, grammar, and conversation skills through practical exercises and real-life scenarios. In no time, you'll be able to <strong>(3) ______</strong> confidently with native speakers. Start your language journey now <strong>(4) ______</strong> a world of global opportunities. Sign up today, <strong>(5) ______</strong> you to take advantage of a seven-day free trial. Learning a new language has never been <strong>(6) ______</strong>.</p>
+                    </div>
+
+                    <!-- Passage 2: Leaflet -->
+                    <div id="passage-text-2" class="reading-passage hidden">
+                        <h4 class="text-center">PRESERVING OUR LOCAL HERITAGE: YOUTH ACTION CAMPAIGN</h4>
+                        <p>Our historic landmarks and traditional crafts are facing growing pressure from rapid urban development. Join the Youth Heritage Club this summer to help safeguard our cultural identity!</p>
+                        <p><strong>What You Can Do:</strong></p>
+                        <ul>
+                            <li><strong>Document Local Stories:</strong> Work with <strong>(7) ______</strong> young volunteers to interview elderly artisans and record disappearing folk traditions before they are lost forever.</li>
+                            <li><strong>Clean-Up &amp; Restoration:</strong> Help local conservationists <strong>(8) ______</strong> neglected historical sites and clear overgrown pathways around ancient communal houses.</li>
+                            <li><strong>Digital Promotion:</strong> Create short videos highlighting the architectural <strong>(9) ______</strong> of historic quarters to attract responsible cultural tourism.</li>
+                        </ul>
+                        <p><strong>Why Join Us?</strong></p>
+                        <ul>
+                            <li>Gain hands-on fieldwork experience <strong>(10) ______</strong> contributing meaningfully to community preservation efforts.</li>
+                            <li>Develop teamwork, public speaking, and media production skills that will enhance your academic <strong>(11) ______</strong>.</li>
+                            <li>Connect with a wide <strong>(12) ______</strong> of historians, architects, and cultural enthusiasts across the province.</li>
+                        </ul>
+                        <p><strong>Register at www.youthheritageaction.org by June 20!</strong></p>
+                    </div>
+
+                    <!-- Passage 3: Sentence Arrangement -->
+                    <div id="passage-text-3" class="reading-passage hidden">
+                        <h4 class="text-center">Reference Texts for Sentence Arrangement</h4>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 13</h5>
+                            <p><strong>a.</strong> Tom: Yes, I just started using a new app called Quizlet. It helps me with flashcards and quizzes.</p>
+                            <p><strong>b.</strong> Mia: Oh, I've heard about that! Does it really make revising for exams easier?</p>
+                            <p><strong>c.</strong> Mia: Hey Tom, have you tried using any digital tools for studying lately?</p>
+                        </div>
+                        
+                        <div class="part3-passage-item">
+                            <h5>Question 14</h5>
+                            <p><strong>a.</strong> Jake: I know! I've started separating my recyclables at home. It's surprisingly easy once you get into the habit.</p>
+                            <p><strong>b.</strong> Sarah: Absolutely! I was shocked at how much single-use plastic we generate every week.</p>
+                            <p><strong>c.</strong> Jake: Yes! I think it's a great idea. We really need to take practical steps to reduce landfill waste.</p>
+                            <p><strong>d.</strong> Sarah: Same here! I also bring reusable bags and bottles whenever I go shopping.</p>
+                            <p><strong>e.</strong> Sarah: Hey Jake, have you heard about the new recycling initiative in our neighbourhood?</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 15</h5>
+                            <p>Hi Karen,</p>
+                            <p><strong>a.</strong> Thanks to your constructive feedback, I felt much more confident during the Q&amp;A session.</p>
+                            <p><strong>b.</strong> Let's grab coffee soon so I can tell you how the final evaluation went!</p>
+                            <p><strong>c.</strong> I really appreciate you taking the time out of your busy schedule to help me.</p>
+                            <p><strong>d.</strong> I wanted to write a quick note to thank you for reviewing my project slides last week.</p>
+                            <p><strong>e.</strong> Your insights on structuring the data made a huge difference to my overall presentation.</p>
+                            <p>Best,<br>Nina</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 16</h5>
+                            <p><strong>a.</strong> Beyond physical fitness, regular movement releases endorphins that elevate your mood and sharpen mental focus.</p>
+                            <p><strong>b.</strong> To build a lasting habit, start by choosing an activity you genuinely enjoy, whether it is brisk walking, cycling, or swimming.</p>
+                            <p><strong>c.</strong> Consistency matters far more than intensity; aiming for thirty minutes of moderate activity most days yields steady progress.</p>
+                            <p><strong>d.</strong> Incorporating regular physical exercise into your daily routine is one of the most effective investments in long-term health.</p>
+                            <p><strong>e.</strong> Equally important, remember to listen to your body and schedule rest days to prevent burnout or injury.</p>
+                        </div>
+
+                        <div class="part3-passage-item">
+                            <h5>Question 17</h5>
+                            <p><strong>a.</strong> By anchoring attention to the present moment, these practices interrupt cycles of overthinking and cultivate emotional resilience.</p>
+                            <p><strong>b.</strong> As more people integrate brief mindfulness sessions into their daily schedules, workplaces and schools are reporting lower burnout rates.</p>
+                            <p><strong>c.</strong> Simple techniques such as mindful breathing and body scans allow individuals to observe stressful thoughts without reacting impulsively.</p>
+                            <p><strong>d.</strong> This shift from passive stress to intentional awareness explains why mindfulness has become a cornerstone of modern preventive mental health care.</p>
+                            <p><strong>e.</strong> Once dismissed as an obscure wellness trend, mindfulness is now widely recognised by psychologists as an evidence-based tool for managing anxiety.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passage 4: Choosing a Career -->
+                    <div id="passage-text-4" class="reading-passage hidden">
+                        <h4 class="text-center">Choosing a Career</h4>
+                        <p>Choosing a career is a pivotal milestone that shapes not only financial stability but also long-term personal fulfilment. Because modern workplaces evolve rapidly, <strong>(18) ______</strong> rather than rushing into a choice based solely on external expectations.</p>
+                        <p>One of the foundational elements to examine is intrinsic interest. When your daily responsibilities resonate with your genuine curiosity, <strong>(19) ______</strong>. Conversely, entering a profession purely for prestige often leads to early disengagement.</p>
+                        <p>Equally vital is an honest assessment of your core competencies. <strong>(20) ______</strong>, individuals can pinpoint roles where their natural aptitudes give them a distinct advantage while identifying areas that require targeted training.</p>
+                        <p>In addition to self-reflection, prospective job seekers must evaluate labour market dynamics. Many traditional roles are being reshaped by automation, <strong>(21) ______</strong>. Researching emerging industries and speaking with current practitioners can provide realistic insights into future demand.</p>
+                        <p>Ultimately, career planning is not a one-time decision made at graduation, <strong>(22) ______</strong>. By combining self-awareness with continuous upskilling, professionals can navigate industry shifts with confidence.</p>
+                    </div>
+
+                    <!-- Passage 5: Urbanization -->
+                    <div id="passage-text-5" class="reading-passage hidden">
+                        <h4 class="text-center">Urbanization</h4>
+                        <p>Urbanization refers to the increasing proportion of a population living in urban areas. It predominantly results from rural-to-urban migration, driven by the pursuit of better employment prospects, higher education, and improved living standards. As cities expand rapidly, however, they frequently encounter acute pressures on infrastructure, housing, and public utilities. Unchecked urban growth often leads to severe traffic congestion, overcrowded neighbourhoods, and strained healthcare systems.</p>
+                        <p>One of the most profound ecological consequences of urbanization is the transformation of land use. As metropolitan boundaries push outward, fertile agricultural land and natural habitats are routinely <strong>converted</strong> into residential complexes and industrial zones. This habitat fragmentation diminishes local biodiversity and disrupts fragile ecosystems. Furthermore, concentrated energy consumption and heavy vehicular traffic elevate air pollution levels and urban carbon emissions.</p>
+                        <p>Urbanization also produces contrasting socio-economic outcomes. On one hand, dense urban hubs foster economic dynamism, offering diverse career pathways, higher wages, and specialized educational and medical facilities. On the other hand, when population inflows outpace housing supply, soaring property prices and living costs push low-income residents to the margins. This widening economic <strong>disparity</strong> often fuels the expansion of informal settlements and slums, where residents face substandard sanitation and limited access to basic municipal services.</p>
+                        <p>Governments and urban planners play a decisive role in steering urban growth sustainably. By enforcing forward-looking zoning laws and investing in mass transit, <strong>they</strong> can mitigate many adverse side effects of rapid expansion. Strategies such as expanding affordable housing, preserving urban green corridors, and decentralizing industrial hubs are essential for building equitable and livable cities.</p>
+                        <p><strong><u>Technology and innovation also serve as powerful catalysts for addressing complex urban challenges.</u></strong> Smart city initiatives, for example, deploy data sensors and automated grids to optimize public transport flow, reduce energy waste, and monitor air quality in real time. When paired with inclusive social policies, these technological advancements help cities become more resilient and adaptable to the needs of their growing populations.</p>
+                    </div>
+
+                    <!-- Passage 6: Lifelong Learning -->
+                    <div id="passage-text-6" class="reading-passage hidden">
+                        <h4 class="text-center">Lifelong Learning</h4>
+                        <p><strong>[I]</strong> Lifelong learning refers to the ongoing, voluntary, and <strong>self-motivated pursuit</strong> of knowledge for personal enrichment or professional advancement. <strong>[II]</strong> Unlike traditional schooling, which is confined to a specific stage of youth, this approach treats education as a continuous process that evolves alongside changing life circumstances. <strong>[III]</strong> As automation and artificial intelligence reshape industries at an unprecedented pace, the ability to learn, unlearn, and relearn has shifted from an optional advantage to an economic necessity. <strong>[IV]</strong></p>
+                        <p>One of the most tangible benefits of lifelong learning is sustained employability. Professionals who actively update their competencies remain adaptable and competitive in volatile labour markets. According to global workforce projections, more than half of all employees will require significant reskilling over the coming years due to rapid technological disruption. Individuals committed to continuous learning are far better positioned to transition into emerging roles, making them indispensable assets to forward-thinking organizations.</p>
+                        <p>Beyond career prospects, lifelong learning substantially enhances psychological well-being and cognitive vitality. Engaging with unfamiliar subjects stimulates neural plasticity, fosters creative problem-solving, and helps delay age-related cognitive decline. Studies consistently show that adults who regularly participate in structured courses, language acquisition, or skill-based hobbies report stronger feelings of purpose and life satisfaction. Far from being a chore, self-directed learning often provides a deeply <strong>rewarding</strong> sense of personal agency.</p>
+                        <p>Furthermore, continuous education strengthens social cohesion and community engagement. Enrolling in local workshops, study groups, or adult education programmes brings together individuals across different age groups and backgrounds who share common curiosities. These shared learning environments combat social isolation and cultivate supportive peer networks—factors widely recognized by psychologists as vital buffers against stress and anxiety.</p>
+                        <p><strong><u>Ultimately, lifelong learning cannot thrive as a purely solitary endeavour; <strong>it</strong> requires coordinated backing from educational institutions, employers, and policymakers to build accessible learning ecosystems.</u></strong> By embedding flexible training opportunities and affordable adult education into society, communities can empower citizens of all ages to navigate future uncertainties and reach their full potential.</p>
+                    </div>
+                </div>
+
+                <div class="resizer" id="resizer"></div>
+                
+                <!-- RIGHT PANEL: QUESTIONS -->
+                <div class="questions-panel" id="questions-panel">
+                    
+                    <script>
+                        function renderMCQ(qNum, options, prompt = "") {
+                            let html = `<div class="multi-choice-question" data-q-start="${qNum}" data-q-end="${qNum}">`;
+                            html += `<div class="mcq-question-text"><span class="mcq-question-number question-number-box" data-q-number="${qNum}">Question ${qNum}</span> ${prompt}</div>`;
+                            const letters = ['A', 'B', 'C', 'D'];
+                            options.forEach((opt, idx) => {
+                                html += `<div class="multi-choice-option"><label><input type="radio" name="q${qNum}" value="${letters[idx]}"> <span><strong>${letters[idx]}.</strong>&nbsp; ${opt}</span></label></div>`;
+                            });
+                            html += `</div>`;
+                            document.write(html);
+                        }
+                    </script>
+
+                    <!-- Questions Part 1 (1-6) -->
+                    <div id="questions-1" class="question-set">
+                        <script>
+                            renderMCQ(1, ["to", "through", "on", "by"]);
+                            renderMCQ(2, ["acquire", "require", "inquire", "inspire"]);
+                            renderMCQ(3, ["announce", "dictate", "converse", "recite"]);
+                            renderMCQ(4, ["unlocking", "or unlock", "unlocked", "and you'll unlock"]);
+                            renderMCQ(5, ["enabling", "which enables", "enabled", "to enable"]);
+                            renderMCQ(6, ["the most accessible", "more accessible", "as accessible", "most accessible"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 2 (7-12) -->
+                    <div id="questions-2" class="question-set hidden">
+                        <script>
+                            renderMCQ(7, ["another", "the others", "other", "others"]);
+                            renderMCQ(8, ["take over", "put off", "give away", "look after"]);
+                            renderMCQ(9, ["significance", "disarray", "monotony", "obstacle"]);
+                            renderMCQ(10, ["despite", "while", "unless", "whereas"]);
+                            renderMCQ(11, ["receipt", "itinerary", "portfolio", "invoice"]);
+                            renderMCQ(12, ["shortage", "amount", "fraction", "network"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 3 (13-17) -->
+                    <div id="questions-3" class="question-set hidden">
+                        <div style="margin-bottom: 16px; padding: 10px; background-color: #fff3cd; border-left: 5px solid #ffecb5; font-weight: 500; color: #856404; border-radius: 4px;">
+                            👉 Đọc kỹ dữ liệu tham khảo tương ứng ở khung bài đọc để chọn đáp án sắp xếp logic nhất!
+                        </div>
+                        <script>
+                            renderMCQ(13, ["b-c-a", "a-c-b", "c-a-b", "c-b-a"]);
+                            renderMCQ(14, ["d-a-e-c-b", "e-c-b-a-d", "e-b-c-d-a", "c-d-e-b-a"]);
+                            renderMCQ(15, ["d-e-a-c-b", "a-d-b-c-e", "d-c-a-b-e", "a-c-b-d-e"]);
+                            renderMCQ(16, ["d-e-c-a-b", "b-a-d-c-e", "a-d-b-c-e", "d-a-b-c-e"]);
+                            renderMCQ(17, ["e-c-b-a-d", "e-d-c-a-b", "e-c-a-b-d", "e-b-a-d-c"]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 4 (18-22) -->
+                    <div id="questions-4" class="question-set hidden">
+                        <script>
+                            renderMCQ(18, [
+                                "young adults should evaluate multiple personal and market factors carefully",
+                                "most graduates secure their ideal leadership position within their first year",
+                                "university degrees automatically guarantee lifelong employment across all sectors",
+                                "high starting salaries remain the sole indicator of professional satisfaction"
+                            ]);
+                            renderMCQ(19, [
+                                "employers rarely consider your academic background during the final interview stage",
+                                "you are far more likely to sustain motivation through inevitable workplace challenges",
+                                "financial rewards become completely irrelevant to your overall standard of living",
+                                "switching to an unrelated industry becomes impossible after five years of service"
+                            ]);
+                            renderMCQ(20, [
+                                "Although employers seldom value transferable soft skills in technical fields",
+                                "Unless formal qualifications completely replace practical workplace experience",
+                                "Having objectively mapped out their key strengths and skill gaps",
+                                "Despite lacking any clear understanding of their own working preferences"
+                            ]);
+                            renderMCQ(21, [
+                                "which proves that manual factory jobs will remain completely unchanged for decades",
+                                "so researching industry trends rarely helps candidates prepare for future interviews",
+                                "because technological innovation has eliminated the need for specialised human expertise",
+                                "whereas sectors such as green energy, healthcare, and data analytics continue to expand"
+                            ]);
+                            renderMCQ(22, [
+                                "but an ongoing process of adaptation, networking, and deliberate skill development",
+                                "so employees should avoid changing roles even when their industry declines",
+                                "nor does professional networking play any meaningful role in uncovering job openings",
+                                "and formal education ends the moment a graduate enters the full-time workforce"
+                            ]);
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 5 (23-30) -->
+                    <div id="questions-5" class="question-set hidden">
+                        <script>
+                            renderMCQ(23, [
+                                "Better employment prospects",
+                                "Lower housing costs",
+                                "Improved living standards",
+                                "Access to higher education"
+                            ], "Which of the following is NOT mentioned as a factor driving people to urban areas?");
+
+                            renderMCQ(24, [
+                                "preserved",
+                                "abandoned",
+                                "transformed",
+                                "restricted"
+                            ], "The word <strong>\"converted\"</strong> in paragraph 2 is closest in meaning to:");
+
+                            renderMCQ(25, [
+                                "zoning laws",
+                                "side effects",
+                                "urban hubs",
+                                "governments and urban planners"
+                            ], "The word <strong>\"they\"</strong> in paragraph 4 refers to:");
+
+                            renderMCQ(26, [
+                                "inequality",
+                                "stability",
+                                "consensus",
+                                "prosperity"
+                            ], "The word <strong>\"disparity\"</strong> in paragraph 3 could be best replaced by:");
+
+                            renderMCQ(27, [
+                                "Technological breakthroughs alone can resolve all social and environmental problems in modern cities.",
+                                "Innovative technologies play an important supporting role in tackling the difficulties caused by urban growth.",
+                                "Urban planners should prioritize smart city gadgets over affordable housing and public transport.",
+                                "Rapid urbanization prevents cities from adopting modern technological infrastructure effectively."
+                            ], "Which of the following best paraphrases the underlined sentence in paragraph 5?");
+
+                            renderMCQ(28, [
+                                "Rising urban wages ensure that all newcomers can afford modern housing in city centres.",
+                                "Smart city initiatives focus exclusively on increasing industrial output rather than environmental quality.",
+                                "Urban expansion frequently replaces farmland and natural habitats with industrial and housing developments.",
+                                "Decentralizing industrial hubs worsens traffic congestion and strains municipal utilities."
+                            ], "Which of the following is TRUE according to the passage?");
+
+                            renderMCQ(29, [
+                                "Paragraph 1",
+                                "Paragraph 2",
+                                "Paragraph 3",
+                                "Paragraph 4"
+                            ], "In which paragraph does the writer mention the social and economic impacts of urbanization?");
+
+                            renderMCQ(30, [
+                                "Paragraph 2",
+                                "Paragraph 3",
+                                "Paragraph 4",
+                                "Paragraph 5"
+                            ], "In which paragraph does the writer explore technological solutions for urbanization?");
+                        </script>
+                    </div>
+
+                    <!-- Questions Part 6 (31-40) -->
+                    <div id="questions-6" class="question-set hidden">
+                        <script>
+                            renderMCQ(31, [
+                                "[I]",
+                                "[II]",
+                                "[III]",
+                                "[IV]"
+                            ], "Where in paragraph 1 does the following sentence best fit?<br><i>\"It encourages individuals to proactively acquire new skills and perspectives well beyond their formal graduation.\"</i>");
+
+                            renderMCQ(32, [
+                                "voluntary quest for knowledge",
+                                "compulsory academic training",
+                                "externally imposed curriculum",
+                                "formal degree requirement"
+                            ], "The phrase <strong>\"self-motivated pursuit\"</strong> in paragraph 1 could be best replaced by:");
+
+                            renderMCQ(33, [
+                                "solitary endeavour",
+                                "coordinated backing",
+                                "future uncertainty",
+                                "lifelong learning"
+                            ], "The word <strong>\"it\"</strong> in paragraph 5 refers to:");
+
+                            renderMCQ(34, [
+                                "Remaining competitive in shifting job markets",
+                                "Adapting smoothly to emerging career roles",
+                                "Eliminating the need for workplace reskilling",
+                                "Becoming a valuable asset to organizations"
+                            ], "According to paragraph 2, which of the following is NOT mentioned as an outcome of lifelong learning?");
+
+                            renderMCQ(35, [
+                                "Acquiring new skills later in life primarily serves to boost an employee's promotion prospects.",
+                                "Continuous learning stimulates brain health, fosters creativity, and enhances overall life satisfaction.",
+                                "Formal classroom instruction is more effective for mental health than self-directed hobbies.",
+                                "Cognitive decline can only be prevented through intensive academic degree programmes."
+                            ], "Which of the following best summarizes paragraph 3?");
+
+                            renderMCQ(36, [
+                                "fulfilling",
+                                "tedious",
+                                "exhausting",
+                                "mandatory"
+                            ], "The word <strong>\"rewarding\"</strong> in paragraph 3 is CLOSEST in meaning to:");
+
+                            renderMCQ(37, [
+                                "Adult education programmes tend to widen generational gaps among community members.",
+                                "Psychological studies suggest that learning new hobbies increases daily stress levels.",
+                                "Lifelong learning is most effective when individuals rely strictly on independent study without institutional help.",
+                                "Rapid technological shifts have made continuous reskilling essential for a large share of the workforce."
+                            ], "Which of the following is TRUE according to the passage?");
+
+                            renderMCQ(38, [
+                                "Individuals bear sole responsibility for funding and organizing their own continuous education.",
+                                "Sustaining lifelong learning requires collective support from schools, workplaces, and governments rather than individual effort alone.",
+                                "Educational institutions should replace workplace training with mandatory adult degree courses.",
+                                "Without government subsidies, individuals are completely incapable of learning new skills independently."
+                            ], "Which of the following best paraphrases the underlined sentence in paragraph 5?");
+
+                            renderMCQ(39, [
+                                "Workers who rely exclusively on skills learned during formal schooling face higher risks of career obsolescence.",
+                                "Employers are reluctant to hire candidates who spend time pursuing non-work-related hobbies.",
+                                "Traditional universities will soon become irrelevant as self-directed online learning replaces formal degrees.",
+                                "Social isolation is primarily caused by excessive participation in community workshops."
+                            ], "Which of the following can be inferred from the passage?");
+
+                            renderMCQ(40, [
+                                "Technological automation has forced workers to abandon personal hobbies in favour of continuous technical retraining.",
+                                "Formal education remains the sole reliable foundation for career stability and psychological well-being in adulthood.",
+                                "Community workshops and employer-sponsored courses are mainly designed to help older adults combat social isolation.",
+                                "Lifelong learning drives career adaptability, cognitive health, and social connection, requiring shared commitment from individuals and institutions to flourish."
+                            ], "Which of the following best summarizes the passage?");
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows (Moved INSIDE #app so they stay hidden on Launch Screen) -->
+        <div class="nav-arrows">
+            <button class="nav-arrow" onclick="previousQuestion()" id="prevBtn" title="Câu trước">‹</button>
+            <button class="nav-arrow" onclick="nextQuestion()" id="nextBtn" title="Câu tiếp theo">›</button>
+        </div>
+
+        <!-- Bottom Navigation Bar (Moved INSIDE #app so it stays hidden on Launch Screen) -->
+        <nav class="nav-row perScorableItem" aria-label="Questions">
+            <script>
+                function createNavPart(partNum, start, end) {
+                    let html = `<div class="footer__questionWrapper___1tZ46 multiple ${partNum===1?'selected':''}" role="tablist">
+                        <button role="tab" class="footer__questionNo___3WNct" onclick="switchToPart(${partNum})">
+                            <span><span aria-hidden="true" class="section-prefix">Part </span><span class="sectionNr" aria-hidden="true">${partNum}</span><span class="attemptedCount" aria-hidden="true">0 of ${end - start + 1}</span></span>
+                        </button>
+                        <div class="footer__subquestionWrapper___9GgoP">`;
+                    for(let i=start; i<=end; i++) {
+                        html += `<button class="subQuestion scorable-item" onclick="goToQuestion(${i})"><span class="sr-only">Question ${i}</span><span aria-hidden="true">${i}</span></button>`;
+                    }
+                    html += `</div></div>`;
+                    document.write(html);
+                }
+                createNavPart(1, 1, 6);
+                createNavPart(2, 7, 12);
+                createNavPart(3, 13, 17);
+                createNavPart(4, 18, 22);
+                createNavPart(5, 23, 30);
+                createNavPart(6, 31, 40);
+            </script>
+            
+            <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton___3FM07">
+                <i class="fa fa-check" aria-hidden="true"></i>
+                <span>Check Answers</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Context Menu for Highlights -->
+    <div id="contextMenu" class="context-menu">
+        <div id="menu-note" class="context-menu-item" onclick="addNote()">📝 Thêm ghi chú</div>
+        <div id="menu-highlight-colors" class="context-menu-item" style="display: flex; gap: 15px; justify-content: center; padding: 12px 16px;">
+            <button type="button" class="color-btn yellow" onclick="highlightText('yellow')" title="Highlight Vàng"></button>
+            <button type="button" class="color-btn green" onclick="highlightText('green')" title="Highlight Xanh"></button>
+            <button type="button" class="color-btn pink" onclick="highlightText('pink')" title="Highlight Hồng"></button>
+        </div>
+        <div id="menu-clear" class="context-menu-item" onclick="clearHighlight()">🗑️ Xóa highlight</div>
+        <div id="menu-clear-all" class="context-menu-item" onclick="clearAllHighlights()">🗑️ Xóa tất cả</div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeResultsModal()">&times;</button>
+            <h2>KẾT QUẢ BÀI THI</h2>
+            <div id="time-up-banner" class="time-up-banner">⏰ ĐÃ HẾT THỜI GIAN 50 PHÚT! Hệ thống đã tự động khóa và nộp bài của bạn.</div>
+            <div id="submit-status" style="display: none; text-align: center; margin-bottom: 15px; padding: 10px; border-radius: 4px; font-weight: bold;"></div>
+            
+            <div class="results-summary">
+                <p>Số câu đúng: <br><span id="results-score"></span> / 40</p>
+                <p>Tổng Điểm: <br><span id="results-band"></span></p>
+            </div>
+            
+            <div class="result-header-row">
+                <span>Q</span>
+                <span>Trả lời</span>
+                <span>Đáp án</span>
+            </div>
+            
+            <div id="results-details" class="results-details-container"></div>
+        </div>
+    </div>
+
+    <!-- Core Data and Logic -->
+    <script>
+    window.testMeta = {
+        "totalQuestions": 40,
+        "parts": [
+            {"part": 1, "start": 1, "end": 6},
+            {"part": 2, "start": 7, "end": 12},
+            {"part": 3, "start": 13, "end": 17},
+            {"part": 4, "start": 18, "end": 22},
+            {"part": 5, "start": 23, "end": 30},
+            {"part": 6, "start": 31, "end": 40}
+        ],
+        "correctAnswers": {
+            "1":"B", "2":"A", "3":"C", "4":"D", "5":"B", "6":"B",
+            "7":"C", "8":"D", "9":"A", "10":"B", "11":"C", "12":"D",
+            "13":"C", "14":"B", "15":"A", "16":"D", "17":"C",
+            "18":"A", "19":"B", "20":"C", "21":"D", "22":"A",
+            "23":"B", "24":"C", "25":"D", "26":"A", "27":"B", "28":"C", "29":"C", "30":"D",
+            "31":"C", "32":"A", "33":"D", "34":"C", "35":"B", "36":"A", "37":"D", "38":"B", "39":"A", "40":"D"
+        }
+    };
+
+    window.testExplanations = {
+        "1": "<div class='explanation-content'><b>Giới từ:</b> <b>through</b> (thông qua) dùng để chỉ phương tiện/phương pháp học tập: <i>start learning <b>through</b> interactive lessons</i> (bắt đầu học thông qua các bài học tương tác).</div>",
+        "2": "<div class='explanation-content'><b>Từ vựng:</b> <b>acquire</b> (lĩnh hội, tiếp thu kiến thức/kỹ năng). <i>require</i> (yêu cầu), <i>inquire</i> (hỏi thăm), <i>inspire</i> (truyền cảm hứng).</div>",
+        "3": "<div class='explanation-content'><b>Từ vựng:</b> <b>converse with someone</b> (trò chuyện, đàm thoại với ai đó). <i>announce</i> (thông báo), <i>dictate</i> (đọc chép), <i>recite</i> (đọc thuộc lòng).</div>",
+        "4": "<div class='explanation-content'><b>Cấu trúc câu mệnh lệnh chỉ kết quả:</b> <b>V (mệnh lệnh) + and + S + will + V</b> -> <i>Start your language journey now <b>and you'll unlock</b> a world of global opportunities.</i></div>",
+        "5": "<div class='explanation-content'><b>Mệnh đề quan hệ nối tiếp:</b> Dùng <b>, which + V (số ít)</b> để thay thế cho cả mệnh đề phía trước (việc đăng ký hôm nay) -> <i>Sign up today, <b>which enables</b> you to take advantage of a seven-day free trial.</i></div>",
+        "6": "<div class='explanation-content'><b>So sánh hơn:</b> Cấu trúc <b>has/have never been + tính từ so sánh hơn</b> (chưa bao giờ dễ tiếp cận hơn thế) -> <b>more accessible</b>.</div>",
+
+        "7": "<div class='explanation-content'><b>Từ hạn định:</b> <b>other + danh từ đếm được số nhiều</b> (<i>other young volunteers</i> = những tình nguyện viên trẻ khác). <i>another</i> đi với danh từ số ít; <i>others/the others</i> đứng một mình.</div>",
+        "8": "<div class='explanation-content'><b>Cụm động từ (Phrasal verb):</b> <b>look after</b> (chăm sóc, trông nom, bảo quản các di tích bị bỏ quên). <i>take over</i> (tiếp quản), <i>put off</i> (trì hoãn), <i>give away</i> (cho tặng).</div>",
+        "9": "<div class='explanation-content'><b>Từ vựng:</b> <b>architectural significance</b> (ý nghĩa/tầm quan trọng về mặt kiến trúc). <i>disarray</i> (sự hỗn loạn), <i>monotony</i> (sự đơn điệu), <i>obstacle</i> (trở ngại).</div>",
+        "10": "<div class='explanation-content'><b>Liên từ:</b> <b>while + V-ing</b> (trong khi làm gì) diễn tả hai hành động diễn ra song song: tích lũy kinh nghiệm thực địa <i>trong khi</i> đóng góp cho cộng đồng.</div>",
+        "11": "<div class='explanation-content'><b>Từ vựng:</b> <b>academic portfolio</b> (hồ sơ năng lực học thuật). <i>receipt</i> (biên lai), <i>itinerary</i> (lịch trình), <i>invoice</i> (hóa đơn).</div>",
+        "12": "<div class='explanation-content'><b>Collocation:</b> <b>a wide network of</b> (một mạng lưới rộng lớn gồm các nhà sử học, kiến trúc sư và người yêu văn hóa).</div>",
+
+        "13": "<div class='explanation-content'><b>Logic hội thoại:</b> c (Mia hỏi Tom gần đây có dùng công cụ số nào để học không) -> a (Tom đáp có, mới dùng Quizlet để học thẻ ghi nhớ và trắc nghiệm) -> b (Mia nói đã từng nghe về nó và hỏi có thực sự giúp ôn thi dễ hơn không). Thứ tự: <b>c-a-b</b>.</div>",
+        "14": "<div class='explanation-content'><b>Logic hội thoại:</b> e (Sarah hỏi Jake đã nghe về sáng kiến tái chế ở khu phố chưa) -> c (Jake đáp rồi, đó là ý tưởng hay để giảm rác thải) -> b (Sarah đồng tình, bất ngờ với lượng nhựa dùng một lần) -> a (Jake nói đã bắt đầu phân loại rác tại nhà) -> d (Sarah bảo mình cũng vậy và còn mang túi/chai tái sử dụng). Thứ tự: <b>e-c-b-a-d</b>.</div>",
+        "15": "<div class='explanation-content'><b>Bố cục lá thư cảm ơn:</b> d (Mục đích viết thư: cảm ơn Karen đã xem slide dự án) -> e (Lời khuyên cấu trúc dữ liệu giúp bài thuyết trình tốt hơn hẳn) -> a (Nhờ góp ý mà tự tin hơn ở phần hỏi đáp) -> c (Trân trọng thời gian bận rộn của bạn) -> b (Hẹn đi cà phê kể kết quả). Thứ tự: <b>d-e-a-c-b</b>.</div>",
+        "16": "<div class='explanation-content'><b>Bố cục đoạn văn:</b> d (Câu chủ đề: tập thể dục thường xuyên là khoản đầu tư hiệu quả cho sức khỏe) -> a (Ngoài thể chất, còn giải phóng endorphin giúp tinh thần tốt hơn) -> b (Để tạo thói quen lâu dài, hãy chọn môn mình thích) -> c (Sự đều đặn quan trọng hơn cường độ) -> e (Quan trọng không kém là lắng nghe cơ thể và nghỉ ngơi). Thứ tự: <b>d-a-b-c-e</b>.</div>",
+        "17": "<div class='explanation-content'><b>Bố cục đoạn văn:</b> e (Câu chủ đề: chánh niệm nay được công nhận là công cụ khoa học giảm lo âu) -> c (Các kỹ thuật đơn giản như hít thở chánh niệm, quét cơ thể...) -> a (<i>these practices</i> nối tiếp các kỹ thuật ở câu c) -> b (Khi nhiều người áp dụng, trường học/nơi làm việc giảm kiệt sức) -> d (<i>This shift...</i> kết luận vai trò của chánh niệm). Thứ tự: <b>e-c-a-b-d</b>.</div>",
+
+        "18": "<div class='explanation-content'><b>Ngữ cảnh & Mệnh đề chính:</b> Vì môi trường làm việc thay đổi nhanh chóng, <b>người trẻ nên đánh giá cẩn thận nhiều yếu tố cá nhân và thị trường</b> thay vì vội vã chọn theo kỳ vọng bên ngoài (Đáp án A).</div>",
+        "19": "<div class='explanation-content'><b>Ngữ cảnh:</b> Khi công việc hằng ngày phù hợp với sự tò mò thực sự của bạn, <b>bạn sẽ có khả năng duy trì động lực cao hơn trước những thử thách khó tránh ở nơi làm việc</b> (Đáp án B).</div>",
+        "20": "<div class='explanation-content'><b>Rút gọn mệnh đề phân từ hoàn thành:</b> Cùng chủ ngữ <i>individuals</i> -> <b>Having objectively mapped out their key strengths and skill gaps</b> (Sau khi đã xác định khách quan điểm mạnh và khoảng trống kỹ năng, các cá nhân có thể định vị vai trò phù hợp).</div>",
+        "21": "<div class='explanation-content'><b>Liên từ chỉ sự tương phản:</b> Nhiều công việc truyền thống đang bị tự động hóa định hình lại, <b>trong khi đó (whereas) các lĩnh vực như năng lượng xanh, y tế và phân tích dữ liệu tiếp tục mở rộng</b> (Đáp án D).</div>",
+        "22": "<div class='explanation-content'><b>Cấu trúc song song:</b> <b>not ... but ...</b> (không phải là quyết định một lần lúc tốt nghiệp, <b>mà là một quá trình liên tục thích nghi, kết nối và rèn luyện kỹ năng có chủ đích</b>) (Đáp án A).</div>",
+
+        "23": "<div class='explanation-content'><b>Chi tiết Đọc hiểu (NOT):</b> Các yếu tố thu hút người dân đến đô thị gồm cơ hội việc làm tốt hơn, giáo dục đại học và mức sống cải thiện. <b>Lower housing costs</b> (chi phí nhà ở thấp hơn) KHÔNG được nhắc đến (thực tế đoạn 3 còn nói giá nhà tăng vọt).<br><br>Trích dẫn: \"<i>driven by the pursuit of better employment prospects, higher education, and improved living standards.</i>\"</div>",
+        "24": "<div class='explanation-content'><b>Đồng nghĩa:</b> <b>converted</b> (chuyển đổi, biến đổi) gần nghĩa nhất với <b>transformed</b>.<br><br>Trích dẫn: \"<i>fertile agricultural land and natural habitats are routinely converted into residential complexes and industrial zones.</i>\"</div>",
+        "25": "<div class='explanation-content'><b>Tham chiếu đại từ:</b> <b>they</b> ở đoạn 4 thay thế cho chủ ngữ câu trước là <b>governments and urban planners</b> (chính phủ và các nhà quy hoạch đô thị).<br><br>Trích dẫn: \"<i>Governments and urban planners play a decisive role in steering urban growth sustainably. By enforcing forward-looking zoning laws and investing in mass transit, they can mitigate many adverse side effects of rapid expansion.</i>\"</div>",
+        "26": "<div class='explanation-content'><b>Đồng nghĩa:</b> <b>disparity</b> (sự chênh lệch, bất bình đẳng) gần nghĩa nhất với <b>inequality</b>.<br><br>Trích dẫn: \"<i>This widening economic disparity often fuels the expansion of informal settlements and slums</i>\"</div>",
+        "27": "<div class='explanation-content'><b>Paraphrase:</b> 'Technology and innovation also serve as powerful catalysts for addressing complex urban challenges.' = <b>Innovative technologies play an important supporting role in tackling the difficulties caused by urban growth.</b> (Công nghệ đổi mới đóng vai trò hỗ trợ quan trọng trong việc giải quyết các khó khăn do tăng trưởng đô thị gây ra).<br><br>Trích dẫn: \"<i>Technology and innovation also serve as powerful catalysts for addressing complex urban challenges.</i>\"</div>",
+        "28": "<div class='explanation-content'><b>Chi tiết Đọc hiểu (TRUE):</b> Sự mở rộng đô thị thường xuyên chuyển đổi đất nông nghiệp màu mỡ và môi trường sống tự nhiên thành các khu dân cư và khu công nghiệp (Đáp án C).<br><br>Trích dẫn: \"<i>fertile agricultural land and natural habitats are routinely converted into residential complexes and industrial zones.</i>\"</div>",
+        "29": "<div class='explanation-content'><b>Ý chính đoạn:</b> Tác giả đề cập đến các tác động kinh tế - xã hội (socio-economic outcomes) của đô thị hóa ở <b>Đoạn 3</b>.<br><br>Trích dẫn: \"<i>Urbanization also produces contrasting socio-economic outcomes.</i>\"</div>",
+        "30": "<div class='explanation-content'><b>Ý chính đoạn:</b> Các giải pháp công nghệ như sáng kiến thành phố thông minh (Smart city initiatives) được khai thác ở <b>Đoạn 5</b>.<br><br>Trích dẫn: \"<i>Smart city initiatives, for example, deploy data sensors and automated grids to optimize public transport flow, reduce energy waste, and monitor air quality in real time.</i>\"</div>",
+
+        "31": "<div class='explanation-content'><b>Điền câu:</b> Câu cần điền nói về việc chủ động tiếp thu kỹ năng và góc nhìn mới vượt xa thời điểm tốt nghiệp chính quy (<i>well beyond their formal graduation</i>), nối mạch trực tiếp sau câu nói về sự khác biệt với giáo dục truyền thống vốn giới hạn ở tuổi trẻ ở vị trí <b>[III]</b>, và dẫn sang khả năng học/học lại ở câu kế tiếp.<br><br>Trích dẫn: \"<i>Unlike traditional schooling, which is confined to a specific stage of youth, this approach treats education as a continuous process that evolves alongside changing life circumstances.</i>\"</div>",
+        "32": "<div class='explanation-content'><b>Đồng nghĩa:</b> <b>self-motivated pursuit</b> (sự theo đuổi tự giác, xuất phát từ động lực bản thân) gần nghĩa nhất với <b>voluntary quest for knowledge</b> (hành trình tìm kiếm tri thức tự nguyện).<br><br>Trích dẫn: \"<i>Lifelong learning refers to the ongoing, voluntary, and self-motivated pursuit of knowledge for personal enrichment or professional advancement.</i>\"</div>",
+        "33": "<div class='explanation-content'><b>Tham chiếu đại từ:</b> <b>it</b> trong mệnh đề sau dấu chấm phẩy thay thế cho chủ ngữ <b>lifelong learning</b> (học tập suốt đời).<br><br>Trích dẫn: \"<i>Ultimately, lifelong learning cannot thrive as a purely solitary endeavour; it requires coordinated backing</i>\"</div>",
+        "34": "<div class='explanation-content'><b>Chi tiết Đọc hiểu (NOT):</b> Đoạn 2 khẳng định hơn một nửa người lao động sẽ <i>cần</i> đào tạo lại kỹ năng đáng kể (require significant reskilling), chứ KHÔNG nói học tập suốt đời <b>loại bỏ nhu cầu đào tạo lại ở nơi làm việc</b> (Đáp án C).<br><br>Trích dẫn: \"<i>more than half of all employees will require significant reskilling over the coming years due to rapid technological disruption.</i>\"</div>",
+        "35": "<div class='explanation-content'><b>Tóm tắt đoạn 3:</b> Học tập liên tục kích thích sức khỏe não bộ (neural plasticity, delay cognitive decline), thúc đẩy sáng tạo và nâng cao sự hài lòng trong cuộc sống (Đáp án B).<br><br>Trích dẫn: \"<i>Engaging with unfamiliar subjects stimulates neural plasticity, fosters creative problem-solving, and helps delay age-related cognitive decline.</i>\"</div>",
+        "36": "<div class='explanation-content'><b>Đồng nghĩa:</b> <b>rewarding</b> (đáng giá, mang lại cảm giác thỏa mãn/ý nghĩa) đồng nghĩa với <b>fulfilling</b>.<br><br>Trích dẫn: \"<i>self-directed learning often provides a deeply rewarding sense of personal agency.</i>\"</div>",
+        "37": "<div class='explanation-content'><b>Chi tiết Đọc hiểu (TRUE):</b> Sự thay đổi công nghệ nhanh chóng khiến việc đào tạo lại kỹ năng liên tục trở nên thiết yếu đối với một tỷ lệ lớn lực lượng lao động (hơn một nửa) (Đáp án D).<br><br>Trích dẫn: \"<i>more than half of all employees will require significant reskilling over the coming years due to rapid technological disruption.</i>\"</div>",
+        "38": "<div class='explanation-content'><b>Paraphrase:</b> 'Ultimately, lifelong learning cannot thrive as a purely solitary endeavour; it requires coordinated backing from educational institutions, employers, and policymakers...' = <b>Sustaining lifelong learning requires collective support from schools, workplaces, and governments rather than individual effort alone.</b> (Đáp án B).<br><br>Trích dẫn: \"<i>Ultimately, lifelong learning cannot thrive as a purely solitary endeavour; it requires coordinated backing from educational institutions, employers, and policymakers to build accessible learning ecosystems.</i>\"</div>",
+        "39": "<div class='explanation-content'><b>Suy luận:</b> Vì khả năng học, bỏ cái cũ và học lại đã trở thành nhu cầu kinh tế thiết yếu trong thời đại AI/tự động hóa, có thể suy ra rằng <b>những lao động chỉ dựa vào kỹ năng học từ trường lớp chính quy sẽ đối mặt nguy cơ lỗi thời nghề nghiệp cao hơn</b> (Đáp án A).<br><br>Trích dẫn: \"<i>the ability to learn, unlearn, and relearn has shifted from an optional advantage to an economic necessity.</i>\"</div>",
+        "40": "<div class='explanation-content'><b>Tóm tắt toàn bài:</b> Học tập suốt đời thúc đẩy khả năng thích ứng nghề nghiệp (đoạn 2), sức khỏe nhận thức (đoạn 3), gắn kết xã hội (đoạn 4), và đòi hỏi cam kết chung từ cá nhân lẫn các tổ chức để phát triển (đoạn 5) (Đáp án D).<br><br>Trích dẫn: \"<i>Ultimately, lifelong learning cannot thrive as a purely solitary endeavour; it requires coordinated backing from educational institutions, employers, and policymakers</i>\"</div>"
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const launchScreen = document.getElementById('launchScreen');
+        const app = document.getElementById('app');
+        const startNormalBtn = document.getElementById('startNormalBtn');
+        const launchTitle = document.getElementById('launchTestTitle');
+        if (launchTitle && document.title) { launchTitle.textContent = document.title; }
+        
+        const adCloseBtn = document.querySelector('.ad-close');
+        if (adCloseBtn) {
+            adCloseBtn.addEventListener('click', () => {
+                const headerRight = document.querySelector('.header-right');
+                if (headerRight) headerRight.style.display = 'none';
+            });
+        }
+
+        let examStarted = false;
+        let currentStudentName = "";
+        let currentStudentClass = "";
+
+        const beginExam = () => {
+            if (examStarted) return;
+            const nameInput = document.getElementById('studentName');
+            const classInput = document.getElementById('studentClass');
+            const errorMsg = document.getElementById('launchError');
+            
+            if (!nameInput.value.trim() || !classInput.value.trim()) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+            currentStudentName = nameInput.value.trim();
+            currentStudentClass = classInput.value.trim();
+            examStarted = true;
+            
+            launchScreen.style.display = 'none';
+            app.style.display = 'block';
+            initialize();
+        };
+
+        if (startNormalBtn) { startNormalBtn.addEventListener('click', beginExam); }
+        
+        const testMeta = window.testMeta;
+        const partRanges = testMeta.parts;
+        const correctAnswers = testMeta.correctAnswers;
+        const totalQuestions = testMeta.totalQuestions;
+
+        let currentPassage = partRanges[0]?.part || 1;
+        let currentQuestion = partRanges[0]?.start || 1;
+        let timeInSeconds = 3000; // 50 phút
+        let timerInterval;
+        let hasSubmitted = false;
+        
+        const markedQuestions = new Set();
+        const timerDisplay = document.querySelector('.timer-display');
+        const timerLockedBadge = document.getElementById('timer-locked-badge');
+        const deliverButton = document.getElementById('deliver-button');
+        const resizer = document.getElementById('resizer');
+        const passagePanel = document.getElementById('passage-panel');
+        
+        let pendingSelectionRange = null;
+        let activeAnnotationTarget = null;
+        const contextMenu = document.getElementById('contextMenu');
+
+        const bookmarkIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>';
+
+        function initialize() {
+            startTimer();
+            switchToPart(partRanges[0]?.part || 1);
+            
+            document.body.addEventListener('input', updateAllIndicators);
+            document.body.addEventListener('change', updateAllIndicators);
+            deliverButton.addEventListener('click', () => {
+                if (hasSubmitted) return;
+                if(confirm("Bạn có chắc chắn muốn nộp bài? Hệ thống sẽ ghi nhận điểm ngay lập tức.")){
+                    checkAnswers(false);
+                }
+            });
+            
+            document.querySelectorAll('.multi-choice-question').forEach(el => {
+                el.addEventListener('click', (ev) => {
+                    if (ev.target.closest('input, label, .explanation-box, .mark-toggle-btn')) { return; }
+                    const qNum = parseInt(el.dataset.qStart, 10);
+                    if (currentQuestion !== qNum) { goToQuestion(qNum); }
+                });
+            });
+            
+            resizer.addEventListener('mousedown', initResize, false);
+            initializeContextMenu();
+            initializeQuestionMarkers();
+        }
+
+        function highlightEvidenceInPassage(explanationText) {
+            let targetPhrase = "";
+            let evidenceMatch = explanationText.match(/Trích dẫn:\s*(.*?)(<\/div>|$)/i);
+            if (evidenceMatch) {
+                targetPhrase = evidenceMatch[1].replace(/<[^>]+>/g, '').replace(/["“”]/g, '').trim();
+            }
+            if (!targetPhrase) return;
+
+            let cleanQuery = targetPhrase.replace(/^\.\.\./, "").replace(/\.\.\.$/, "").trim();
+            if (!cleanQuery) return;
+
+            const currentPassageEl = passagePanel.querySelector('.reading-passage:not(.hidden)');
+            if (!currentPassageEl) return;
+
+            currentPassageEl.querySelectorAll('.highlight-blue').forEach(span => {
+                const parent = span.parentNode;
+                while (span.firstChild) { parent.insertBefore(span.firstChild, span); }
+                parent.removeChild(span);
+                parent.normalize(); 
+            });
+
+            const walker = document.createTreeWalker(currentPassageEl, NodeFilter.SHOW_TEXT, null, false);
+            const textNodes = [];
+            let fullText = "";
+            let node;
+            
+            while (node = walker.nextNode()) {
+                textNodes.push({
+                    node: node,
+                    start: fullText.length,
+                    end: fullText.length + node.nodeValue.length
+                });
+                fullText += node.nodeValue;
+            }
+
+            const searchStr = cleanQuery.replace(/\s+/g, ' ').trim();
+            const pattern = searchStr.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+            const regex = new RegExp(pattern, 'i');
+            
+            const fuzzyMatch = fullText.match(regex);
+            
+            if (fuzzyMatch) {
+                const matchStartIdx = fuzzyMatch.index;
+                const matchEndIdx = fuzzyMatch.index + fuzzyMatch[0].length;
+                
+                const nodesToWrap = [];
+                for (let i = 0; i < textNodes.length; i++) {
+                    const map = textNodes[i];
+                    if (map.end <= matchStartIdx) continue;
+                    if (map.start >= matchEndIdx) break;
+
+                    const startOffset = Math.max(0, matchStartIdx - map.start);
+                    const endOffset = Math.min(map.node.nodeValue.length, matchEndIdx - map.start);
+                    nodesToWrap.push({ node: map.node, startOffset, endOffset });
+                }
+
+                nodesToWrap.reverse().forEach(info => {
+                    const n = info.node;
+                    if (info.startOffset === 0 && info.endOffset === n.nodeValue.length) {
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        n.parentNode.insertBefore(span, n);
+                        span.appendChild(n);
+                    } else {
+                        n.splitText(info.endOffset);
+                        const splitMid = n.splitText(info.startOffset);
+                        
+                        const span = document.createElement('span');
+                        span.className = 'annotation annotation-highlight highlight-blue';
+                        
+                        n.parentNode.insertBefore(span, splitMid);
+                        span.appendChild(splitMid);
+                    }
+                });
+
+                const firstHighlight = currentPassageEl.querySelector('.highlight-blue');
+                if (firstHighlight) {
+                    firstHighlight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        function checkAnswers(isAutoLocked = false) {
+            if (hasSubmitted) return;
+            hasSubmitted = true;
+            
+            const allInputs = document.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => { input.disabled = true; });
+            deliverButton.disabled = true;
+            deliverButton.style.cursor = 'not-allowed';
+
+            if (isAutoLocked) {
+                deliverButton.innerHTML = '🔒 Đã Khóa (Hết giờ)';
+                timerLockedBadge.style.display = 'inline-block';
+                document.getElementById('time-up-banner').style.display = 'block';
+            } else {
+                deliverButton.innerHTML = '<i class="fa fa-check"></i> Đã Nộp';
+            }
+            
+            const timeTakenSecs = 3000 - timeInSeconds;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            let score = 0;
+            const resultsDetailsContainer = document.getElementById('results-details');
+            resultsDetailsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const correctAnswer = correctAnswers[String(i)];
+                let userAnswer = '';
+                let isCorrect = false;
+                let userAnswerDisplay = '-';
+
+                const questionContainer = document.querySelector(`.multi-choice-question[data-q-start="${i}"]`);
+                const checkedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+                if (checkedRadio) {
+                    userAnswer = checkedRadio.value;
+                    userAnswerDisplay = userAnswer;
+                    isCorrect = (userAnswer === correctAnswer);
+                    
+                    const userLabel = checkedRadio.closest('.multi-choice-option');
+                    if (userLabel) { userLabel.classList.add(isCorrect ? 'correct' : 'incorrect'); }
+                }
+                
+                if (isCorrect) { 
+                    score++; 
+                } else if (questionContainer) {
+                    const correctOptionEl = questionContainer.querySelector(`input[value="${correctAnswer}"]`);
+                    if (correctOptionEl) {
+                        const correctLabel = correctOptionEl.closest('.multi-choice-option');
+                        if (correctLabel) { correctLabel.classList.add('correct-answer-highlight'); }
+                    }
+                }
+
+                if (window.testExplanations && window.testExplanations[i] && questionContainer) {
+                    let expElement = document.createElement('div');
+                    expElement.className = 'explanation-box show';
+                    expElement.dataset.forQ = i;
+                    
+                    let explainText = window.testExplanations[i];
+                    let hasEvidence = explainText.toLowerCase().includes("trích dẫn");
+                    let titleHtml = hasEvidence ? `<div class="explanation-title">💡 Giải thích Câu ${i} <span style="font-size: 13px; font-weight: normal; color: #e91e63;">(Bấm vào đây để xem vị trí minh chứng)</span>:</div>` : `<div class="explanation-title">💡 Giải thích Câu ${i}:</div>`;
+                    
+                    expElement.innerHTML = `${titleHtml}<div>${explainText}</div>`;
+                    
+                    if (hasEvidence) {
+                        expElement.addEventListener('click', () => { highlightEvidenceInPassage(window.testExplanations[i]); });
+                    }
+                    
+                    if (!questionContainer.querySelector(`.explanation-box[data-for-q="${i}"]`)) { 
+                        questionContainer.appendChild(expElement); 
+                    }
+                }
+                   
+                const statusIcon = isCorrect ? '✓' : '✗';
+                const resultRow = `
+                    <div class="result-row ${isCorrect ? 'correct' : 'incorrect'}">
+                        <span class="q-num">Q${i}</span>
+                        <span class="user-ans">${statusIcon} ${userAnswerDisplay}</span>
+                        <span class="correct-ans">${correctAnswer}</span>
+                    </div>`;
+                resultsDetailsContainer.innerHTML += resultRow;
+                
+                const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                if (navButton) {
+                    navButton.classList.remove('answered', 'active');
+                    navButton.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            }
+            
+            const finalScore = (score * (10 / totalQuestions)).toFixed(2);
+            
+            document.getElementById('results-score').textContent = score;
+            document.getElementById('results-band').textContent = finalScore;
+            document.getElementById('results-modal').classList.remove('hidden');
+
+            sendResultsToGoogle(score, finalScore, timeTakenSecs);
+        }
+
+        function sendResultsToGoogle(scoreCount, finalScore, timeTakenSecs) {
+            const statusDiv = document.getElementById('submit-status');
+            statusDiv.style.display = 'block';
+            statusDiv.style.backgroundColor = '#fff3cd';
+            statusDiv.style.color = '#856404';
+            statusDiv.textContent = '⏳ Đang lưu bảng điểm vào hệ thống...';
+
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+            const minutes = Math.floor(timeTakenSecs / 60);
+            const seconds = timeTakenSecs % 60;
+            const timeStr = seconds > 0 ? `${minutes} phút ${seconds} giây` : `${minutes} phút`;
+
+            const numericScore = parseFloat(finalScore);
+            let rank = 'Under Average';
+            if (numericScore >= 8.5) rank = 'Excellent';
+            else if (numericScore >= 7.0) rank = 'Good';
+            else if (numericScore >= 5.0) rank = 'Average';
+
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzBdPDhh3R6oEBQhXtslh1nQCr0tG10NY7RULcvjavcW1xIuDDFwpLKrIuJT3P8zZsNEg/exec';
+
+            const params = new URLSearchParams();
+            params.append('submitDate', dateStr);
+            params.append('timeTaken', timeStr);
+            params.append('studentName', currentStudentName);
+            params.append('studentClass', currentStudentClass);
+            params.append('examCode', '501');
+            params.append('score', scoreCount);
+            params.append('bandScore', finalScore);
+            params.append('rank', rank);
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                params.append(`q${i}`, checked ? checked.value : '-');
+            }
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(() => {
+                statusDiv.style.backgroundColor = '#d4edda';
+                statusDiv.style.color = '#155724';
+                statusDiv.textContent = '✅ Kết quả làm bài đã được lưu vào hệ thống thành công!';
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                statusDiv.style.backgroundColor = '#f8d7da';
+                statusDiv.style.color = '#721c24';
+                statusDiv.textContent = '⚠️ Mạng lỗi. Hãy chụp ảnh màn hình điểm số báo cho giáo viên!';
+            });
+        }
+
+        window.closeResultsModal = function() { document.getElementById('results-modal').classList.add('hidden'); }
+
+        function switchToPart(partNumber) {
+            currentPassage = partNumber;
+            document.querySelectorAll('.reading-passage, .question-set, .part-header').forEach(el => { el.classList.add('hidden'); });
+            
+            document.getElementById(`passage-text-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`questions-${partNumber}`).classList.remove('hidden');
+            document.getElementById(`part-header-${partNumber}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.footer__questionWrapper___1tZ46').forEach((wrapper, index) => { 
+                wrapper.classList.toggle('selected', (index + 1) === partNumber); 
+            });
+            
+            passagePanel.scrollTop = 0;
+            document.getElementById('questions-panel').scrollTop = 0;
+            
+            const match = partRanges.find(p => p.part === partNumber);
+            if(match) goToQuestion(match.start);
+        }
+        
+        function goToQuestion(qNum) {
+            currentQuestion = qNum;
+            const match = partRanges.find(p => qNum >= p.start && qNum <= p.end);
+            const passageNumber = match ? match.part : 1;
+            
+            if (currentPassage !== passageNumber) { 
+                switchToPart(passageNumber); 
+                return; 
+            }
+            
+            let targetEl = document.querySelector(`.multi-choice-question[data-q-start="${qNum}"]`);
+            if (targetEl) {
+                document.querySelectorAll('.multi-choice-question').forEach(el => el.style.border = '2px solid #f0f0f0');
+                targetEl.style.border = '2px solid #4a90e2';
+                
+                const panel = document.getElementById('questions-panel');
+                const panelRect = panel.getBoundingClientRect();
+                const elementRect = targetEl.getBoundingClientRect();
+                if (elementRect.top < panelRect.top || elementRect.bottom > panelRect.bottom) { 
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                }
+            }
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => btn.classList.remove('active'));
+            const activeNav = Array.from(document.querySelectorAll('.subQuestion')).find(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const num = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                return num === currentQuestion;
+            });
+            if (activeNav) { activeNav.classList.add('active'); }
+        }
+        
+        window.nextQuestion = () => { if(currentQuestion < totalQuestions) goToQuestion(currentQuestion + 1); };
+        window.previousQuestion = () => { if(currentQuestion > 1) goToQuestion(currentQuestion - 1); };
+        
+        window.switchToPart = switchToPart;
+        window.goToQuestion = goToQuestion;
+
+        function updateAllIndicators() { 
+            partRanges.forEach(range => {
+                let answeredCount = 0; 
+                for (let i = range.start; i <= range.end; i++) { 
+                    if (document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++; 
+                }
+                const partHeader = document.querySelector(`.footer__questionNo___3WNct[onclick="switchToPart(${range.part})"]`);
+                if (partHeader) { 
+                    const countSpan = partHeader.querySelector('.attemptedCount'); 
+                    if (countSpan) countSpan.textContent = `${answeredCount} of ${range.end - range.start + 1}`; 
+                }
+            }); 
+            
+            document.querySelectorAll('.subQuestion').forEach(btn => {
+                const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
+                const qNum = parseInt(hiddenSpan ? hiddenSpan.textContent : btn.textContent.replace(/\D/g, ''), 10);
+                if (!isNaN(qNum) && document.querySelector(`input[name="q${qNum}"]:checked`)) { 
+                    btn.classList.add('answered'); 
+                } else { 
+                    btn.classList.remove('answered'); 
+                }
+            });
+        }
+
+        function updateTimerDisplay() {
+            const displaySeconds = Math.max(timeInSeconds, 0);
+            const minutes = Math.floor(displaySeconds / 60);
+            const seconds = displaySeconds % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if(displaySeconds < 300) { timerDisplay.style.color = '#dc3545'; } 
+        }
+
+        function startTimer() {
+            if (hasSubmitted) return;
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => { 
+                timeInSeconds = Math.max(timeInSeconds - 1, 0); 
+                updateTimerDisplay(); 
+                if (timeInSeconds <= 0) { 
+                    timeInSeconds = 0;
+                    updateTimerDisplay(); 
+                    clearInterval(timerInterval);
+                    timerInterval = null; 
+                    checkAnswers(true);
+                } 
+            }, 1000);
+        }
+        
+        function initResize(e) {
+            e.preventDefault(); const startX = e.clientX; const startWidth = passagePanel.offsetWidth;
+            const doDrag = (ev) => { 
+                const newWidth = startWidth + ev.clientX - startX; 
+                if (newWidth > 200 && (document.body.clientWidth - newWidth - resizer.offsetWidth) > 300) { 
+                    passagePanel.style.flex = `0 0 ${newWidth}px`; 
+                } 
+            };
+            const stopDrag = () => { 
+                window.removeEventListener('mousemove', doDrag, false); 
+                window.removeEventListener('mouseup', stopDrag, false); 
+            };
+            window.addEventListener('mousemove', doDrag, false); window.addEventListener('mouseup', stopDrag, false);
+        }
+
+        function initializeQuestionMarkers() { 
+            for (let i = 1; i <= totalQuestions; i++) { 
+                const anchor = document.querySelector(`.mcq-question-number[data-q-number="${i}"]`); 
+                if(anchor) {
+                    const button = document.createElement('button'); button.type = 'button';
+                    button.className = 'mark-toggle-btn';
+                    button.setAttribute('aria-label', `Đánh dấu câu ${i}`); 
+                    button.innerHTML = bookmarkIcon;
+                    button.addEventListener('click', (e) => { 
+                        e.stopPropagation(); 
+                        const isMarked = markedQuestions.has(i);
+                        if (isMarked) { markedQuestions.delete(i); } else { markedQuestions.add(i); }
+                        
+                        button.classList.toggle('marked', !isMarked);
+                        const navButton = document.querySelector(`.subQuestion[onclick="goToQuestion(${i})"]`);
+                        if (navButton) navButton.classList.toggle('marked', !isMarked);
+                    });
+                    anchor.parentNode.appendChild(button);
+                }
+            } 
+        }
+
+        function handleTextSelection(event) {
+            const selection = window.getSelection();
+            if (!selection || selection.rangeCount === 0 || selection.isCollapsed || !selection.toString().trim()) { return; }
+            
+            const anchor = selection.anchorNode; const focus = selection.focusNode;
+            const inPanels = node => node && (passagePanel.contains(node) || document.getElementById('questions-panel').contains(node));
+            if (!(inPanels(anchor) && inPanels(focus))) return;
+
+            pendingSelectionRange = selection.getRangeAt(0).cloneRange();
+            activeAnnotationTarget = null;
+            
+            document.getElementById('menu-highlight-colors').style.display = 'flex'; 
+            document.getElementById('menu-note').style.display = 'flex'; 
+            document.getElementById('menu-clear').style.display = 'none'; 
+            document.getElementById('menu-clear-all').style.display = 'none';
+            
+            const menuHeight = contextMenu.offsetHeight; const menuWidth = contextMenu.offsetWidth;
+            let left = event.pageX; let top = event.pageY - menuHeight - 8;
+            if (left + menuWidth > window.innerWidth) left = window.innerWidth - menuWidth - 8;
+            if (left < 8) left = 8; if (top < 8) top = event.pageY + 8;
+            
+            contextMenu.style.display = 'block';
+            contextMenu.style.left = `${left}px`; 
+            contextMenu.style.top = `${top}px`;
+        }
+
+        function initializeContextMenu() {
+            [passagePanel, document.getElementById('questions-panel')].forEach(panel => { 
+                panel.addEventListener('mouseup', (e) => { setTimeout(() => handleTextSelection(e), 0); }); 
+            });
+            document.addEventListener('click', (e) => {
+                if (contextMenu.contains(e.target)) return;
+                const annotation = e.target.closest(`.annotation-highlight, .annotation-note`);
+                if (annotation && !annotation.classList.contains('highlight-blue')) { 
+                    activeAnnotationTarget = annotation; pendingSelectionRange = null; window.getSelection().removeAllRanges();
+                    document.getElementById('menu-highlight-colors').style.display = 'none'; 
+                    document.getElementById('menu-note').style.display = 'none'; 
+                    document.getElementById('menu-clear').style.display = 'flex'; 
+                    document.getElementById('menu-clear-all').style.display = 'flex';
+                    
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = `${e.pageX}px`; contextMenu.style.top = `${e.pageY}px`;
+                    return; 
+                }
+                contextMenu.style.display = 'none';
+            });
+        }
+
+        function applyAnnotation(type, noteText = '', color = 'yellow') {
+            if (!pendingSelectionRange) { contextMenu.style.display = 'none'; return; }
+            const range = pendingSelectionRange;
+            
+            const span = document.createElement('span');
+            span.classList.add('annotation', type === 'highlight' ? 'annotation-highlight' : 'annotation-note');
+            if (type === 'highlight') {
+                span.classList.add(`highlight-${color}`);
+            } else {
+                span.setAttribute('data-note', noteText);
+            }
+            
+            try {
+                range.surroundContents(span);
+            } catch(e) { }
+            contextMenu.style.display = 'none';
+            window.getSelection().removeAllRanges();
+        }
+
+        window.highlightText = (color) => applyAnnotation('highlight', '', color);
+        window.addNote = () => { 
+            const note = prompt('Nhập nội dung ghi chú:'); 
+            if (note) applyAnnotation('note', note.trim()); 
+            else contextMenu.style.display = 'none';
+        };
+        window.clearHighlight = () => { 
+            if (activeAnnotationTarget) { 
+                const parent = activeAnnotationTarget.parentNode;
+                while (activeAnnotationTarget.firstChild) { parent.insertBefore(activeAnnotationTarget.firstChild, activeAnnotationTarget); }
+                parent.removeChild(activeAnnotationTarget);
+            } 
+            contextMenu.style.display = 'none'; 
+        };
+        window.clearAllHighlights = () => { 
+            document.querySelectorAll(`.annotation-highlight:not(.highlight-blue), .annotation-note`).forEach(el => {
+                const parent = el.parentNode;
+                while (el.firstChild) { parent.insertBefore(el.firstChild, el); }
+                parent.removeChild(el);
+            });
+            contextMenu.style.display = 'none'; 
+        };
+    });
+    </script>
+</body>
+</html>
