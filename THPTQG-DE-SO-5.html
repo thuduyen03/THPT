@@ -83,7 +83,10 @@
         .annotation-note[data-note]:hover::after { content: attr(data-note); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); background: #1f2937; color: #fff; padding: 6px 10px; border-radius: 4px; white-space: nowrap; font-size: 13px; z-index: 2000; }
         
         /* Question Layouts */
-        .part-header { background-color: #f1f2ec; padding: 10px 16px; border: 1px solid #e0e0e0; text-align: left; margin: 8px 16px; border-radius: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; flex-shrink: 0; }
+        .part-header { background-color: #f1f2ec; padding: 10px 38px 10px 16px; border: 1px solid #e0e0e0; text-align: left; margin: 8px 16px; border-radius: 5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; flex-shrink: 0; position: relative; }
+        .part-header.user-closed { display: none !important; }
+        .part-header-close { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border: none; border-radius: 50%; background: rgba(0, 0, 0, 0.08); color: #555; font-size: 16px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s, color 0.2s; }
+        .part-header-close:hover { background: rgba(220, 53, 69, 0.15); color: #dc3545; }
         .timer-container { display: flex; position: relative; cursor: default; color: #1c2566; font-size: 16px; font-weight: 700; align-items: center; gap: 8px; flex: 0 0 auto; min-width: 140px; padding: 6px 12px; border-radius: 14px; border: 1px solid #d7def5; background: rgba(255, 255, 255, 0.7); box-shadow: 0 8px 18px rgba(33, 58, 128, 0.08); }
         .timer-locked-badge { font-size: 12px; background: #dc3545; color: #fff; padding: 2px 8px; border-radius: 10px; display: none; font-weight: 700; }
         
@@ -128,20 +131,70 @@
 
         html, body { width: 100%; height: 100%; margin: 0; padding: 0; }
         #app { display: none; width: 100%; height: 100dvh; overflow: hidden; }
-        #launchScreen { display: flex; align-items: center; justify-content: center; min-height: 100dvh; width: 100%; padding: 20px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: radial-gradient(circle at 0% 0%, rgba(206, 219, 255, 0.48), transparent 34%), radial-gradient(circle at 100% 100%, rgba(221, 229, 255, 0.44), transparent 38%), #f4f6fc; color: #1f2b59; }
-        .launch-card { width: min(980px, 100%); border: 1px solid #d7def5; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f7f9ff); box-shadow: 0 16px 38px rgba(33, 58, 128, 0.14); padding: 32px 36px; display: grid; gap: 15px; margin: auto; }
-        .launch-eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6f7cb2; font-weight: 700; }
-        .launch-title { margin: 5px 0 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.02em; color: #1c2566; }
-        .launch-meta { margin: 8px 0 0; color: #3c4a81; font-size: 15px; font-weight: 600; }
-        .launch-guide { border: 1px solid #d7def5; border-radius: 12px; background: #f2f5ff; padding: 18px; display: grid; gap: 10px; margin-top: 6px;}
-        .launch-main { margin: 0; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.4; font-weight: 700; color: #1d2a60; }
-        .launch-sub { margin: 0; color: #4c598f; font-size: 14px; line-height: 1.5; }
-        .student-info-form { margin-top: 10px; display: flex; flex-direction: column; gap: 12px; }
-        .student-info-form input { width: 100%; padding: 13px 16px; border: 1px solid #c5d0f2; border-radius: 8px; font-size: 16px; outline: none; transition: all 0.3s; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); background: #fff; }
-        .student-info-form input:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2); }
-        .launch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-        .launch-btn { border: none; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: 700; padding: 14px 24px; color: #fff; background: #4a90e2; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3); width: 100%; text-align: center; }
-        .launch-btn:hover { transform: translateY(-2px); background: #357abd; box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);}
+        #launchScreen {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100dvh; width: 100%; padding: 20px 16px;
+            overflow-y: auto; -webkit-overflow-scrolling: touch;
+            background: #f4f6fc; color: #1f2447;
+        }
+        .launch-card {
+            width: min(440px, 100%); background: #ffffff;
+            border-radius: 24px; padding: 28px 22px;
+            box-shadow: 0 12px 32px rgba(33, 58, 128, 0.08);
+            display: flex; flex-direction: column; gap: 18px; margin: auto;
+        }
+        .launch-greeting {
+            text-align: center; font-size: 20px; font-weight: 700;
+            color: #5b52d6; margin: 0;
+        }
+        .launch-exam-box {
+            display: flex; align-items: center; gap: 14px;
+            background: #f2f3fe; border: 1px solid #e4e7fb;
+            border-radius: 16px; padding: 14px 16px;
+        }
+        .launch-exam-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: #e6e9fc; display: flex; align-items: center;
+            justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .launch-title {
+            margin: 0; font-size: 18px; font-weight: 800; color: #1f2447;
+            line-height: 1.3;
+        }
+        .launch-meta {
+            margin: 3px 0 0; font-size: 14px; font-weight: 600; color: #6c72b8;
+        }
+        .student-info-form { display: flex; flex-direction: column; gap: 14px; }
+        .name-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label {
+            font-size: 15px; font-weight: 700; color: #1f2447;
+        }
+        .input-group label .req { color: #1f2447; }
+        .student-info-form input {
+            width: 100%; padding: 13px 14px; border: 1.5px solid #e1e5f2;
+            border-radius: 14px; font-size: 16px; background: #f8f9fc;
+            color: #1f2447; outline: none; transition: all 0.2s;
+        }
+        .student-info-form input::placeholder { color: #9ea6c2; }
+        .student-info-form input:focus {
+            border-color: #5b52d6; background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(91, 82, 214, 0.12);
+        }
+        .launch-error {
+            display: none; background: #fff0f1; border: 1px solid #ffd5d8;
+            color: #c81e2b; font-size: 14px; font-weight: 600;
+            padding: 12px 14px; border-radius: 14px; line-height: 1.4;
+        }
+        .launch-btn {
+            border: none; border-radius: 16px; cursor: pointer;
+            font-size: 17px; font-weight: 700; padding: 15px 24px;
+            color: #ffffff; background: #00b87c;
+            box-shadow: 0 6px 16px rgba(0, 184, 124, 0.28);
+            width: 100%; display: flex; align-items: center;
+            justify-content: center; gap: 8px; transition: all 0.2s;
+        }
+        .launch-btn:hover { background: #009e6a; transform: translateY(-1px); }
         
         .mark-toggle-btn { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: #ccc; margin-left: auto; transition: color 0.2s; float: right; padding-right: 10px;}
         .mark-toggle-btn:hover { color: #888; }
@@ -165,12 +218,11 @@
         /* Mobile Responsive Fixes */
         @media (max-width: 768px) {
             .attemptedCount { display: none; }
-            .launch-card { padding: 20px 18px; gap: 12px; border-radius: 14px; }
-            .launch-guide { padding: 14px; }
+            .launch-card { padding: 22px 18px; gap: 15px; border-radius: 20px; }
             .header { padding: 6px 12px; height: 54px; }
             .header-right { display: none; }
             .main-container { margin-top: 54px; height: calc(100dvh - 54px); }
-            .part-header { margin: 6px 10px; padding: 8px 12px; font-size: 13px; }
+            .part-header { margin: 6px 10px; padding: 8px 38px 8px 12px; font-size: 13px; }
             .panels-container { flex-direction: column; }
             .passage-panel { flex: 0 0 40%; min-width: 0; width: 100%; padding: 12px 14px 20px; border-bottom: 2px solid #d7def5; }
             .reading-passage h4 { font-size: 18px; margin-bottom: 12px; }
@@ -187,23 +239,41 @@
     <!-- Launch Screen -->
     <section id="launchScreen" aria-label="Launch screen">
         <div class="launch-card">
-            <div>
-                <p class="launch-eyebrow">Hệ thống Thi Trắc Nghiệm Thông Minh</p>
-                <h1 class="launch-title" id="launchTestTitle">THPTQG- ĐỀ SỐ 5</h1>
-                <p class="launch-meta">Môn: Tiếng Anh (Mã đề: 505) | Thời gian: 50 phút (Tự động khóa bài khi hết giờ) | Số lượng: 40 Câu</p>
-            </div>
-            <div class="launch-guide">
-                <p class="launch-main">💡 Nhập thông tin bên dưới để bắt đầu làm bài.</p>
-                <p class="launch-sub">Hoàn thành thông tin cá nhân bên dưới để hệ thống lưu điểm tự động. Khi hết 50 phút, hệ thống sẽ tự động khóa và nộp bài.</p>
-                <div class="student-info-form">
-                    <input type="text" id="studentName" placeholder="Nhập Họ và tên của bạn..." required autocomplete="off">
-                    <input type="text" id="studentClass" placeholder="Nhập Lớp của bạn (VD: 12A1)..." required autocomplete="off">
-                    <p id="launchError" style="color: #dc3545; font-size: 14px; display: none; margin: 0; font-weight: 600;">⚠️ Vui lòng nhập đầy đủ Họ tên và Lớp!</p>
+            <p class="launch-greeting">Cho mình biết thêm về bạn nhé!</p>
+
+            <div class="launch-exam-box">
+                <div class="launch-exam-icon">📖</div>
+                <div class="launch-exam-info">
+                    <h1 class="launch-title" id="launchTestTitle">THPTQG- ĐỀ SỐ 5</h1>
+                    <p class="launch-meta">40 câu · 50 phút (Mã đề: 505)</p>
                 </div>
             </div>
-            <div class="launch-row">
-                <button id="startNormalBtn" class="launch-btn" type="button">BẮT ĐẦU LÀM BÀI</button>
+
+            <div class="student-info-form">
+                <div class="name-row">
+                    <div class="input-group">
+                        <label for="studentLastName">👤 Họ và đệm <span class="req">*</span></label>
+                        <input type="text" id="studentLastName" placeholder="Nguyễn Văn" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="studentFirstName">Tên <span class="req">*</span></label>
+                        <input type="text" id="studentFirstName" placeholder="An" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="studentClass">👥 Lớp <span class="req">*</span></label>
+                    <input type="text" id="studentClass" placeholder="12A1" required autocomplete="off">
+                </div>
+
+                <div id="launchError" class="launch-error">
+                    Vui lòng nhập đầy đủ họ và đệm, tên và lớp.
+                </div>
             </div>
+
+            <button id="startNormalBtn" class="launch-btn" type="button">
+                Bắt đầu làm bài <span>→</span>
+            </button>
         </div>
     </section>
 
@@ -803,22 +873,25 @@
         }
 
         let examStarted = false;
-        let currentStudentName = "";
+        let currentStudentLastName = "";
+        let currentStudentFirstName = "";
         let currentStudentClass = "";
 
         const beginExam = () => {
             if (examStarted) return;
-            const nameInput = document.getElementById('studentName');
-            const classInput = document.getElementById('studentClass');
+            const lastName = document.getElementById('studentLastName').value.trim();
+            const firstName = document.getElementById('studentFirstName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
             const errorMsg = document.getElementById('launchError');
             
-            if (!nameInput.value.trim() || !classInput.value.trim()) {
+            if (!lastName || !firstName || !studentClass) {
                 errorMsg.style.display = 'block';
                 return;
             }
             errorMsg.style.display = 'none';
-            currentStudentName = nameInput.value.trim();
-            currentStudentClass = classInput.value.trim();
+            currentStudentLastName = lastName;
+            currentStudentFirstName = firstName;
+            currentStudentClass = studentClass;
             examStarted = true;
             
             launchScreen.style.display = 'none';
@@ -876,6 +949,19 @@
             resizer.addEventListener('mousedown', initResize, false);
             initializeContextMenu();
             initializeQuestionMarkers();
+            document.querySelectorAll('.part-header').forEach(header => {
+                if (header.querySelector('.part-header-close')) return;
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'part-header-close';
+                closeBtn.setAttribute('aria-label', 'Đóng hướng dẫn');
+                closeBtn.title = 'Tắt phần dẫn nhập';
+                closeBtn.innerHTML = '&times;';
+                closeBtn.addEventListener('click', () => {
+                    header.classList.add('user-closed');
+                });
+                header.appendChild(closeBtn);
+            });
         }
 
         function highlightEvidenceInPassage(explanationText) {
@@ -1083,7 +1169,8 @@
             const params = new URLSearchParams();
             params.append('submitDate', dateStr);
             params.append('timeTaken', timeStr);
-            params.append('studentName', currentStudentName);
+            params.append('studentLastName', currentStudentLastName);
+            params.append('studentFirstName', currentStudentFirstName);
             params.append('studentClass', currentStudentClass);
             params.append('examCode', '505');
             params.append('score', scoreCount);
