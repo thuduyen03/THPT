@@ -231,7 +231,8 @@
             .nav-row { height: 64px; }
             .nav-arrows { bottom: 72px; right: 12px; }
             .nav-arrow { width: 40px; height: 40px; font-size: 20px; }
-            .footer__deliverButton___3FM07 { padding: 8px 12px; font-size: 14px; min-width: 120px; }
+            .footer__deliverButton___3FM07 { display: none; padding: 8px 12px; font-size: 14px; min-width: 120px; }
+            .footer__deliverButton___3FM07.mobile-ready { display: flex; }
         }
     </style>
 </head>
@@ -1008,6 +1009,7 @@
             allInputs.forEach(input => { input.disabled = true; });
             deliverButton.disabled = true;
             deliverButton.style.cursor = 'not-allowed';
+            deliverButton.classList.add('mobile-ready');
 
             if (isAutoLocked) {
                 deliverButton.innerHTML = '🔒 Đã Khóa (Hết giờ)';
@@ -1215,17 +1217,22 @@
         window.goToQuestion = goToQuestion;
 
         function updateAllIndicators() { 
+            let totalAnswered = 0;
             partRanges.forEach(range => {
                 let answeredCount = 0; 
                 for (let i = range.start; i <= range.end; i++) { 
                     if (document.querySelector(`input[name="q${i}"]:checked`)) answeredCount++; 
                 }
+                totalAnswered += answeredCount;
                 const partHeader = document.querySelector(`.footer__questionNo___3WNct[onclick="switchToPart(${range.part})"]`);
                 if (partHeader) { 
                     const countSpan = partHeader.querySelector('.attemptedCount'); 
                     if (countSpan) countSpan.textContent = `${answeredCount} of ${range.end - range.start + 1}`; 
                 }
-            }); 
+            });
+            if (deliverButton) {
+                deliverButton.classList.toggle('mobile-ready', totalAnswered >= totalQuestions || hasSubmitted);
+            } 
             
             document.querySelectorAll('.subQuestion').forEach(btn => {
                 const hiddenSpan = btn.querySelector('[aria-hidden="true"]');
